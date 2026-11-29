@@ -9,7 +9,7 @@
 
 ## 🧭 The big picture
 
-Optimisation means choosing the best $\mathbf{x}$:
+Optimisation means choosing the best $`\mathbf{x}`$:
 
 ```math
 \min_{\mathbf{x}}\ f(\mathbf{x}) \quad\text{subject to constraints}
@@ -19,7 +19,7 @@ This chapter covers the two extreme cases:
 
 | | **Unconstrained, smooth** | **Linear programming (LP)** |
 |---|---|---|
-| Problem | minimise any differentiable $f$ | minimise or maximise linear $\mathbf{c}^T\mathbf{x}$ subject to $A\mathbf{x} \le \mathbf{b}$, $\mathbf{x} \ge 0$ |
+| Problem | minimise any differentiable $`f`$ | minimise or maximise linear $`\mathbf{c}^T\mathbf{x}`$ subject to $`A\mathbf{x} \le \mathbf{b}`$, $`\mathbf{x} \ge 0`$ |
 | Geometry | walk downhill on a landscape | the feasible region is a polytope, and the optimum is at a **vertex** |
 | Algorithm | **steepest descent** (gradient method) | **simplex method**: walk from vertex to vertex |
 
@@ -48,20 +48,20 @@ flowchart LR
 
 | § | Idea | Key formula |
 |---|---|---|
-| 22.1 | **Basic concepts, steepest descent**: move against the gradient, with a line search for the step length $t$ | $\mathbf{x}_{k+1} = \mathbf{x}_k - t_k\nabla f(\mathbf{x}_k)$ |
-| 22.2 | **Linear programming**: normal form, slack variables, feasible solutions | $\max z = \mathbf{c}^T\mathbf{x}$ s.t. $A\mathbf{x} = \mathbf{b},\ \mathbf{x} \ge 0$ |
-| 22.3 | **Simplex method**: tableau, pivot column (most negative cost), pivot row (minimum ratio test) | each pivot moves to an adjacent vertex with better $z$ |
+| 22.1 | **Basic concepts, steepest descent**: move against the gradient, with a line search for the step length $`t`$ | $`\mathbf{x}_{k+1} = \mathbf{x}_k - t_k\nabla f(\mathbf{x}_k)`$ |
+| 22.2 | **Linear programming**: normal form, slack variables, feasible solutions | $`\max z = \mathbf{c}^T\mathbf{x}`$ s.t. $`A\mathbf{x} = \mathbf{b},\ \mathbf{x} \ge 0`$ |
+| 22.3 | **Simplex method**: tableau, pivot column (most negative cost), pivot row (minimum ratio test) | each pivot moves to an adjacent vertex with better $`z`$ |
 | 22.4 | **Simplex difficulties**: degeneracy (cycling), finding a first feasible vertex | two-phase method or Big-M with artificial variables |
 
 ### Why steepest descent zig-zags
 
-With exact line search, each new gradient is **perpendicular** to the previous step. In a narrow valley, with condition number $\kappa = \lambda_{\max}/\lambda_{\min} \gg 1$, the path bounces between the walls. The error shrinks by about
+With exact line search, each new gradient is **perpendicular** to the previous step. In a narrow valley, with condition number $`\kappa = \lambda_{\max}/\lambda_{\min} \gg 1`$, the path bounces between the walls. The error shrinks by about
 
 ```math
 \left(\frac{\kappa - 1}{\kappa + 1}\right)^2 \text{ per step}
 ```
 
-which approaches 1 (painfully slow) as $\kappa \to \infty$. Momentum, Adam, preconditioning and Newton's method ([Ch. 27](../part-h-math-for-ai/27-optimization-for-ml.md)) all exist to fix this.
+which approaches 1 (painfully slow) as $`\kappa \to \infty`$. Momentum, Adam, preconditioning and Newton's method ([Ch. 27](../part-h-math-for-ai/27-optimization-for-ml.md)) all exist to fix this.
 
 ### The simplex method in one flowchart
 
@@ -78,7 +78,7 @@ flowchart TD
 
 ## 💡 Aha! moments
 
-- **Training a network is steepest descent with noise.** SGD estimates $\nabla f$ from a mini-batch. The zig-zag problem above explains why plain SGD struggles on ill-conditioned losses and why **momentum** helps: it averages out the oscillating components.
+- **Training a network is steepest descent with noise.** SGD estimates $`\nabla f`$ from a mini-batch. The zig-zag problem above explains why plain SGD struggles on ill-conditioned losses and why **momentum** helps: it averages out the oscillating components.
 - **Optimal transport is a linear program.** The Wasserstein (*earth mover's*) distance between two distributions is the optimum of an LP over transport plans. Sinkhorn's algorithm solves an entropy-regularised version on GPUs, and it is used in generative modelling, domain adaptation and token-to-expert routing.
 - **LP duality pairs every LP with a twin.** Each maximisation problem has a minimisation partner with the same optimal value. Shadow prices, max-flow/min-cut ([Ch. 23](23-graphs-combinatorial-optimization.md)) and SVM theory all come from duality.
 - **Simplex is exponential in the worst case but fast in practice.** Klee and Minty built cubes where it visits every vertex. Interior-point methods (Karmarkar, 1984) are polynomial and are the default for very large LPs.
@@ -93,7 +93,7 @@ flowchart TD
 
 ## ⚠️ Pitfalls
 
-- Steepest descent finds a **local** minimum, and only a stationary point if $f$ is non-convex.
+- Steepest descent finds a **local** minimum, and only a stationary point if $`f`$ is non-convex.
 - The step length matters as much as the direction: too large diverges, too small crawls.
 - LP: an unbounded feasible region can make the objective unbounded, and an empty feasible region means no solution at all. Check both before pivoting.
 
