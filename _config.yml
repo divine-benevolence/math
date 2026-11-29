@@ -1,0 +1,47 @@
+title: "Advanced Engineering Mathematics"
+short_title: "Engineering Math"
+description: "A visual, one-page-per-chapter companion to Kreyszig's Advanced Engineering Mathematics — ODEs to complex analysis, numerics to statistics — plus a Part H on the mathematics behind modern AI."
+baseurl: "/math"
+url: "https://karam-nus.github.io"
+
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+  # Inline math is written as $`...`$ and display math as ```math fences, the two
+  # forms GitHub renders natively. Both reach the page as literal code, untouched by
+  # kramdown, and assets/js/site.js hands them to MathJax.
+  math_engine: null
+
+plugins:
+  - jekyll-relative-links
+  - jekyll-readme-index
+  - jekyll-optional-front-matter
+  - jekyll-titles-from-headings
+
+relative_links:
+  enabled: true
+  collections: false
+
+readme_index:
+  enabled: true
+
+titles_from_headings:
+  enabled: true
+  strip_title: false
+
+exclude:
+  - scripts/
+  - requirements.txt
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - .gitignore
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: "default"

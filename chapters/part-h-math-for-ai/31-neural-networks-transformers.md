@@ -48,66 +48,66 @@ flowchart TD
 \text{Attention}(Q, K, V) = \text{softmax}\!\left(\frac{QK^T}{\sqrt{d_k}}\right)V
 ```
 
-- $QK^T$ is a matrix of **dot products**: similarity between what each token looks for (query) and what each token offers (key).
-- **Why divide by $\sqrt{d_k}$?** If the entries of $\mathbf{q}$ and $\mathbf{k}$ are independent with variance 1, then $\mathbf{q}\cdot\mathbf{k}$ has variance $d_k$ ([Ch. 24](../part-g-probability-statistics/24-data-analysis-probability.md)). Unscaled scores would push the softmax into saturation, where gradients vanish.
-- **Causal mask:** set scores for future positions to $-\infty$ before the softmax, so token $t$ only sees tokens $\le t$.
-- **Multi-head:** $h$ attention operations run in parallel on $d/h$-dimensional slices, each free to learn a different relation.
-- **Cost:** $O(n^2 d)$ time and $O(n^2)$ memory for the score matrix. FlashAttention avoids storing it ([Ch. 33](33-efficient-inference.md)).
+- $`QK^T`$ is a matrix of **dot products**: similarity between what each token looks for (query) and what each token offers (key).
+- **Why divide by $`\sqrt{d_k}`$?** If the entries of $`\mathbf{q}`$ and $`\mathbf{k}`$ are independent with variance 1, then $`\mathbf{q}\cdot\mathbf{k}`$ has variance $`d_k`$ ([Ch. 24](../part-g-probability-statistics/24-data-analysis-probability.md)). Unscaled scores would push the softmax into saturation, where gradients vanish.
+- **Causal mask:** set scores for future positions to $`-\infty`$ before the softmax, so token $`t`$ only sees tokens $`\le t`$.
+- **Multi-head:** $`h`$ attention operations run in parallel on $`d/h`$-dimensional slices, each free to learn a different relation.
+- **Cost:** $`O(n^2 d)`$ time and $`O(n^2)`$ memory for the score matrix. FlashAttention avoids storing it ([Ch. 33](33-efficient-inference.md)).
 
 ### Positional information: RoPE
 
-Treat each pair of query/key coordinates as a complex number and rotate it by an angle proportional to position $m$: $\tilde q_j = q_j\,e^{im\theta_j}$ with $\theta_j = \text{base}^{-2j/d}$. Then
+Treat each pair of query/key coordinates as a complex number and rotate it by an angle proportional to position $`m`$: $`\tilde q_j = q_j\,e^{im\theta_j}`$ with $`\theta_j = \text{base}^{-2j/d}`$. Then
 
 ```math
 \operatorname{Re}\Big[\tilde q_j\,\overline{\tilde k_j}\Big] = \operatorname{Re}\Big[q_j\,\bar k_j\,e^{i(m-n)\theta_j}\Big]
 ```
 
-depends only on the **relative** offset $m - n$ ([Ch. 13](../part-d-complex-analysis/13-complex-numbers-functions.md)). The many frequencies $\theta_j$ form a Fourier basis ([Ch. 11](../part-c-fourier-pdes/11-fourier-analysis.md)). Context-extension tricks (position interpolation, NTK-aware scaling, YaRN) rescale those frequencies.
+depends only on the **relative** offset $`m - n`$ ([Ch. 13](../part-d-complex-analysis/13-complex-numbers-functions.md)). The many frequencies $`\theta_j`$ form a Fourier basis ([Ch. 11](../part-c-fourier-pdes/11-fourier-analysis.md)). Context-extension tricks (position interpolation, NTK-aware scaling, YaRN) rescale those frequencies.
 
 ### Normalisation & residuals
 
 | Component | Formula | Purpose |
 |---|---|---|
-| LayerNorm | $\gamma\odot\frac{\mathbf{x} - \mu}{\sqrt{\sigma^2 + \epsilon}} + \beta$ | fixes the scale of activations |
-| RMSNorm | $\gamma\odot\frac{\mathbf{x}}{\sqrt{\text{mean}(x_i^2) + \epsilon}}$ | cheaper, no centring; common in LLMs |
-| Residual | $\mathbf{x} + f(\mathbf{x})$ | identity-like Jacobian → gradients survive depth ([Ch. 26](26-matrix-calculus-autodiff.md)) |
+| LayerNorm | $`\gamma\odot\frac{\mathbf{x} - \mu}{\sqrt{\sigma^2 + \epsilon}} + \beta`$ | fixes the scale of activations |
+| RMSNorm | $`\gamma\odot\frac{\mathbf{x}}{\sqrt{\text{mean}(x_i^2) + \epsilon}}`$ | cheaper, no centring; common in LLMs |
+| Residual | $`\mathbf{x} + f(\mathbf{x})`$ | identity-like Jacobian → gradients survive depth ([Ch. 26](26-matrix-calculus-autodiff.md)) |
 
 ### Counting parameters and FLOPs
 
-For a standard block with width $d$ and MLP width $4d$: attention has $4d^2$ parameters and the MLP $8d^2$, so **about $12d^2$ per layer**, or $N \approx 12Ld^2$ excluding embeddings.
+For a standard block with width $`d`$ and MLP width $`4d`$: attention has $`4d^2`$ parameters and the MLP $`8d^2`$, so **about $`12d^2`$ per layer**, or $`N \approx 12Ld^2`$ excluding embeddings.
 
 | Quantity | Rule of thumb |
 |---|---|
-| Forward FLOPs per token | $\approx 2N$ (one multiply and one add per weight) |
-| Training FLOPs | $C \approx 6ND$ (forward + backward, $D$ tokens) |
-| Weights memory | $N\times$ bytes per parameter (2 for BF16) |
+| Forward FLOPs per token | $`\approx 2N`$ (one multiply and one add per weight) |
+| Training FLOPs | $`C \approx 6ND`$ (forward + backward, $`D`$ tokens) |
+| Weights memory | $`N\times`$ bytes per parameter (2 for BF16) |
 
 ### Scaling laws
 
-Loss falls as a **power law** in parameters $N$ and data $D$ (figure, bottom right):
+Loss falls as a **power law** in parameters $`N`$ and data $`D`$ (figure, bottom right):
 
 ```math
 L(N, D) = E + \frac{A}{N^{\alpha}} + \frac{B}{D^{\beta}}
 ```
 
-Hoffmann et al. (2022, "Chinchilla") fitted $E \approx 1.69$, $\alpha \approx 0.34$, $\beta \approx 0.28$ and found that for a fixed compute budget $C \approx 6ND$, $N$ and $D$ should grow together, at roughly **20 tokens per parameter**. On log–log axes a power law is a straight line, so this is the linear regression of [Ch. 25](../part-g-probability-statistics/25-mathematical-statistics.md) applied to logarithms.
+Hoffmann et al. (2022, "Chinchilla") fitted $`E \approx 1.69`$, $`\alpha \approx 0.34`$, $`\beta \approx 0.28`$ and found that for a fixed compute budget $`C \approx 6ND`$, $`N`$ and $`D`$ should grow together, at roughly **20 tokens per parameter**. On log–log axes a power law is a straight line, so this is the linear regression of [Ch. 25](../part-g-probability-statistics/25-mathematical-statistics.md) applied to logarithms.
 
 ### Decoding: turning logits into text
 
 | Strategy | Rule |
 |---|---|
-| Greedy | $\arg\max$ of the logits |
-| Temperature $T$ | sample from $\text{softmax}(\mathbf{z}/T)$: $T \to 0$ is greedy, $T > 1$ flattens |
-| Top-$k$ | keep the $k$ most likely tokens, renormalise |
-| Top-$p$ (nucleus) | keep the smallest set with cumulative probability $\ge p$ |
-| Beam search | keep the $B$ best partial sequences (a graph search, [Ch. 23](../part-f-optimization-graphs/23-graphs-combinatorial-optimization.md)) |
+| Greedy | $`\arg\max`$ of the logits |
+| Temperature $`T`$ | sample from $`\text{softmax}(\mathbf{z}/T)`$: $`T \to 0`$ is greedy, $`T > 1`$ flattens |
+| Top-$`k`$ | keep the $`k`$ most likely tokens, renormalise |
+| Top-$`p`$ (nucleus) | keep the smallest set with cumulative probability $`\ge p`$ |
+| Beam search | keep the $`B`$ best partial sequences (a graph search, [Ch. 23](../part-f-optimization-graphs/23-graphs-combinatorial-optimization.md)) |
 
-**Mixture-of-Experts (MoE):** a router computes $\text{softmax}(W_r\mathbf{x})$ and sends each token to its top-$k$ expert MLPs. Total parameters grow while the **active** parameters per token, and therefore the FLOPs, stay small.
+**Mixture-of-Experts (MoE):** a router computes $`\text{softmax}(W_r\mathbf{x})`$ and sends each token to its top-$`k`$ expert MLPs. Total parameters grow while the **active** parameters per token, and therefore the FLOPs, stay small.
 
 ## 💡 Aha! moments
 
-- **A residual stack is Euler's method** for $\mathbf{x}' = f(\mathbf{x})$ ([Ch. 1](../part-a-odes/01-first-order-odes.md)). The residual stream acts like a shared memory bus that every layer reads from and writes to.
-- **Attention is kernel smoothing.** Each output is a weighted average of the values with weights $\propto e^{\mathbf{q}\cdot\mathbf{k}/\sqrt{d}}$, a learned, content-dependent version of the Gaussian smoothing seen in the heat equation ([Ch. 12](../part-c-fourier-pdes/12-partial-differential-equations.md)).
+- **A residual stack is Euler's method** for $`\mathbf{x}' = f(\mathbf{x})`$ ([Ch. 1](../part-a-odes/01-first-order-odes.md)). The residual stream acts like a shared memory bus that every layer reads from and writes to.
+- **Attention is kernel smoothing.** Each output is a weighted average of the values with weights $`\propto e^{\mathbf{q}\cdot\mathbf{k}/\sqrt{d}}`$, a learned, content-dependent version of the Gaussian smoothing seen in the heat equation ([Ch. 12](../part-c-fourier-pdes/12-partial-differential-equations.md)).
 - **Embeddings are rows of a matrix,** and the output layer is often the same matrix transposed (tied embeddings). Predicting the next token means finding the vocabulary vector that best aligns with the final hidden state.
 
 ## ⚠️ Pitfalls
