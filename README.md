@@ -2,6 +2,8 @@
 
 > *Engineering and AI share one toolkit. These 36 one-page chapters take you from first-order ODEs to quantized transformers and agent workflows.*
 
+**Read it as a website → [karam-nus.github.io/math](https://karam-nus.github.io/math/)** · or browse the chapters right here on GitHub.
+
 This repository is a **one-page-per-chapter companion** organised around the table of contents of Erwin Kreyszig's *Advanced Engineering Mathematics* (10th ed.). Every topic in the book's 25 chapters is summarised in its own words, with figures, flowcharts and AI connections. An additional **Part H** extends the book into the mathematics behind modern AI: autodiff, optimisation, information theory, quantization, efficient inference, diffusion models, reinforcement learning and agentic workflows.
 
 Each chapter aims to **build intuition, not replace the book.** For proofs, worked examples and exercises, open Kreyszig at the section numbers listed in each chapter's ✅ checklist.
@@ -167,7 +169,7 @@ Every page follows the same layout, so you always know where to look:
 
 ## 🛠️ Regenerating the figures
 
-All 39 figures (78 SVGs, light and dark) are generated from code in [`scripts/figures/`](scripts/figures/):
+All 39 figures (78 SVGs, light and dark) are generated from code in [`scripts/figures/`](https://github.com/karam-nus/math/tree/main/scripts/figures):
 
 ```bash
 pip install -r requirements.txt
@@ -182,6 +184,10 @@ python scripts/figures/build_all.py ch32 ch33  # just some chapters
 ```
 
 Colours follow one fixed, colour-blind-checked categorical palette (`scripts/figures/style.py`). Each figure is drawn twice, and the Markdown serves the right version with `<picture>` and `prefers-color-scheme`.
+
+### Writing conventions
+
+Every page renders both on GitHub and on the website, so math uses the two forms that work in both places: inline math is written as ``$`a^2 + b^2`$`` (not `$...$`), and display math goes in a ` ```math ` block. Diagrams are ` ```mermaid ` blocks. The site's layout, styles and script live in `_layouts/`, `assets/css/` and `assets/js/`; the sidebar order comes from `_data/nav.yml`.
 
 ---
 
