@@ -41,13 +41,13 @@ flowchart TD
 
 ### Markov decision processes & value functions
 
-A Markov decision process consists of states $S$, actions $A$, transitions $P(s'\mid s, a)$, rewards $R(s, a)$ and a discount $\gamma$. A **policy** $\pi(a\mid s)$ picks actions.
+A Markov decision process consists of states $`S`$, actions $`A`$, transitions $`P(s'\mid s, a)`$, rewards $`R(s, a)`$ and a discount $`\gamma`$. A **policy** $`\pi(a\mid s)`$ picks actions.
 
 | Function | Definition | Meaning |
 |---|---|---|
-| $V^\pi(s)$ | $\mathbb{E}_\pi[G_t\mid s_t = s]$ | how good it is to be in $s$ |
-| $Q^\pi(s, a)$ | $\mathbb{E}_\pi[G_t\mid s_t = s, a_t = a]$ | how good it is to take $a$ in $s$ |
-| $A^\pi(s, a)$ | $Q^\pi(s, a) - V^\pi(s)$ | **advantage**: how much better than average |
+| $`V^\pi(s)`$ | $`\mathbb{E}_\pi[G_t\mid s_t = s]`$ | how good it is to be in $`s`$ |
+| $`Q^\pi(s, a)`$ | $`\mathbb{E}_\pi[G_t\mid s_t = s, a_t = a]`$ | how good it is to take $`a`$ in $`s`$ |
+| $`A^\pi(s, a)`$ | $`Q^\pi(s, a) - V^\pi(s)`$ | **advantage**: how much better than average |
 
 ### The Bellman equations
 
@@ -55,51 +55,51 @@ A Markov decision process consists of states $S$, actions $A$, transitions $P(s'
 V^{*}(s) = \max_{a}\Big[R(s, a) + \gamma\sum_{s'}P(s'\mid s, a)\,V^{*}(s')\Big]
 ```
 
-This is [Ch. 23](../part-f-optimization-graphs/23-graphs-combinatorial-optimization.md)'s shortest-path recursion with probabilities and discounting. **Value iteration** applies the right-hand side repeatedly. Because the Bellman operator is a $\gamma$-**contraction**, it converges to the unique fixed point by Banach's fixed-point theorem, the same fixed-point iteration as in [Ch. 19](../part-e-numerics/19-numerics-in-general.md) (figure, left).
+This is [Ch. 23](../part-f-optimization-graphs/23-graphs-combinatorial-optimization.md)'s shortest-path recursion with probabilities and discounting. **Value iteration** applies the right-hand side repeatedly. Because the Bellman operator is a $`\gamma`$-**contraction**, it converges to the unique fixed point by Banach's fixed-point theorem, the same fixed-point iteration as in [Ch. 19](../part-e-numerics/19-numerics-in-general.md) (figure, left).
 
 ### Learning from experience
 
 | Method | Update | Idea |
 |---|---|---|
-| **TD(0)** | $V(s) \leftarrow V(s) + \alpha\big[r + \gamma V(s') - V(s)\big]$ | bootstrap: move toward reward plus discounted guess |
-| **Q-learning** | $Q(s,a) \leftarrow Q(s,a) + \alpha\big[r + \gamma\max_{a'}Q(s',a') - Q(s,a)\big]$ | off-policy, learns $Q^*$ directly |
-| **DQN** | Q-learning with a neural $Q_\theta$, replay buffer and target network | Atari from pixels |
+| **TD(0)** | $`V(s) \leftarrow V(s) + \alpha\big[r + \gamma V(s') - V(s)\big]`$ | bootstrap: move toward reward plus discounted guess |
+| **Q-learning** | $`Q(s,a) \leftarrow Q(s,a) + \alpha\big[r + \gamma\max_{a'}Q(s',a') - Q(s,a)\big]`$ | off-policy, learns $`Q^*`$ directly |
+| **DQN** | Q-learning with a neural $`Q_\theta`$, replay buffer and target network | Atari from pixels |
 
 ### Policy gradients
 
-Parametrise the policy $\pi_\theta$ and climb $J(\theta) = \mathbb{E}[G]$. The **log-derivative trick** $\nabla p = p\,\nabla\log p$ gives
+Parametrise the policy $`\pi_\theta`$ and climb $`J(\theta) = \mathbb{E}[G]`$. The **log-derivative trick** $`\nabla p = p\,\nabla\log p`$ gives
 
 ```math
 \nabla_\theta J = \mathbb{E}_{\pi_\theta}\Big[\nabla_\theta\log\pi_\theta(a\mid s)\;A(s, a)\Big]
 ```
 
-In words: increase the probability of actions that did better than expected. Subtracting a **baseline** such as $V(s)$ reduces variance without adding bias. **PPO** keeps each update small with a clipped ratio $r = \pi_\theta/\pi_{\text{old}}$: $\ \min\big(rA,\ \operatorname{clip}(r, 1-\epsilon, 1+\epsilon)A\big)$.
+In words: increase the probability of actions that did better than expected. Subtracting a **baseline** such as $`V(s)`$ reduces variance without adding bias. **PPO** keeps each update small with a clipped ratio $`r = \pi_\theta/\pi_{\text{old}}`$: $`\ \min\big(rA,\ \operatorname{clip}(r, 1-\epsilon, 1+\epsilon)A\big)`$.
 
 ### Exploration: multi-armed bandits
 
 | Strategy | Choose arm | Regret growth |
 |---|---|---|
 | ε-greedy | random with prob. ε, else best estimate | linear (explores forever) |
-| **UCB1** | $\arg\max_a\ \hat\mu_a + \sqrt{2\ln t / n_a}$ (optimism under uncertainty) | logarithmic |
-| **Thompson sampling** | sample $\theta_a \sim$ posterior, pick the best ([Ch. 29](29-bayesian-inference-sampling.md)) | logarithmic, strong in practice |
+| **UCB1** | $`\arg\max_a\ \hat\mu_a + \sqrt{2\ln t / n_a}`$ (optimism under uncertainty) | logarithmic |
+| **Thompson sampling** | sample $`\theta_a \sim`$ posterior, pick the best ([Ch. 29](29-bayesian-inference-sampling.md)) | logarithmic, strong in practice |
 
-No strategy can beat $\Omega(\log T)$ regret (Lai–Robbins). MCTS applies UCB to every node of a search tree (UCT), which is how AlphaGo-style planning chooses moves.
+No strategy can beat $`\Omega(\log T)`$ regret (Lai–Robbins). MCTS applies UCB to every node of a search tree (UCT), which is how AlphaGo-style planning chooses moves.
 
 ### RL for language models
 
 | Stage | Math |
 |---|---|
-| **Reward model** (Bradley–Terry) | $P(y_w \succ y_l) = \sigma\big(r(y_w) - r(y_l)\big)$, fitted on human preference pairs |
-| **RLHF objective** | $\max_\pi\ \mathbb{E}[r(x, y)] - \beta\,D_{KL}(\pi\Vert\pi_{\text{ref}})$ ([Ch. 28](28-information-theory.md)) |
-| **DPO** (no explicit RL) | $-\log\sigma\Big(\beta\log\frac{\pi(y_w)}{\pi_{\text{ref}}(y_w)} - \beta\log\frac{\pi(y_l)}{\pi_{\text{ref}}(y_l)}\Big)$ |
-| **GRPO** | sample a group of $G$ answers per prompt; advantage = (reward − group mean) / group std; no value network |
+| **Reward model** (Bradley–Terry) | $`P(y_w \succ y_l) = \sigma\big(r(y_w) - r(y_l)\big)`$, fitted on human preference pairs |
+| **RLHF objective** | $`\max_\pi\ \mathbb{E}[r(x, y)] - \beta\,D_{KL}(\pi\Vert\pi_{\text{ref}})`$ ([Ch. 28](28-information-theory.md)) |
+| **DPO** (no explicit RL) | $`-\log\sigma\Big(\beta\log\frac{\pi(y_w)}{\pi_{\text{ref}}(y_w)} - \beta\log\frac{\pi(y_l)}{\pi_{\text{ref}}(y_l)}\Big)`$ |
+| **GRPO** | sample a group of $`G`$ answers per prompt; advantage = (reward − group mean) / group std; no value network |
 | **RLVR** | rewards from verifiers (unit tests, exact-match math answers), which feed reasoning-model training |
 
 ## 💡 Aha! moments
 
-- **DPO is a closed-form shortcut.** The KL-regularised objective has the optimal policy $\pi^* \propto \pi_{\text{ref}}\,e^{r/\beta}$. Solve for $r$, substitute into Bradley–Terry, and the reward model disappears, leaving a classification-style loss on preference pairs.
-- **The discount factor sets a horizon:** $\sum\gamma^k = \frac{1}{1-\gamma}$, so $\gamma = 0.99$ means the agent effectively looks about 100 steps ahead.
-- **Reward hacking is Goodhart's law in mathematical form.** Optimise a proxy hard enough and it diverges from the true goal. The KL penalty to $\pi_{\text{ref}}$ limits how far the policy can drift.
+- **DPO is a closed-form shortcut.** The KL-regularised objective has the optimal policy $`\pi^* \propto \pi_{\text{ref}}\,e^{r/\beta}`$. Solve for $`r`$, substitute into Bradley–Terry, and the reward model disappears, leaving a classification-style loss on preference pairs.
+- **The discount factor sets a horizon:** $`\sum\gamma^k = \frac{1}{1-\gamma}`$, so $`\gamma = 0.99`$ means the agent effectively looks about 100 steps ahead.
+- **Reward hacking is Goodhart's law in mathematical form.** Optimise a proxy hard enough and it diverges from the true goal. The KL penalty to $`\pi_{\text{ref}}`$ limits how far the policy can drift.
 
 ## ⚠️ Pitfalls
 

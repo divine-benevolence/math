@@ -1,0 +1,65 @@
+# Sidebar and pager order. Generated from the README chapter tables; keep the two in step.
+- part: "Part A"
+  name: "Ordinary Differential Equations"
+  chapters:
+    - { n: "1", title: "First-Order ODEs", path: "/chapters/part-a-odes/01-first-order-odes" }
+    - { n: "2", title: "Second-Order Linear ODEs", path: "/chapters/part-a-odes/02-second-order-linear-odes" }
+    - { n: "3", title: "Higher-Order Linear ODEs", path: "/chapters/part-a-odes/03-higher-order-linear-odes" }
+    - { n: "4", title: "Systems of ODEs · Phase Plane", path: "/chapters/part-a-odes/04-systems-phase-plane" }
+    - { n: "5", title: "Series Solutions · Special Functions", path: "/chapters/part-a-odes/05-series-solutions-special-functions" }
+    - { n: "6", title: "Laplace Transforms", path: "/chapters/part-a-odes/06-laplace-transforms" }
+- part: "Part B"
+  name: "Linear Algebra · Vector Calculus"
+  chapters:
+    - { n: "7", title: "Matrices, Vectors, Determinants, Linear Systems", path: "/chapters/part-b-linear-algebra-vector-calculus/07-linear-algebra-matrices-systems" }
+    - { n: "8", title: "Matrix Eigenvalue Problems", path: "/chapters/part-b-linear-algebra-vector-calculus/08-eigenvalue-problems" }
+    - { n: "9", title: "Vector Differential Calculus: Grad, Div, Curl", path: "/chapters/part-b-linear-algebra-vector-calculus/09-vector-differential-calculus" }
+    - { n: "10", title: "Vector Integral Calculus: Integral Theorems", path: "/chapters/part-b-linear-algebra-vector-calculus/10-vector-integral-calculus" }
+- part: "Part C"
+  name: "Fourier Analysis · Partial Differential Equations"
+  chapters:
+    - { n: "11", title: "Fourier Analysis", path: "/chapters/part-c-fourier-pdes/11-fourier-analysis" }
+    - { n: "12", title: "Partial Differential Equations", path: "/chapters/part-c-fourier-pdes/12-partial-differential-equations" }
+- part: "Part D"
+  name: "Complex Analysis"
+  chapters:
+    - { n: "13", title: "Complex Numbers & Functions", path: "/chapters/part-d-complex-analysis/13-complex-numbers-functions" }
+    - { n: "14", title: "Complex Integration", path: "/chapters/part-d-complex-analysis/14-complex-integration" }
+    - { n: "15", title: "Power Series · Taylor Series", path: "/chapters/part-d-complex-analysis/15-power-series-taylor-series" }
+    - { n: "16", title: "Laurent Series · Residue Integration", path: "/chapters/part-d-complex-analysis/16-laurent-series-residue-integration" }
+    - { n: "17", title: "Conformal Mapping", path: "/chapters/part-d-complex-analysis/17-conformal-mapping" }
+    - { n: "18", title: "Complex Analysis & Potential Theory", path: "/chapters/part-d-complex-analysis/18-complex-analysis-potential-theory" }
+- part: "Part E"
+  name: "Numeric Analysis"
+  chapters:
+    - { n: "19", title: "Numerics in General", path: "/chapters/part-e-numerics/19-numerics-in-general" }
+    - { n: "20", title: "Numeric Linear Algebra", path: "/chapters/part-e-numerics/20-numeric-linear-algebra" }
+    - { n: "21", title: "Numerics for ODEs & PDEs", path: "/chapters/part-e-numerics/21-numerics-odes-pdes" }
+- part: "Part F"
+  name: "Optimization · Graphs"
+  chapters:
+    - { n: "22", title: "Unconstrained Optimization · Linear Programming", path: "/chapters/part-f-optimization-graphs/22-optimization-linear-programming" }
+    - { n: "23", title: "Graphs · Combinatorial Optimization", path: "/chapters/part-f-optimization-graphs/23-graphs-combinatorial-optimization" }
+- part: "Part G"
+  name: "Probability · Statistics"
+  chapters:
+    - { n: "24", title: "Data Analysis · Probability Theory", path: "/chapters/part-g-probability-statistics/24-data-analysis-probability" }
+    - { n: "25", title: "Mathematical Statistics", path: "/chapters/part-g-probability-statistics/25-mathematical-statistics" }
+- part: "Part H"
+  name: "Mathematics for AI, Agents & Efficient Models"
+  chapters:
+    - { n: "26", title: "Matrix Calculus, Tensors & Autodiff", path: "/chapters/part-h-math-for-ai/26-matrix-calculus-autodiff" }
+    - { n: "27", title: "Optimization for ML", path: "/chapters/part-h-math-for-ai/27-optimization-for-ml" }
+    - { n: "28", title: "Information Theory", path: "/chapters/part-h-math-for-ai/28-information-theory" }
+    - { n: "29", title: "Bayesian Inference, Sampling & Monte Carlo", path: "/chapters/part-h-math-for-ai/29-bayesian-inference-sampling" }
+    - { n: "30", title: "Low-Rank Methods: SVD, PCA, Embeddings, LoRA", path: "/chapters/part-h-math-for-ai/30-low-rank-svd-pca" }
+    - { n: "31", title: "Neural Networks & Transformers", path: "/chapters/part-h-math-for-ai/31-neural-networks-transformers" }
+    - { n: "32", title: "Number Formats & Quantization", path: "/chapters/part-h-math-for-ai/32-number-formats-quantization" }
+    - { n: "33", title: "Model Compression & Efficient Inference", path: "/chapters/part-h-math-for-ai/33-efficient-inference" }
+    - { n: "34", title: "Stochastic Processes & Diffusion Models", path: "/chapters/part-h-math-for-ai/34-stochastic-processes-diffusion" }
+    - { n: "35", title: "Reinforcement Learning", path: "/chapters/part-h-math-for-ai/35-reinforcement-learning" }
+    - { n: "36", title: "Agentic Workflows", path: "/chapters/part-h-math-for-ai/36-agentic-workflows" }
+- part: "Appendix"
+  name: "Reference"
+  chapters:
+    - { n: "A3", title: "Formula Sheet", path: "/chapters/appendix/A3-auxiliary-formulas" }

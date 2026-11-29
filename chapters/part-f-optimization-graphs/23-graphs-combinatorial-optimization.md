@@ -9,14 +9,14 @@
 
 ## 🧭 The big picture
 
-A **graph** $G = (V, E)$ is a set of vertices joined by edges, which may be directed and may carry weights. Combinatorial optimisation asks for the best *discrete* structure inside a graph:
+A **graph** $`G = (V, E)`$ is a set of vertices joined by edges, which may be directed and may carry weights. Combinatorial optimisation asks for the best *discrete* structure inside a graph:
 
 | Problem | Question | Classic algorithm | Cost |
 |---|---|---|---|
-| Shortest path | cheapest route from $s$ to $t$? | Moore's BFS (unweighted), **Dijkstra** | $O(m\log n)$ with a heap |
-| Minimum spanning tree | cheapest way to connect everything? | **Kruskal**, **Prim** (greedy) | $O(m\log n)$ |
+| Shortest path | cheapest route from $`s`$ to $`t`$? | Moore's BFS (unweighted), **Dijkstra** | $`O(m\log n)`$ with a heap |
+| Minimum spanning tree | cheapest way to connect everything? | **Kruskal**, **Prim** (greedy) | $`O(m\log n)`$ |
 | Maximum flow | how much can the network carry? | **Ford–Fulkerson** (augmenting paths) | polynomial (Edmonds–Karp) |
-| Assignment / matching | best pairing of two sets? | augmenting paths, Hungarian method | $O(n^3)$ |
+| Assignment / matching | best pairing of two sets? | augmenting paths, Hungarian method | $`O(n^3)`$ |
 
 <p align="center">
   <picture>
@@ -25,7 +25,7 @@ A **graph** $G = (V, E)$ is a set of vertices joined by edges, which may be dire
   </picture>
 </p>
 
-The same graph gives **different trees** depending on the question. A shortest-path tree minimises distances *from $s$*. A spanning tree minimises the *total* edge weight.
+The same graph gives **different trees** depending on the question. A shortest-path tree minimises distances *from $`s`$*. A spanning tree minimises the *total* edge weight.
 
 ## 🗺️ Concept map
 
@@ -48,12 +48,12 @@ flowchart TD
 
 | § | Idea | Key fact |
 |---|---|---|
-| 23.1 | **Graphs and digraphs**: degree, paths, cycles, adjacency matrix $A$, incidence matrix | $(A^k)_{ij}$ = number of walks of length $k$ from $i$ to $j$ |
-| 23.2 | **Shortest paths, complexity**: Moore's BFS; polynomial vs exponential time | BFS: $O(m)$ for unweighted graphs |
-| 23.3 | **Bellman's principle, Dijkstra's algorithm** | $d(v) = \min_{u}\,[d(u) + w(u,v)]$ |
+| 23.1 | **Graphs and digraphs**: degree, paths, cycles, adjacency matrix $`A`$, incidence matrix | $`(A^k)_{ij}`$ = number of walks of length $`k`$ from $`i`$ to $`j`$ |
+| 23.2 | **Shortest paths, complexity**: Moore's BFS; polynomial vs exponential time | BFS: $`O(m)`$ for unweighted graphs |
+| 23.3 | **Bellman's principle, Dijkstra's algorithm** | $`d(v) = \min_{u}\,[d(u) + w(u,v)]`$ |
 | 23.4 | **Shortest spanning trees: greedy (Kruskal)** | sort edges, add if no cycle (union–find) |
 | 23.5 | **Prim's algorithm** | grow a single tree from a root |
-| 23.6 | **Flows in networks**: capacity, conservation, cuts | flow value $\le$ capacity of any cut |
+| 23.6 | **Flows in networks**: capacity, conservation, cuts | flow value $`\le`$ capacity of any cut |
 | 23.7 | **Maximum flow: Ford–Fulkerson** | stop when no augmenting path exists ⇒ max-flow = min-cut |
 | 23.8 | **Bipartite graphs, assignment problems** | maximum matching via augmenting paths |
 
@@ -69,11 +69,11 @@ d(v) = \min_{u \to v}\big[d(u) + w(u, v)\big] \qquad\longleftrightarrow\qquad V(
 
 ### Complexity in one table
 
-| Growth | $n = 10$ | $n = 100$ | Feasible? |
+| Growth | $`n = 10`$ | $`n = 100`$ | Feasible? |
 |---|---|---|---|
-| $n\log n$ | 33 | 664 | always |
-| $n^3$ | 1,000 | $10^6$ | yes |
-| $2^n$ | 1,024 | $10^{30}$ | no (brute-force TSP and many subset problems) |
+| $`n\log n`$ | 33 | 664 | always |
+| $`n^3`$ | 1,000 | $`10^6`$ | yes |
+| $`2^n`$ | 1,024 | $`10^{30}`$ | no (brute-force TSP and many subset problems) |
 
 ## 💡 Aha! moments
 
@@ -95,7 +95,7 @@ d(v) = \min_{u \to v}\big[d(u) + w(u, v)\big] \qquad\longleftrightarrow\qquad V(
 
 - Dijkstra **fails with negative edge weights**. Use Bellman–Ford, which also detects negative cycles.
 - Greedy algorithms work for spanning trees (matroid structure) but are **not** optimal in general, for example for the travelling salesman problem.
-- An adjacency matrix costs $O(n^2)$ memory. Use adjacency lists for sparse graphs.
+- An adjacency matrix costs $`O(n^2)`$ memory. Use adjacency lists for sparse graphs.
 
 ## 🧪 Try it
 
