@@ -2,7 +2,7 @@
 
 > *Engineering and AI share one toolkit. These 36 one-page chapters take you from first-order ODEs to quantized transformers and agent workflows.*
 
-**Read it as a website → [karam-nus.github.io/math](https://karam-nus.github.io/math/)** · or browse the chapters right here on GitHub.
+**Read it as a website → [divine-benevolence.github.io/math](https://divine-benevolence.github.io/math/)** · or browse the chapters right here on GitHub.
 
 This repository is a **one-page-per-chapter companion** organised around the table of contents of Erwin Kreyszig's *Advanced Engineering Mathematics* (10th ed.). Every topic in the book's 25 chapters is summarised in its own words, with figures, flowcharts and AI connections. An additional **Part H** extends the book into the mathematics behind modern AI: autodiff, optimisation, information theory, quantization, efficient inference, diffusion models, reinforcement learning and agentic workflows.
 
@@ -169,7 +169,7 @@ Every page follows the same layout, so you always know where to look:
 
 ## 🛠️ Regenerating the figures
 
-All 39 figures (78 SVGs, light and dark) are generated from code in [`scripts/figures/`](https://github.com/karam-nus/math/tree/main/scripts/figures):
+All 39 figures (78 SVGs, light and dark) are generated from code in [`scripts/figures/`](https://github.com/divine-benevolence/math/tree/main/scripts/figures):
 
 ```bash
 pip install -r requirements.txt
