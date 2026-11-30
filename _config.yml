@@ -2,7 +2,7 @@ title: "Advanced Engineering Mathematics"
 short_title: "Engineering Math"
 description: "A visual, one-page-per-chapter companion to Kreyszig's Advanced Engineering Mathematics — ODEs to complex analysis, numerics to statistics — plus a Part H on the mathematics behind modern AI."
 baseurl: "/math"
-url: "https://karam-nus.github.io"
+url: "https://divine-benevolence.github.io"
 
 markdown: kramdown
 highlighter: rouge
