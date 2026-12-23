@@ -1,65 +1,75 @@
-# Sidebar and pager order. Generated from the README chapter tables; keep the two in step.
-- part: "Part A"
-  name: "Ordinary Differential Equations"
-  chapters:
-    - { n: "1", title: "First-Order ODEs", path: "/chapters/part-a-odes/01-first-order-odes" }
-    - { n: "2", title: "Second-Order Linear ODEs", path: "/chapters/part-a-odes/02-second-order-linear-odes" }
-    - { n: "3", title: "Higher-Order Linear ODEs", path: "/chapters/part-a-odes/03-higher-order-linear-odes" }
-    - { n: "4", title: "Systems of ODEs · Phase Plane", path: "/chapters/part-a-odes/04-systems-phase-plane" }
-    - { n: "5", title: "Series Solutions · Special Functions", path: "/chapters/part-a-odes/05-series-solutions-special-functions" }
-    - { n: "6", title: "Laplace Transforms", path: "/chapters/part-a-odes/06-laplace-transforms" }
-- part: "Part B"
-  name: "Linear Algebra · Vector Calculus"
-  chapters:
-    - { n: "7", title: "Matrices, Vectors, Determinants, Linear Systems", path: "/chapters/part-b-linear-algebra-vector-calculus/07-linear-algebra-matrices-systems" }
-    - { n: "8", title: "Matrix Eigenvalue Problems", path: "/chapters/part-b-linear-algebra-vector-calculus/08-eigenvalue-problems" }
-    - { n: "9", title: "Vector Differential Calculus: Grad, Div, Curl", path: "/chapters/part-b-linear-algebra-vector-calculus/09-vector-differential-calculus" }
-    - { n: "10", title: "Vector Integral Calculus: Integral Theorems", path: "/chapters/part-b-linear-algebra-vector-calculus/10-vector-integral-calculus" }
-- part: "Part C"
-  name: "Fourier Analysis · Partial Differential Equations"
-  chapters:
-    - { n: "11", title: "Fourier Analysis", path: "/chapters/part-c-fourier-pdes/11-fourier-analysis" }
-    - { n: "12", title: "Partial Differential Equations", path: "/chapters/part-c-fourier-pdes/12-partial-differential-equations" }
-- part: "Part D"
-  name: "Complex Analysis"
-  chapters:
-    - { n: "13", title: "Complex Numbers & Functions", path: "/chapters/part-d-complex-analysis/13-complex-numbers-functions" }
-    - { n: "14", title: "Complex Integration", path: "/chapters/part-d-complex-analysis/14-complex-integration" }
-    - { n: "15", title: "Power Series · Taylor Series", path: "/chapters/part-d-complex-analysis/15-power-series-taylor-series" }
-    - { n: "16", title: "Laurent Series · Residue Integration", path: "/chapters/part-d-complex-analysis/16-laurent-series-residue-integration" }
-    - { n: "17", title: "Conformal Mapping", path: "/chapters/part-d-complex-analysis/17-conformal-mapping" }
-    - { n: "18", title: "Complex Analysis & Potential Theory", path: "/chapters/part-d-complex-analysis/18-complex-analysis-potential-theory" }
-- part: "Part E"
-  name: "Numeric Analysis"
-  chapters:
-    - { n: "19", title: "Numerics in General", path: "/chapters/part-e-numerics/19-numerics-in-general" }
-    - { n: "20", title: "Numeric Linear Algebra", path: "/chapters/part-e-numerics/20-numeric-linear-algebra" }
-    - { n: "21", title: "Numerics for ODEs & PDEs", path: "/chapters/part-e-numerics/21-numerics-odes-pdes" }
-- part: "Part F"
-  name: "Optimization · Graphs"
-  chapters:
-    - { n: "22", title: "Unconstrained Optimization · Linear Programming", path: "/chapters/part-f-optimization-graphs/22-optimization-linear-programming" }
-    - { n: "23", title: "Graphs · Combinatorial Optimization", path: "/chapters/part-f-optimization-graphs/23-graphs-combinatorial-optimization" }
-- part: "Part G"
-  name: "Probability · Statistics"
-  chapters:
-    - { n: "24", title: "Data Analysis · Probability Theory", path: "/chapters/part-g-probability-statistics/24-data-analysis-probability" }
-    - { n: "25", title: "Mathematical Statistics", path: "/chapters/part-g-probability-statistics/25-mathematical-statistics" }
-- part: "Part H"
-  name: "Mathematics for AI, Agents & Efficient Models"
-  chapters:
-    - { n: "26", title: "Matrix Calculus, Tensors & Autodiff", path: "/chapters/part-h-math-for-ai/26-matrix-calculus-autodiff" }
-    - { n: "27", title: "Optimization for ML", path: "/chapters/part-h-math-for-ai/27-optimization-for-ml" }
-    - { n: "28", title: "Information Theory", path: "/chapters/part-h-math-for-ai/28-information-theory" }
-    - { n: "29", title: "Bayesian Inference, Sampling & Monte Carlo", path: "/chapters/part-h-math-for-ai/29-bayesian-inference-sampling" }
-    - { n: "30", title: "Low-Rank Methods: SVD, PCA, Embeddings, LoRA", path: "/chapters/part-h-math-for-ai/30-low-rank-svd-pca" }
-    - { n: "31", title: "Neural Networks & Transformers", path: "/chapters/part-h-math-for-ai/31-neural-networks-transformers" }
-    - { n: "32", title: "Number Formats & Quantization", path: "/chapters/part-h-math-for-ai/32-number-formats-quantization" }
-    - { n: "33", title: "Model Compression & Efficient Inference", path: "/chapters/part-h-math-for-ai/33-efficient-inference" }
-    - { n: "34", title: "Stochastic Processes & Diffusion Models", path: "/chapters/part-h-math-for-ai/34-stochastic-processes-diffusion" }
-    - { n: "35", title: "Reinforcement Learning", path: "/chapters/part-h-math-for-ai/35-reinforcement-learning" }
-    - { n: "36", title: "Agentic Workflows", path: "/chapters/part-h-math-for-ai/36-agentic-workflows" }
-- part: "Appendix"
-  name: "Reference"
-  chapters:
-    - { n: "A3", title: "Formula Sheet", path: "/chapters/appendix/A3-auxiliary-formulas" }
+# Order, numbers, titles and teasers. "line" is the colour of a part. The last page is always the sources.
+- part: "Start here"
+  line: 0
+  pages:
+    - {url: /, title: "The string"}
+    - {url: /big_picture, title: "The Big Picture"}
+    - {url: /board, title: "The Formula Board"}
+    - {url: /paths, title: "Paths and bridges"}
+- part: "How things change"
+  line: 1
+  pages:
+    - {url: /chapters/part-a-odes/01-first-order-odes, n: "1", k: 2, title: "First-Order ODEs", tease: "A rule for the slope at every point, and the curves that obey it."}
+    - {url: /chapters/part-a-odes/02-second-order-linear-odes, n: "2", k: 3, title: "Second-Order Linear ODEs", tease: "Springs, swings and circuits. One equation, three ways to come to rest."}
+    - {url: /chapters/part-a-odes/03-higher-order-linear-odes, n: "3", k: 4, title: "Higher-Order Linear ODEs", tease: "The roots of a polynomial tell you what grows, fades or rings."}
+    - {url: /chapters/part-a-odes/04-systems-phase-plane, n: "4", k: 5, title: "Systems and the Phase Plane", tease: "Two numbers tell you the fate of a whole system."}
+    - {url: /chapters/part-a-odes/05-series-solutions-special-functions, n: "5", k: 6, title: "Series Solutions and Special Functions", tease: "Drums, spheres and the functions that were named after people."}
+    - {url: /chapters/part-a-odes/06-laplace-transforms, n: "6", k: 7, title: "Laplace Transforms", tease: "Turn calculus into algebra, solve it, and turn back."}
+- part: "Tables and fields"
+  line: 2
+  pages:
+    - {url: /chapters/part-b-linear-algebra-vector-calculus/07-linear-algebra-matrices-systems, n: "7", k: 8, title: "Matrices and Linear Systems", tease: "A machine that moves every point of a picture at once."}
+    - {url: /chapters/part-b-linear-algebra-vector-calculus/08-eigenvalue-problems, n: "8", k: 9, title: "Eigenvalues", tease: "The few directions a matrix does not turn."}
+    - {url: /chapters/part-b-linear-algebra-vector-calculus/09-vector-differential-calculus, n: "9", k: 10, title: "Grad, Div and Curl", tease: "Uphill, outflow and swirl, asked at one point."}
+    - {url: /chapters/part-b-linear-algebra-vector-calculus/10-vector-integral-calculus, n: "10", k: 11, title: "Integral Theorems", tease: "What happens inside can be read off at the edge."}
+- part: "Waves and heat"
+  line: 3
+  pages:
+    - {url: /chapters/part-c-fourier-pdes/11-fourier-analysis, n: "11", k: 12, title: "Fourier Analysis", tease: "Every sound is a recipe of pure notes."}
+    - {url: /chapters/part-c-fourier-pdes/12-partial-differential-equations, n: "12", k: 13, title: "Partial Differential Equations", tease: "Waves run, heat spreads, and potentials settle."}
+- part: "Numbers that turn"
+  line: 4
+  pages:
+    - {url: /chapters/part-d-complex-analysis/13-complex-numbers-functions, n: "13", k: 14, title: "Complex Numbers and Functions", tease: "Multiplying means turning. So does the position code of a transformer."}
+    - {url: /chapters/part-d-complex-analysis/14-complex-integration, n: "14", k: 15, title: "Complex Integration", tease: "Only the points you go around count."}
+    - {url: /chapters/part-d-complex-analysis/15-power-series-taylor-series, n: "15", k: 16, title: "Power Series and Taylor Series", tease: "How far a guess from one spot can reach."}
+    - {url: /chapters/part-d-complex-analysis/16-laurent-series-residue-integration, n: "16", k: 17, title: "Residues", tease: "Hard integrals, solved by counting poles."}
+    - {url: /chapters/part-d-complex-analysis/17-conformal-mapping, n: "17", k: 18, title: "Conformal Mapping", tease: "Bend the plane and keep every corner."}
+    - {url: /chapters/part-d-complex-analysis/18-complex-analysis-potential-theory, n: "18", k: 19, title: "Potential Theory", tease: "Heat, electricity and flowing water share one solution."}
+- part: "Answers from a computer"
+  line: 5
+  pages:
+    - {url: /chapters/part-e-numerics/19-numerics-in-general, n: "19", k: 20, title: "Numerics in General", tease: "Good answers from numbers with too few digits."}
+    - {url: /chapters/part-e-numerics/20-numeric-linear-algebra, n: "20", k: 21, title: "Numeric Linear Algebra", tease: "How far can you trust an answer? Ask before you compute it."}
+    - {url: /chapters/part-e-numerics/21-numerics-odes-pdes, n: "21", k: 22, title: "Numerics for ODEs and PDEs", tease: "Small steps in time, and why some of them explode."}
+- part: "The best choice"
+  line: 6
+  pages:
+    - {url: /chapters/part-f-optimization-graphs/22-optimization-linear-programming, n: "22", k: 23, title: "Steepest Descent and Linear Programming", tease: "The best plan is always in a corner."}
+    - {url: /chapters/part-f-optimization-graphs/23-graphs-combinatorial-optimization, n: "23", k: 24, title: "Graphs and Combinatorial Optimization", tease: "Shortest ways, cheapest nets and full pipes."}
+- part: "Chance and evidence"
+  line: 7
+  pages:
+    - {url: /chapters/part-g-probability-statistics/24-data-analysis-probability, n: "24", k: 25, title: "Probability", tease: "Counting a thousand people settles most riddles."}
+    - {url: /chapters/part-g-probability-statistics/25-mathematical-statistics, n: "25", k: 26, title: "Statistics", tease: "How sure are you, and is it more than luck?"}
+- part: "The mathematics of AI"
+  line: 8
+  pages:
+    - {url: /chapters/part-h-math-for-ai/26-matrix-calculus-autodiff, n: "26", k: 27, title: "Matrix Calculus and Autodiff", tease: "One walk backwards gives every weight its share of the blame."}
+    - {url: /chapters/part-h-math-for-ai/27-optimization-for-ml, n: "27", k: 28, title: "Optimization for Machine Learning", tease: "Downhill in a billion directions."}
+    - {url: /chapters/part-h-math-for-ai/28-information-theory, n: "28", k: 29, title: "Information Theory", tease: "Surprise, measured in bits."}
+    - {url: /chapters/part-h-math-for-ai/29-bayesian-inference-sampling, n: "29", k: 30, title: "Bayesian Inference and Monte Carlo", tease: "Change your mind by the right amount."}
+    - {url: /chapters/part-h-math-for-ai/30-low-rank-svd-pca, n: "30", k: 31, title: "SVD, PCA, Embeddings and LoRA", tease: "Say the most important thing first."}
+    - {url: /chapters/part-h-math-for-ai/31-neural-networks-transformers, n: "31", k: 32, title: "Neural Networks and Transformers", tease: "Attention, positions, scaling laws, and picking the next word."}
+    - {url: /chapters/part-h-math-for-ai/32-number-formats-quantization, n: "32", k: 33, title: "Number Formats and Quantization", tease: "Fewer marks on the ruler."}
+    - {url: /chapters/part-h-math-for-ai/33-efficient-inference, n: "33", k: 34, title: "Compression and Efficient Inference", tease: "The arithmetic is fast. The memory is far away."}
+    - {url: /chapters/part-h-math-for-ai/34-stochastic-processes-diffusion, n: "34", k: 35, title: "Stochastic Processes and Diffusion", tease: "Run the spreading of ink backwards."}
+    - {url: /chapters/part-h-math-for-ai/35-reinforcement-learning, n: "35", k: 36, title: "Reinforcement Learning", tease: "Good places next to good places."}
+    - {url: /chapters/part-h-math-for-ai/36-agentic-workflows, n: "36", k: 37, title: "Agentic Workflows", tease: "Twenty steps that each work nine times out of ten."}
+- part: "Reference"
+  line: 0
+  pages:
+    - {url: /chapters/appendix/A3-auxiliary-formulas, n: "A3", k: 38, title: "Formula Sheet", tease: "Identities, series and coordinates in one place."}
+    - {url: /labs, title: "All the labs"}
+    - {url: /glossary, title: "Glossary"}
+    - {url: /sources, title: "Sources & Further Reading"}

@@ -1,13 +1,22 @@
-# 25 · Mathematical Statistics
-
-> *Statistics answers three questions: what does the data say, how sure can we be, and how likely is it that the pattern is a fluke?*
-
-**Part G · Probability, Statistics** · Kreyszig §25.1–25.9 · ⏱ ~12 min · Prereqs: [Ch. 24](24-data-analysis-probability.md)
-[← Probability](24-data-analysis-probability.md) · [Index](../../README.md) · [Next Part: Math for AI →](../part-h-math-for-ai/26-matrix-calculus-autodiff.md)
-
+---
+title: "Mathematical Statistics"
+dek: "Statistics answers three questions: what does the data say, how sure can we be, and how likely is it that the pattern is a fluke?"
+ten: "You want to know how many sweets in a huge jar are red. You cannot count them all, so you take a handful. Another handful will give a slightly different answer. So you do not say '30 percent'. You say 'between 25 and 35 percent'. A bigger handful makes the gap narrower, but slowly: to make it half as wide you need four times as many sweets."
+try: "Take 20 sweets or beads from a bag of two colours, count, put them back and shake. Do it five times and write down the five answers. That spread is the thing statistics is about."
+mins: 12
+quiz:
+- q: "Model A scores 81%, model B 80%, on 500 questions. Is A better?"
+  a: "You cannot tell. The error bar is about 3.5 points on each side. Compare them question by question, or ask many more questions."
+- q: "The p-value is 0.03. Is the chance that there is no effect 3%?"
+  a: "No. It says that data like this would turn up 3% of the time if there were no effect."
+- q: "You try 20 ideas that do nothing, each at the 5% level. How many look good?"
+  a: "One, on average. The chance of at least one is 64%."
+src: [kreyszig, blitz, wasserman, scipy]
 ---
 
-## 🧭 The big picture
+Follows Kreyszig sections 25.1–25.9. Read first: [Ch. 24](24-data-analysis-probability.md).
+
+## The idea
 
 Probability goes from a **known model to data**. Statistics goes the other way, from **data back to the model**:
 
@@ -26,9 +35,11 @@ Probability goes from a **known model to data**. Statistics goes the other way, 
   </picture>
 </p>
 
+<div class="lab" data-lab="intervals"></div>
+
 **How to read a 95% CI (left panel):** the *procedure* captures the true value in 95% of repeated samples. Any single interval either contains $`\mu`$ or it does not.
 
-## 🗺️ Concept map
+## How it fits together
 
 ```mermaid
 flowchart TD
@@ -42,7 +53,7 @@ flowchart TD
     S --> RG["Regression & correlation (§25.9)"]
 ```
 
-## 🔑 Core ideas, section by section
+## Section by section
 
 | § | Idea | Key formula |
 |---|---|---|
@@ -75,7 +86,7 @@ Lowering $`\alpha`$ raises $`\beta`$ unless you collect **more data**. Precision
 | comparing two variances | $`s_1^2/s_2^2`$ | $`F`$ |
 | observed vs expected counts | $`\sum (b - e)^2/e`$ | $`\chi^2`$ |
 
-## 💡 Aha! moments
+## Worth stopping for
 
 - **Benchmark scores need error bars.** A model scoring 80% on 500 questions has standard error $`\sqrt{0.8\cdot0.2/500} \approx 1.8\%`$, so a 95% CI of about ±3.5 points. A one-point gain on a leaderboard is often **noise**. Paired tests on the same questions help a lot.
 - **Maximum likelihood is the training objective.** Minimising cross-entropy loss is exactly maximising the likelihood of the training data ([Ch. 28](../part-h-math-for-ai/28-information-theory.md)). Least-squares regression is MLE under Gaussian noise.
@@ -83,7 +94,7 @@ Lowering $`\alpha`$ raises $`\beta`$ unless you collect **more data**. Precision
 - **χ² and nonparametric tests detect distribution shift** between training and live data without assuming normality.
 - **Multiple comparisons:** test 20 prompt variants at $`\alpha = 0.05`$ and you expect one false "winner" by chance. Use Bonferroni-style corrections or hold-out confirmation.
 
-## 🤖 Where it shows up
+## Where you meet it
 
 | Engineering | AI / computing |
 |---|---|
@@ -91,13 +102,13 @@ Lowering $`\alpha`$ raises $`\beta`$ unless you collect **more data**. Precision
 | Acceptance testing of supplied parts | Drift detection, data-quality monitoring |
 | Calibration curves (regression) | MLE training, scaling-law fits (regression on log–log data) |
 
-## ⚠️ Pitfalls
+## Where people slip
 
 - A p-value is **not** the probability that $`H_0`$ is true. It is $`P(\text{data this extreme}\mid H_0)`$.
 - "Not significant" does not mean "no effect". The test may simply be underpowered.
 - Correlation is not causation, and $`r`$ only measures **linear** association.
 
-## 🧪 Try it
+## Run it
 
 ```python
 import numpy as np
@@ -110,17 +121,19 @@ a, b = np.random.default_rng(0).random((2, n)) < [[0.80], [0.82]]
 print(stats.ttest_rel(a.astype(float), b.astype(float)).pvalue)
 ```
 
-## ✅ Book coverage
+```text
+95% CI: 0.765 – 0.835
+0.012858810423380102
+```
 
-- [x] 25.1 Introduction. Random Sampling
-- [x] 25.2 Point Estimation of Parameters
-- [x] 25.3 Confidence Intervals
-- [x] 25.4 Testing of Hypotheses. Decisions
-- [x] 25.5 Quality Control
-- [x] 25.6 Acceptance Sampling
-- [x] 25.7 Goodness of Fit. χ²-Test
-- [x] 25.8 Nonparametric Tests
-- [x] 25.9 Regression. Fitting Straight Lines. Correlation
+## In the book
 
----
-[← Probability](24-data-analysis-probability.md) · [Index](../../README.md) · [Next Part: Math for AI →](../part-h-math-for-ai/26-matrix-calculus-autodiff.md)
+- 25.1 Introduction. Random Sampling
+- 25.2 Point Estimation of Parameters
+- 25.3 Confidence Intervals
+- 25.4 Testing of Hypotheses. Decisions
+- 25.5 Quality Control
+- 25.6 Acceptance Sampling
+- 25.7 Goodness of Fit. χ²-Test
+- 25.8 Nonparametric Tests
+- 25.9 Regression. Fitting Straight Lines. Correlation

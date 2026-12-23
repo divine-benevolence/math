@@ -1,0 +1,16 @@
+short: Mathematics
+brand: Mathematics
+key: math
+math: true
+default_theme: day
+themes: [[day, Chalk], [sepia, Sepia], [night, Night], [signature, Felt], [blueprint, Blueprint], [phosphor, Phosphor], [amber, Amber], [neon, Neon]]
+fonts: "https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,400..900;1,400..900&family=Crimson+Pro:ital,wght@0,300..800;1,300..800&family=Inconsolata:wght@300..800&family=Libre+Franklin:ital,wght@0,300..800;1,400..700&display=swap"
+prose_a: Serif
+prose_b: Sans
+prev: Before this
+next: After this
+ten_title: For a ten-year-old
+search_hint: "Search: eigenvalue, residue, softmax, step size…"
+glossary_url: /glossary
+colophon: "Set in Besley, Crimson Pro and Libre Franklin. The circle on chapter n is its own times table: 144 nails, and nail k is tied to nail (n + 1) × k. Figures, labs and examples are computed, not drawn by hand."
+scripts: [/assets/js/figs2.js]

@@ -1,13 +1,22 @@
-# 31 · The Mathematics of Neural Networks & Transformers
-
-> *A transformer is built from operations covered in earlier chapters: matrix multiplication, a softmax, a few rotations from complex analysis, and the chain rule.*
-
-**Part H · Mathematics for AI** (beyond Kreyszig) · ⏱ ~14 min · Builds on: [Ch. 7](../part-b-linear-algebra-vector-calculus/07-linear-algebra-matrices-systems.md), [Ch. 13](../part-d-complex-analysis/13-complex-numbers-functions.md), [Ch. 26](26-matrix-calculus-autodiff.md), [Ch. 28](28-information-theory.md)
-[← Low-Rank Methods](30-low-rank-svd-pca.md) · [Index](../../README.md) · [Next: Number Formats & Quantization →](32-number-formats-quantization.md)
-
+---
+title: "The Mathematics of Neural Networks & Transformers"
+dek: "A transformer is built from operations covered in earlier chapters: matrix multiplication, a softmax, a few rotations from complex analysis, and the chain rule."
+ten: "Read this: 'The dog chased the ball until it was tired.' Who was tired? You looked back at 'dog'. A transformer does that for each word: it asks all the earlier words 'are you important to me?', gives each a score, and mixes in the important ones. It does this again and again, layer after layer. In the end it has a list of possible next words with a chance for each, and it picks one."
+try: "Cover the end of a sentence in a book with your hand and guess the next word. Write down three guesses and how sure you are of each. You have just been a language model."
+mins: 14
+quiz:
+- q: "Why are the scores divided by $`\\sqrt{d_k}`$?"
+  a: "A sum of $`d_k`$ products has a spread of $`\\sqrt{d_k}`$. Without the division the softmax would put everything on one word, and learning would stop."
+- q: "What does temperature 0 do?"
+  a: "It always takes the most likely word, so the same prompt gives the same text."
+- q: "A model has 7 billion parameters. Roughly how many tokens would the Chinchilla rule train it on?"
+  a: "About 140 billion, 20 per parameter. Many models since then have been trained on far more, to make them cheaper to run."
+src: [attention, rope, chinchilla, resnet, flash, gqa]
 ---
 
-## 🧭 The big picture
+Read first: [Ch. 7](../part-b-linear-algebra-vector-calculus/07-linear-algebra-matrices-systems.md), [Ch. 13](../part-d-complex-analysis/13-complex-numbers-functions.md), [Ch. 26](26-matrix-calculus-autodiff.md), [Ch. 28](28-information-theory.md).
+
+## The idea
 
 A neural network is a composition of **linear maps** (matrices) and **simple nonlinearities**:
 
@@ -24,7 +33,9 @@ The **universal approximation theorem** says one hidden layer with enough units 
   </picture>
 </p>
 
-## 🗺️ One transformer block (pre-norm, decoder-only)
+<div class="lab" data-lab="nextword"></div>
+
+## One transformer block (pre-norm, decoder-only)
 
 ```mermaid
 flowchart TD
@@ -40,7 +51,7 @@ flowchart TD
     R2 --> OUT["to next block … → final norm → logits = h·W_vocab"]
 ```
 
-## 🔑 Core ideas
+## The pieces
 
 ### Attention
 
@@ -104,19 +115,19 @@ Hoffmann et al. (2022, "Chinchilla") fitted $`E \approx 1.69`$, $`\alpha \approx
 
 **Mixture-of-Experts (MoE):** a router computes $`\text{softmax}(W_r\mathbf{x})`$ and sends each token to its top-$`k`$ expert MLPs. Total parameters grow while the **active** parameters per token, and therefore the FLOPs, stay small.
 
-## 💡 Aha! moments
+## Worth stopping for
 
 - **A residual stack is Euler's method** for $`\mathbf{x}' = f(\mathbf{x})`$ ([Ch. 1](../part-a-odes/01-first-order-odes.md)). The residual stream acts like a shared memory bus that every layer reads from and writes to.
 - **Attention is kernel smoothing.** Each output is a weighted average of the values with weights $`\propto e^{\mathbf{q}\cdot\mathbf{k}/\sqrt{d}}`$, a learned, content-dependent version of the Gaussian smoothing seen in the heat equation ([Ch. 12](../part-c-fourier-pdes/12-partial-differential-equations.md)).
 - **Embeddings are rows of a matrix,** and the output layer is often the same matrix transposed (tied embeddings). Predicting the next token means finding the vocabulary vector that best aligns with the final hidden state.
 
-## ⚠️ Pitfalls
+## Where people slip
 
 - Softmax over large logits overflows unless you subtract the maximum first ([Ch. 19](../part-e-numerics/19-numerics-in-general.md)).
 - Attention is permutation-equivariant. Without positional information, "dog bites man" and "man bites dog" look the same.
 - FLOP counts ignore memory traffic. At inference time, bandwidth usually dominates ([Ch. 33](33-efficient-inference.md)).
 
-## 🧪 Try it: causal self-attention in NumPy
+## Run it: causal self-attention in NumPy
 
 ```python
 import numpy as np
@@ -131,9 +142,14 @@ print(P.round(2))          # lower-triangular rows that each sum to 1
 out = P @ V
 ```
 
-## 🔗 Connections
+```text
+[[1.   0.   0.   0.   0.  ]
+ [0.88 0.12 0.   0.   0.  ]
+ [0.42 0.29 0.29 0.   0.  ]
+ [0.28 0.24 0.29 0.19 0.  ]
+ [0.34 0.06 0.24 0.11 0.26]]
+```
+
+## Goes well with
 
 [Ch. 26](26-matrix-calculus-autodiff.md) backprop · [Ch. 27](27-optimization-for-ml.md) training · [Ch. 28](28-information-theory.md) cross-entropy loss · [Ch. 32](32-number-formats-quantization.md)–[33](33-efficient-inference.md) making it cheap
-
----
-[← Low-Rank Methods](30-low-rank-svd-pca.md) · [Index](../../README.md) · [Next: Number Formats & Quantization →](32-number-formats-quantization.md)

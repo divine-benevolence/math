@@ -1,13 +1,22 @@
-# 23 · Graphs · Combinatorial Optimization
-
-> *Road networks, the internet, molecules, social networks, neural-network computation graphs and agent workflows are all graphs, made of nodes and edges.*
-
-**Part F · Optimization, Graphs** · Kreyszig §23.1–23.8 · ⏱ ~11 min · Prereqs: none (matrices help)
-[← Optimization & LP](22-optimization-linear-programming.md) · [Index](../../README.md) · [Next Part: Probability →](../part-g-probability-statistics/24-data-analysis-probability.md)
-
+---
+title: "Graphs · Combinatorial Optimization"
+dek: "Road networks, the internet, molecules, social networks, neural-network computation graphs and agent workflows are all graphs, made of nodes and edges."
+ten: "To find the shortest way to school, pretend that water pours out of your front door and runs along every street at the same speed. The first time it reaches a crossing, it has come by the shortest way. Nobody had to compare all the routes. Dijkstra's method does this with a pencil: always look at the place the water reaches next, and write down when it gets there."
+try: "Draw six dots, join some of them, and write a number on each line. Give it to a friend and both look for the shortest way from the first to the last dot. Then check with the method in the lab."
+mins: 11
+quiz:
+- q: "What is the difference between a tree of shortest paths and the cheapest tree?"
+  a: "The first keeps every distance from one start small. The second keeps the total length of all lines small. They are usually different trees."
+- q: "One street pays you 5 to use it. What does Dijkstra do?"
+  a: "It may be wrong, because it never looks back at a place it has finished. With negative weights use Bellman–Ford."
+- q: "A maximum flow of 12 has been found. How can you prove that no more fits?"
+  a: "Show a cut, a set of pipes that separates source and sink, with total capacity 12. Everything has to pass through it."
+src: [kreyszig, dijkstra, clrs, detr]
 ---
 
-## 🧭 The big picture
+Follows Kreyszig sections 23.1–23.8. Matrices help, and nothing else is needed.
+
+## The idea
 
 A **graph** $`G = (V, E)`$ is a set of vertices joined by edges, which may be directed and may carry weights. Combinatorial optimisation asks for the best *discrete* structure inside a graph:
 
@@ -25,9 +34,11 @@ A **graph** $`G = (V, E)`$ is a set of vertices joined by edges, which may be di
   </picture>
 </p>
 
+<div class="lab" data-lab="route"></div>
+
 The same graph gives **different trees** depending on the question. A shortest-path tree minimises distances *from $`s`$*. A spanning tree minimises the *total* edge weight.
 
-## 🗺️ Concept map
+## How it fits together
 
 ```mermaid
 flowchart TD
@@ -44,7 +55,7 @@ flowchart TD
     BP --> AS["Matching & assignment"]
 ```
 
-## 🔑 Core ideas, section by section
+## Section by section
 
 | § | Idea | Key fact |
 |---|---|---|
@@ -75,7 +86,7 @@ d(v) = \min_{u \to v}\big[d(u) + w(u, v)\big] \qquad\longleftrightarrow\qquad V(
 | $`n^3`$ | 1,000 | $`10^6`$ | yes |
 | $`2^n`$ | 1,024 | $`10^{30}`$ | no (brute-force TSP and many subset problems) |
 
-## 💡 Aha! moments
+## Worth stopping for
 
 - **A neural network is a graph.** Autodiff records the forward pass as a **directed acyclic graph (DAG)** and runs backprop in reverse topological order ([Ch. 26](../part-h-math-for-ai/26-matrix-calculus-autodiff.md)).
 - **Agent workflows are graphs.** LangGraph-style orchestration, tool-call plans and multi-agent pipelines are DAGs or state machines. Scheduling them means topological sort plus critical-path analysis ([Ch. 36](../part-h-math-for-ai/36-agentic-workflows.md)). Planning agents search graphs with **A\***, which is Dijkstra plus a heuristic.
@@ -83,7 +94,7 @@ d(v) = \min_{u \to v}\big[d(u) + w(u, v)\big] \qquad\longleftrightarrow\qquad V(
 - **Graph cuts segment images.** Max-flow/min-cut separates foreground from background in classic computer vision.
 - **Graph neural networks** pass messages along edges, using the adjacency matrix of §23.1 as their wiring diagram.
 
-## 🤖 Where it shows up
+## Where you meet it
 
 | Engineering | AI / computing |
 |---|---|
@@ -91,13 +102,13 @@ d(v) = \min_{u \to v}\big[d(u) + w(u, v)\big] \qquad\longleftrightarrow\qquad V(
 | Power/water/telecom network design (MST, max flow) | Agent planning (A\*, tree search), DAG workflow orchestration |
 | Job assignment, transport logistics | GNNs, knowledge graphs, RAG over graphs, bipartite matching losses |
 
-## ⚠️ Pitfalls
+## Where people slip
 
 - Dijkstra **fails with negative edge weights**. Use Bellman–Ford, which also detects negative cycles.
 - Greedy algorithms work for spanning trees (matroid structure) but are **not** optimal in general, for example for the travelling salesman problem.
 - An adjacency matrix costs $`O(n^2)`$ memory. Use adjacency lists for sparse graphs.
 
-## 🧪 Try it
+## Run it
 
 ```python
 import heapq
@@ -111,16 +122,17 @@ while pq:
 print(dist)                       # {'s': 0, 'a': 3, 'b': 2, 'c': 6}
 ```
 
-## ✅ Book coverage
+```text
+{'s': 0, 'a': 3, 'b': 2, 'c': 6}
+```
 
-- [x] 23.1 Graphs and Digraphs
-- [x] 23.2 Shortest Path Problems. Complexity
-- [x] 23.3 Bellman's Principle. Dijkstra's Algorithm
-- [x] 23.4 Shortest Spanning Trees: Greedy Algorithm
-- [x] 23.5 Shortest Spanning Trees: Prim's Algorithm
-- [x] 23.6 Flows in Networks
-- [x] 23.7 Maximum Flow: Ford–Fulkerson Algorithm
-- [x] 23.8 Bipartite Graphs. Assignment Problems
+## In the book
 
----
-[← Optimization & LP](22-optimization-linear-programming.md) · [Index](../../README.md) · [Next Part: Probability →](../part-g-probability-statistics/24-data-analysis-probability.md)
+- 23.1 Graphs and Digraphs
+- 23.2 Shortest Path Problems. Complexity
+- 23.3 Bellman's Principle. Dijkstra's Algorithm
+- 23.4 Shortest Spanning Trees: Greedy Algorithm
+- 23.5 Shortest Spanning Trees: Prim's Algorithm
+- 23.6 Flows in Networks
+- 23.7 Maximum Flow: Ford–Fulkerson Algorithm
+- 23.8 Bipartite Graphs. Assignment Problems

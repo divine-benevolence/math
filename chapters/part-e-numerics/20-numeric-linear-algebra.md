@@ -1,13 +1,22 @@
-# 20 · Numeric Linear Algebra
-
-> *The condition number tells you how much to trust a computed answer before you compute it.*
-
-**Part E · Numeric Analysis** · Kreyszig §20.1–20.9 · ⏱ ~12 min · Prereqs: [Ch. 7](../part-b-linear-algebra-vector-calculus/07-linear-algebra-matrices-systems.md), [Ch. 8](../part-b-linear-algebra-vector-calculus/08-eigenvalue-problems.md)
-[← Numerics in General](19-numerics-in-general.md) · [Index](../../README.md) · [Next: Numerics for ODEs & PDEs →](21-numerics-odes-pdes.md)
-
+---
+title: "Numeric Linear Algebra"
+dek: "The condition number tells you how much to trust a computed answer before you compute it."
+ten: "Two long straight roads cross. If they cross like a plus sign, everybody agrees where the crossing is. If they run almost side by side, a tiny bend in one of them moves the crossing by kilometres. Some questions are like that: a crumb of error at the start becomes a mountain at the end. The clever thing is that you can find out beforehand which kind of question you have."
+try: "Lay two rulers across each other like a plus and nudge one. Then lay them almost parallel and nudge one by a millimetre. Watch how far the crossing jumps."
+mins: 12
+quiz:
+- q: "The condition number is 10,000 and your numbers have 7 good digits. How many can you trust in the answer?"
+  a: "About 3. You lose roughly one digit for every power of ten."
+- q: "Why is `solve(A, b)` better than `inv(A) @ b`?"
+  a: "It takes about a third of the work and makes smaller errors. You hardly ever need the inverse itself."
+- q: "When does the power method crawl?"
+  a: "When the two largest eigenvalues are almost equal. The error shrinks by their ratio in each step."
+src: [kreyszig, trefethen, higham, specnorm]
 ---
 
-## 🧭 The big picture
+Follows Kreyszig sections 20.1–20.9. Read first: [Ch. 7](../part-b-linear-algebra-vector-calculus/07-linear-algebra-matrices-systems.md), [Ch. 8](../part-b-linear-algebra-vector-calculus/08-eigenvalue-problems.md).
+
+## The idea
 
 Chapters 7–8 asked whether solutions exist. This chapter asks **how to compute them fast and accurately** when $`n`$ is in the thousands or millions. The topics fall into three groups:
 
@@ -24,7 +33,9 @@ Underneath all three is **conditioning**: how sensitive the answer is to small c
   </picture>
 </p>
 
-## 🗺️ Concept map: choosing a solver
+<div class="lab" data-lab="nudge"></div>
+
+## Map: choosing a solver
 
 ```mermaid
 flowchart TD
@@ -37,7 +48,7 @@ flowchart TD
     K -->|yes| PC["Rescale / precondition /<br/>use more precision"]
 ```
 
-## 🔑 Core ideas, section by section
+## Section by section
 
 | § | Idea | Key formula |
 |---|---|---|
@@ -65,7 +76,7 @@ flowchart TD
 |---|---|---|---|
 | Induced matrix norm | max column sum | $`\sigma_{\max}(A)`$ (spectral norm) | max row sum |
 
-## 💡 Aha! moments
+## Worth stopping for
 
 - **Linear regression is §20.5.** The fit $`\hat{\mathbf{w}} = (X^TX)^{-1}X^T\mathbf{y}`$ squares the condition number, $`\kappa(X^TX) = \kappa(X)^2`$. Good libraries solve it with **QR** or **SVD** instead. Ridge regression adds $`\lambda I`$ to $`X^TX`$, which also improves the conditioning.
 - **Spectral normalisation runs the power method.** Each training step does one power iteration to estimate a layer's largest singular value $`\sigma_{\max}(W)`$, which is cheap because the vector is reused between steps.
@@ -73,7 +84,7 @@ flowchart TD
 - **Mixed-precision iterative refinement:** factor $`A`$ quickly in low precision on tensor cores, then correct the answer with a few residual steps in FP64. You get FP64 accuracy at close to low-precision speed.
 - **Gaussian processes run on Cholesky.** GP regression and many Bayesian methods factor a kernel matrix $`K = LL^T`$ ([Ch. 29](../part-h-math-for-ai/29-bayesian-inference-sampling.md)).
 
-## 🤖 Where it shows up
+## Where you meet it
 
 | Engineering | AI / computing |
 |---|---|
@@ -81,13 +92,13 @@ flowchart TD
 | Structural vibration modes (QR algorithm) | Spectral normalisation, PageRank (power method) |
 | Curve fitting and calibration (least squares) | Preconditioned optimisers (Shampoo, K-FAC), randomized SVD |
 
-## ⚠️ Pitfalls
+## Where people slip
 
 - **Never invert a matrix to solve a system.** `np.linalg.solve` is about 3× cheaper and more accurate than `inv(A) @ b`.
 - Without pivoting, Gaussian elimination can fail even on well-conditioned matrices, for example when a pivot is 0 or tiny.
 - The power method fails if the starting vector has no component along the top eigenvector, and it is slow when $`\vert\lambda_2/\lambda_1\vert \approx 1`$.
 
-## 🧪 Try it
+## Run it
 
 ```python
 import numpy as np
@@ -96,17 +107,19 @@ print(np.linalg.cond(A))                                  # ≈ 402
 print(np.linalg.solve(A, b), np.linalg.solve(A, b + [0, 0.01]))  # (1,1) → (0,2)
 ```
 
-## ✅ Book coverage
+```text
+402.0075124842948
+[1. 1.] [4.4408921e-14 2.0000000e+00]
+```
 
-- [x] 20.1 Linear Systems: Gauss Elimination
-- [x] 20.2 Linear Systems: LU-Factorization, Matrix Inversion
-- [x] 20.3 Linear Systems: Solution by Iteration
-- [x] 20.4 Linear Systems: Ill-Conditioning, Norms
-- [x] 20.5 Least Squares Method
-- [x] 20.6 Matrix Eigenvalue Problems: Introduction
-- [x] 20.7 Inclusion of Matrix Eigenvalues
-- [x] 20.8 Power Method for Eigenvalues
-- [x] 20.9 Tridiagonalization and QR-Factorization
+## In the book
 
----
-[← Numerics in General](19-numerics-in-general.md) · [Index](../../README.md) · [Next: Numerics for ODEs & PDEs →](21-numerics-odes-pdes.md)
+- 20.1 Linear Systems: Gauss Elimination
+- 20.2 Linear Systems: LU-Factorization, Matrix Inversion
+- 20.3 Linear Systems: Solution by Iteration
+- 20.4 Linear Systems: Ill-Conditioning, Norms
+- 20.5 Least Squares Method
+- 20.6 Matrix Eigenvalue Problems: Introduction
+- 20.7 Inclusion of Matrix Eigenvalues
+- 20.8 Power Method for Eigenvalues
+- 20.9 Tridiagonalization and QR-Factorization

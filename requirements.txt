@@ -1,4 +1,5 @@
-# Only needed to regenerate the figures in assets/figures/
+# Needed by scripts/figures and by tools/run_snippets.py
 matplotlib>=3.8
 numpy>=1.26
 scipy>=1.11
+sympy>=1.13

@@ -1,13 +1,22 @@
-# 6 · Laplace Transforms
-
-> *Calculus turns into algebra. You solve the ODE in the s-world, where differentiation is multiplication, then come back.*
-
-**Part A · Ordinary Differential Equations** · Kreyszig §6.1–6.9 · ⏱ ~12 min · Prereqs: [Ch. 2](02-second-order-linear-odes.md), partial fractions
-[← Series Solutions](05-series-solutions-special-functions.md) · [Index](../../README.md) · [Next Part: Linear Algebra →](../part-b-linear-algebra-vector-calculus/07-linear-algebra-matrices-systems.md)
-
+---
+title: "Laplace Transforms"
+dek: "Calculus turns into algebra. You solve the ODE in the s-world, where differentiation is multiplication, then come back."
+ten: "Some puzzles are hard in one language and easy in another. So you translate the puzzle, solve it, and translate the answer back. The Laplace transform is such a translator. In its language, 'how fast does it change?' turns into 'times s'. A hard question about hitting a bell becomes a bit of multiplying and dividing. And if you know how a bell rings after one tap, you can work out how it sounds after any song of taps."
+try: "Tap a glass once with a spoon and listen until it is silent. Then tap it three times quickly. What you hear is the single ring, three times, one laid over the other."
+mins: 12
+quiz:
+- q: "What does multiplying by $`e^{-2s}`$ do on the way back?"
+  a: "It delays the answer by 2 seconds, and nothing happens before that."
+- q: "Two pulses have the same area. One is ten times shorter. Does the system notice?"
+  a: "Hardly, if both are much shorter than the time the system needs to react. That is why a hammer blow can be treated as a delta."
+- q: "How do you get the response to any input from the response to one tap?"
+  a: "Cut the input into taps, let each one ring, and add the rings. That sum is the convolution $`h * r`$."
+src: [kreyszig, mit1803, s4, hyena, sympy]
 ---
 
-## 🧭 The big picture
+Follows Kreyszig sections 6.1–6.9. Read first: [Ch. 2](02-second-order-linear-odes.md), partial fractions.
+
+## The idea
 
 ```math
 F(s) = \mathcal{L}\lbrace f\rbrace(s) = \int_0^{\infty} e^{-st} f(t)\,dt
@@ -31,7 +40,9 @@ flowchart LR
     style E fill:#cde2fb,stroke:#2a78d6,color:#0b0b0b
 ```
 
-## 🔑 Core ideas, section by section
+<div class="lab" data-lab="hammer"></div>
+
+## Section by section
 
 | § | Idea | Key formula |
 |---|---|---|
@@ -80,14 +91,14 @@ Y(s) = \frac{e^{-2s}}{(s+0.2)^2 + 3.96} \;\;\Longrightarrow\;\; y(t) = \frac{u(t
 
 The system is silent until $`t = 2`$, then it rings down. That is the right-hand panel of the figure.
 
-## 💡 Aha! moments
+## Worth stopping for
 
 - **Transfer functions.** For zero initial conditions, $`Y(s) = H(s)\,R(s)`$ with $`H = 1/(\text{characteristic polynomial})`$. All of control engineering (poles, zeros, Bode plots, stability margins) grows from this one line.
 - **The impulse response is the system's fingerprint.** Since $`\mathcal{L}(\delta) = 1`$, the response to $`\delta`$ is $`h(t) = \mathcal{L}^{-1}(H)`$, and the response to any input is the **convolution** $`y = h * r`$. Linear time-invariant systems are fully described by $`h`$.
 - **Convolutions in deep learning.** A 1-D convolution layer and the long-convolution view of state-space models (S4, Hyena) both use this identity: $`y = h * u`$, computed fast in the frequency domain where convolution becomes multiplication.
 - **The Laplace and Fourier transforms are siblings.** Put $`s = i\omega`$ and you get the Fourier transform of a causal signal ([Ch. 11](../part-c-fourier-pdes/11-fourier-analysis.md)).
 
-## 🤖 Where it shows up
+## Where you meet it
 
 | Engineering | AI / computing |
 |---|---|
@@ -95,13 +106,13 @@ The system is silent until $`t = 2`$, then it rings down. That is the right-hand
 | Circuit analysis with switches, impulse testing of structures | Queueing and reliability (Laplace transforms of distributions) |
 | Signal processing (continuous-time filters) | Moment-generating functions are Laplace transforms of densities |
 
-## ⚠️ Pitfalls
+## Where people slip
 
 - $`\mathcal{L}\lbrace f(t)u(t-a)\rbrace \ne e^{-as}F(s)`$. You must first write $`f`$ as a function of $`(t - a)`$.
 - Do not forget the initial conditions in $`\mathcal{L}(y')`$ and $`\mathcal{L}(y'')`$.
 - Repeated and complex factors need the matching partial-fraction forms: $`\frac{A}{s-a} + \frac{B}{(s-a)^2}`$ and $`\frac{As + B}{(s-a)^2 + \omega^2}`$.
 
-## 🧪 Try it
+## Run it
 
 ```python
 import sympy as sp
@@ -110,17 +121,18 @@ Y = sp.exp(-2*s) / (s**2 + sp.Rational(2, 5)*s + 4)
 print(sp.simplify(sp.inverse_laplace_transform(Y, s, t)))   # rings after t = 2
 ```
 
-## ✅ Book coverage
+```text
+5*sqrt(11)*exp(2/5 - t/5)*sin(3*sqrt(11)*(t - 2)/5)*Heaviside(t - 2)/33
+```
 
-- [x] 6.1 Laplace Transform. Linearity. First Shifting Theorem (s-Shifting)
-- [x] 6.2 Transforms of Derivatives and Integrals. ODEs
-- [x] 6.3 Unit Step Function (Heaviside Function). Second Shifting Theorem (t-Shifting)
-- [x] 6.4 Short Impulses. Dirac's Delta Function. Partial Fractions
-- [x] 6.5 Convolution. Integral Equations
-- [x] 6.6 Differentiation and Integration of Transforms. ODEs with Variable Coefficients
-- [x] 6.7 Systems of ODEs
-- [x] 6.8 Laplace Transform: General Formulas
-- [x] 6.9 Table of Laplace Transforms
+## In the book
 
----
-[← Series Solutions](05-series-solutions-special-functions.md) · [Index](../../README.md) · [Next Part: Linear Algebra →](../part-b-linear-algebra-vector-calculus/07-linear-algebra-matrices-systems.md)
+- 6.1 Laplace Transform. Linearity. First Shifting Theorem (s-Shifting)
+- 6.2 Transforms of Derivatives and Integrals. ODEs
+- 6.3 Unit Step Function (Heaviside Function). Second Shifting Theorem (t-Shifting)
+- 6.4 Short Impulses. Dirac's Delta Function. Partial Fractions
+- 6.5 Convolution. Integral Equations
+- 6.6 Differentiation and Integration of Transforms. ODEs with Variable Coefficients
+- 6.7 Systems of ODEs
+- 6.8 Laplace Transform: General Formulas
+- 6.9 Table of Laplace Transforms

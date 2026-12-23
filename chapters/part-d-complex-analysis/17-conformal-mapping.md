@@ -1,13 +1,22 @@
-# 17 · Conformal Mapping
-
-> *Analytic functions bend the plane while keeping every angle intact. A circle becomes an airfoil and a hard domain becomes an easy one.*
-
-**Part D · Complex Analysis** · Kreyszig §17.1–17.5 · ⏱ ~9 min · Prereqs: [Ch. 13](13-complex-numbers-functions.md)
-[← Laurent Series & Residues](16-laurent-series-residue-integration.md) · [Index](../../README.md) · [Next: Potential Theory →](18-complex-analysis-potential-theory.md)
-
+---
+title: "Conformal Mapping"
+dek: "Analytic functions bend the plane while keeping every angle intact. A circle becomes an airfoil and a hard domain becomes an easy one."
+ten: "Draw a grid on a sheet of rubber and bend it. Squares become curvy squares, some big, some small, but every corner is still a proper right angle. A world map in your classroom is bent like that. On it, a ship's course is a straight line with the right angle, which sailors loved. The price is that Greenland looks as big as Africa, although Africa is fourteen times larger."
+try: "Take a globe and a wall map. Lay a strip of paper across Greenland on both and compare it with a strip across Africa."
+mins: 9
+quiz:
+- q: "Where does $`w = z^2`$ fail to keep angles?"
+  a: "At 0, where the derivative is zero. A right angle there becomes a straight line."
+- q: "What can a Möbius map turn a circle into?"
+  a: "Another circle or a straight line, and nothing else. It becomes a line if one of its points goes to infinity."
+- q: "Why does the Joukowski circle have to pass through $`z = 1`$ to make a wing?"
+  a: "There the derivative $`1 - 1/z^2`$ is zero, so the smooth circle is folded into a sharp trailing edge."
+src: [kreyszig, needham, joukowski, poincare]
 ---
 
-## 🧭 The big picture
+Follows Kreyszig sections 17.1–17.5. Read first: [Ch. 13](13-complex-numbers-functions.md).
+
+## The idea
 
 Near any point where $`f'(z_0) \ne 0`$, an analytic map $`w = f(z)`$ acts like **multiplication by the complex number $`f'(z_0)`$**: a rotation by $`\arg f'(z_0)`$ and a scaling by $`\vert f'(z_0)\vert`$. Small shapes keep their angles and orientation, so the map is **conformal**.
 
@@ -20,7 +29,9 @@ The practical consequence: harmonic functions stay harmonic under conformal maps
   </picture>
 </p>
 
-## 🗺️ Concept map
+<div class="lab" data-lab="bend"></div>
+
+## How it fits together
 
 ```mermaid
 flowchart LR
@@ -32,7 +43,7 @@ flowchart LR
     SP & OT --> APP["Potential problems,<br/>flows, airfoils (Ch. 18)"]
 ```
 
-## 🔑 Core ideas, section by section
+## Section by section
 
 | § | Idea | Key formula |
 |---|---|---|
@@ -69,14 +80,14 @@ flowchart LR
 | $`w = \frac{z - i}{z + i}`$ | upper half-plane → unit disk | Dirichlet problems ([Ch. 18](18-complex-analysis-potential-theory.md)) |
 | $`w = z + 1/z`$ | circle → airfoil (Joukowski) | early aerodynamics and lift |
 
-## 💡 Aha! moments
+## Worth stopping for
 
 - **Mercator maps are conformal**, so they preserve angles and compass bearings, which navigators need. The cost is distorted area, which is why Greenland looks as large as Africa.
 - **The Smith chart is a Möbius map.** RF engineers plot the reflection coefficient $`\Gamma = \frac{z - 1}{z + 1}`$ of a normalised impedance $`z`$. The whole right half-plane of passive impedances fits inside the unit disk.
 - **Hyperbolic embeddings use Möbius arithmetic.** The Poincaré disk model embeds trees and hierarchies with low distortion. Hyperbolic neural networks combine vectors with *Möbius addition*, built from this chapter's linear fractional maps.
 - **Graphics and mesh processing** use *conformal parameterisations* to flatten 3-D surfaces for texture mapping while keeping angles correct, so textures do not shear.
 
-## 🤖 Where it shows up
+## Where you meet it
 
 | Engineering | AI / computing |
 |---|---|
@@ -84,13 +95,13 @@ flowchart LR
 | Smith chart for RF matching networks | Conformal texture mapping, mesh parameterisation |
 | Field problems in slots, corners, coaxial geometries | Data augmentation by conformal warps (images) |
 
-## ⚠️ Pitfalls
+## Where people slip
 
 - Conformality fails at **critical points**, where $`f'(z_0) = 0`$. For $`z^2`$ at the origin, angles are doubled.
 - Möbius maps need $`ad - bc \ne 0`$, otherwise the map is constant.
 - Track the branch cuts of inverse maps such as $`\sqrt z`$ and $`\operatorname{Ln} z`$. Values jump across a cut.
 
-## 🧪 Try it
+## Run it
 
 ```python
 import numpy as np
@@ -99,13 +110,14 @@ pts = np.array([0, 1, -3, 2 + 5j, 1e6])                 # boundary & interior po
 print(np.abs(mobius(pts)).round(4))                     # real axis → |w| = 1; 2+5j → < 1
 ```
 
-## ✅ Book coverage
+```text
+[1.     1.     1.     0.7071 1.    ]
+```
 
-- [x] 17.1 Geometry of Analytic Functions: Conformal Mapping
-- [x] 17.2 Linear Fractional Transformations (Möbius Transformations)
-- [x] 17.3 Special Linear Fractional Transformations
-- [x] 17.4 Conformal Mapping by Other Functions
-- [x] 17.5 Riemann Surfaces
+## In the book
 
----
-[← Laurent Series & Residues](16-laurent-series-residue-integration.md) · [Index](../../README.md) · [Next: Potential Theory →](18-complex-analysis-potential-theory.md)
+- 17.1 Geometry of Analytic Functions: Conformal Mapping
+- 17.2 Linear Fractional Transformations (Möbius Transformations)
+- 17.3 Special Linear Fractional Transformations
+- 17.4 Conformal Mapping by Other Functions
+- 17.5 Riemann Surfaces

@@ -1,13 +1,22 @@
-# 26 · Matrix Calculus, Tensors & Automatic Differentiation
-
-> *Backpropagation is the chain rule from first-year calculus, applied systematically to a graph with billions of parameters.*
-
-**Part H · Mathematics for AI** (beyond Kreyszig) · ⏱ ~12 min · Builds on: [Ch. 7](../part-b-linear-algebra-vector-calculus/07-linear-algebra-matrices-systems.md) matrices, [Ch. 9](../part-b-linear-algebra-vector-calculus/09-vector-differential-calculus.md) gradients, [Ch. 23](../part-f-optimization-graphs/23-graphs-combinatorial-optimization.md) graphs
-[← Mathematical Statistics](../part-g-probability-statistics/25-mathematical-statistics.md) · [Index](../../README.md) · [Next: Optimization for ML →](27-optimization-for-ml.md)
-
+---
+title: "Matrix Calculus, Tensors & Automatic Differentiation"
+dek: "Backpropagation is the chain rule from first-year calculus, applied systematically to a graph with billions of parameters."
+ten: "A row of people whisper a message, and each one changes it a little. At the end it is wrong. Who should do what differently? Start at the end and walk back. Ask the last person: if your message had been a bit louder, would the end be better? Pass that answer to the person before, and so on. One walk back along the row, and everybody knows how to improve. That is how a computer learns from a mistake."
+try: "Build a chain of gears or draw one: the first turns the second twice, the second turns the third three times. How fast is the third? Six times. You have just used the chain rule."
+mins: 12
+quiz:
+- q: "Why walk backwards and not forwards?"
+  a: "There is one loss and there are billions of weights. One walk back serves all weights. A walk forward serves one weight."
+- q: "What is the gradient of softmax with cross-entropy, in words?"
+  a: "What you predicted minus what was true. If you gave the right word 0.7, its score is pushed up with force 0.3."
+- q: "Each layer multiplies the gradient by 0.9. How much is left after 60 layers?"
+  a: "About one part in 560. This is why residual connections, whose factor stays close to 1, changed so much."
+src: [kreyszig, mml, rumelhart, linnainmaa, resnet]
 ---
 
-## 🧭 The big picture
+Read first: [Ch. 7](../part-b-linear-algebra-vector-calculus/07-linear-algebra-matrices-systems.md) matrices, [Ch. 9](../part-b-linear-algebra-vector-calculus/09-vector-differential-calculus.md) gradients, [Ch. 23](../part-f-optimization-graphs/23-graphs-combinatorial-optimization.md) graphs.
+
+## The idea
 
 Training a model means computing $`\nabla_\theta L`$, the gradient of one scalar loss with respect to millions or billions of parameters, many times per second. Three ideas make that possible:
 
@@ -22,7 +31,9 @@ Training a model means computing $`\nabla_\theta L`$, the gradient of one scalar
   </picture>
 </p>
 
-## 🗺️ The vocabulary of derivatives
+<div class="lab" data-lab="backprop"></div>
+
+## The vocabulary of derivatives
 
 | Function type | Derivative | Shape | Name |
 |---|---|---|---|
@@ -32,7 +43,7 @@ Training a model means computing $`\nabla_\theta L`$, the gradient of one scalar
 | $`f: \mathbb{R}^n \to \mathbb{R}`$ (2nd order) | $`H = \nabla^2 f`$ | $`n \times n`$, symmetric | **Hessian** |
 | $`f: \mathbb{R}^{m\times n} \to \mathbb{R}`$ | $`\partial f/\partial W`$ | $`m \times n`$ | matrix gradient |
 
-## 🔑 Core ideas
+## The pieces
 
 ### Identities worth memorising
 
@@ -93,20 +104,20 @@ A tensor is an array with $`k`$ indices. **Index notation** (Einstein summation)
 | outer product (the weight gradient) | `i,j->ij` |
 | trace | `ii->` |
 
-## 💡 Aha! moments
+## Worth stopping for
 
 - **Vanishing and exploding gradients are products of Jacobians.** Through 60 layers, a per-layer gain of 0.9 shrinks the gradient about 500× and a gain of 1.1 grows it about 300× (figure, right). **Residual connections** give each layer the Jacobian $`I + \partial f/\partial x`$, which stays close to the identity. Careful initialisation ([Ch. 24](../part-g-probability-statistics/24-data-analysis-probability.md)) and normalisation keep the gains near 1.
 - **Reverse-mode autodiff was published in 1970** (Linnainmaa) and popularised for neural networks in 1986 (Rumelhart, Hinton & Williams). The math is decades old; GPUs made it practical at scale.
 - **The Jacobian links to Ch. 10.** Its determinant measures local volume change, which is the change-of-variables factor behind normalizing flows.
 - **Hessian-vector products cost about as much as a gradient** (reverse-over-forward). Curvature-aware tools such as sharpness measures, influence functions and GPTQ's second-order quantization ([Ch. 32](32-number-formats-quantization.md)) build on them.
 
-## ⚠️ Pitfalls
+## Where people slip
 
 - **Layout conventions differ.** Some texts write gradients as rows, others as columns. Check that the shapes match: $`\partial L/\partial W`$ must have the same shape as $`W`$.
 - Non-differentiable points such as ReLU at 0 or `max` use **subgradients**. Frameworks pick a convention, usually 0.
 - In-place operations and detached tensors silently break the graph, giving a gradient of `None` or 0.
 
-## 🧪 Try it: a 20-line reverse-mode autodiff
+## Run it: a 20-line reverse-mode autodiff
 
 ```python
 import math
@@ -130,9 +141,10 @@ y = (w * x + b).tanh(); y.backward()
 print(y.x, w.g, b.g)        # dy/dw = (1 - tanh²)·x,  dy/db = 1 - tanh²
 ```
 
-## 🔗 Connections
+```text
+0.6043677771171636 1.2694791799649168 0.6347395899824584
+```
+
+## Goes well with
 
 [Ch. 9](../part-b-linear-algebra-vector-calculus/09-vector-differential-calculus.md) (gradient, chain rule) · [Ch. 15](../part-d-complex-analysis/15-power-series-taylor-series.md) (Taylor = linearisation) · [Ch. 23](../part-f-optimization-graphs/23-graphs-combinatorial-optimization.md) (DAGs, topological order) · [Ch. 27](27-optimization-for-ml.md) (what we do with the gradient)
-
----
-[← Mathematical Statistics](../part-g-probability-statistics/25-mathematical-statistics.md) · [Index](../../README.md) · [Next: Optimization for ML →](27-optimization-for-ml.md)

@@ -1,13 +1,22 @@
-# 5 · Series Solutions of ODEs · Special Functions
-
-> *When no elementary function solves the equation, the solution itself becomes a new function, with a name and its own place in physics.*
-
-**Part A · Ordinary Differential Equations** · Kreyszig §5.1–5.5 · ⏱ ~10 min · Prereqs: [Ch. 2](02-second-order-linear-odes.md), power series ([Ch. 15](../part-d-complex-analysis/15-power-series-taylor-series.md))
-[← Systems & Phase Plane](04-systems-phase-plane.md) · [Index](../../README.md) · [Next: Laplace Transforms →](06-laplace-transforms.md)
-
+---
+title: "Series Solutions of ODEs · Special Functions"
+dek: "When no elementary function solves the equation, the solution itself becomes a new function, with a name and its own place in physics."
+ten: "When you throw a stone into a pond, rings run outwards and get flatter as they get bigger. The shape of those rings has a name, the Bessel function. A drum skin moves in the same shape. A guitar string can shake in two, three or four equal parts, and those notes sound nice together. The rings on a drum are not equally wide, so its notes do not fit together, and it goes boom instead of singing."
+try: "Sprinkle a little rice on a drum or on foil stretched over a bowl. Hold a speaker close and play one low note. The rice gathers where the skin stays still."
+mins: 10
+quiz:
+- q: "Where does the Bessel function $`Y_0`$ go when you solve a drum?"
+  a: "It goes out, because it is infinite in the middle, and the middle of a drum skin is not. Around a hole, in a ring, you need it again."
+- q: "The first two zeros of $`J_0`$ are 2.405 and 5.520. How far apart are the first two ring notes of a drum?"
+  a: "The ratio is $`5.520/2.405 = 2.295`$. On a string the second note is exactly twice the first."
+- q: "What is $`\\Gamma(5)`$?"
+  a: "$`4! = 24`$. The gamma function is the factorial shifted by one, and it also works between the whole numbers."
+src: [kreyszig, dlmf, kac, gsplat, e3nn, scipy]
 ---
 
-## 🧭 The big picture
+Follows Kreyszig sections 5.1–5.5. Read first: [Ch. 2](02-second-order-linear-odes.md), power series ([Ch. 15](../part-d-complex-analysis/15-power-series-taylor-series.md)).
+
+## The idea
 
 Constant-coefficient ODEs are solved by exponentials. With **variable coefficients** you usually have to build the solution term by term:
 
@@ -24,7 +33,9 @@ Substitute, collect powers, and get a **recursion** for the $`a_m`$. Two equatio
   </picture>
 </p>
 
-## 🗺️ Concept map
+<div class="lab" data-lab="drum"></div>
+
+## How it fits together
 
 ```mermaid
 flowchart TD
@@ -38,7 +49,7 @@ flowchart TD
     BE --> CYL["Cylindrical problems:<br/>drums, waveguides, pipes"]
 ```
 
-## 🔑 Core ideas, section by section
+## Section by section
 
 | § | Idea | Key formula |
 |---|---|---|
@@ -74,13 +85,13 @@ The asymptotic form says Bessel functions are **cosines that decay like $`1/\sqr
 
 **The Gamma function** generalises the factorial: $`\Gamma(\nu + 1) = \nu\,\Gamma(\nu)`$, $`\Gamma(n+1) = n!`$, $`\Gamma(\tfrac12) = \sqrt{\pi}`$.
 
-## 💡 Aha! moments
+## Worth stopping for
 
 - **You can hear the zeros of $`J_0`$.** A circular drum vibrates at frequencies proportional to the zeros $`\alpha_1 \approx 2.405,\ \alpha_2 \approx 5.520, \dots`$ of $`J_0`$. They are not integer multiples, which is why a drum sounds less "musical" than a string ([Ch. 12](../part-c-fourier-pdes/12-partial-differential-equations.md)).
 - **FM radio is Bessel math.** A frequency-modulated carrier splits into sidebands whose amplitudes are $`J_n(\beta)`$, with $`\beta`$ the modulation index.
 - **Spherical harmonics are built on the associated Legendre functions $`P_n^m`$.** They encode view-dependent colour in *3-D Gaussian Splatting*, lighting in real-time graphics, and the rotation-equivariant features of molecular neural networks (e3nn, equivariant GNNs).
 
-## 🤖 Where it shows up
+## Where you meet it
 
 | Engineering | AI / computing |
 |---|---|
@@ -88,13 +99,13 @@ The asymptotic form says Bessel functions are **cosines that decay like $`1/\sqr
 | Heat conduction in cylinders, skin effect in wires | Legendre and Chebyshev bases for spectral methods and HiPPO-style memory in SSMs |
 | Gravitational and electrostatic multipole expansions | Polynomial feature bases and orthogonal-polynomial regression |
 
-## ⚠️ Pitfalls
+## Where people slip
 
 - A power series only converges within the distance to the **nearest singularity**, which may be complex ([Ch. 15](../part-d-complex-analysis/15-power-series-taylor-series.md)).
 - Shift summation indices carefully. Most errors happen when you align $`x^{m}`$ terms from $`y''`$ and $`y`$.
 - At $`x = 0`$, physics often forces $`c_2 = 0`$ because $`Y_\nu`$ is unbounded there.
 
-## 🧪 Try it
+## Run it
 
 ```python
 from scipy.special import jn_zeros, eval_legendre
@@ -102,13 +113,15 @@ print(jn_zeros(0, 4))                         # [2.405 5.520 8.654 11.79]  drum 
 print(eval_legendre(3, 0.5))                  # P3(0.5) = -0.4375
 ```
 
-## ✅ Book coverage
+```text
+[ 2.40482556  5.52007811  8.65372791 11.79153444]
+-0.43749999999999994
+```
 
-- [x] 5.1 Power Series Method
-- [x] 5.2 Legendre's Equation. Legendre Polynomials Pₙ(x)
-- [x] 5.3 Extended Power Series Method: Frobenius Method
-- [x] 5.4 Bessel's Equation. Bessel Functions J_ν(x)
-- [x] 5.5 Bessel Functions of the Second Kind Y_ν(x)
+## In the book
 
----
-[← Systems & Phase Plane](04-systems-phase-plane.md) · [Index](../../README.md) · [Next: Laplace Transforms →](06-laplace-transforms.md)
+- 5.1 Power Series Method
+- 5.2 Legendre's Equation. Legendre Polynomials Pₙ(x)
+- 5.3 Extended Power Series Method: Frobenius Method
+- 5.4 Bessel's Equation. Bessel Functions J_ν(x)
+- 5.5 Bessel Functions of the Second Kind Y_ν(x)

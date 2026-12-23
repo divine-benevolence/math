@@ -1,13 +1,22 @@
-# 2 · Second-Order Linear ODEs
-
-> *Springs, swings, circuits and suspension bridges all obey one equation. Learn it once and you can read every one of them.*
-
-**Part A · Ordinary Differential Equations** · Kreyszig §2.1–2.10 · ⏱ ~12 min · Prereqs: [Ch. 1](01-first-order-odes.md), complex numbers ($`e^{i\theta}`$)
-[← First-Order ODEs](01-first-order-odes.md) · [Index](../../README.md) · [Next: Higher-Order Linear ODEs →](03-higher-order-linear-odes.md)
-
+---
+title: "Second-Order Linear ODEs"
+dek: "Springs, swings, circuits and suspension bridges all obey one equation. Learn it once and you can read every one of them."
+ten: "A swing always takes about the same time to go there and back, whoever sits on it. If you push at just that rhythm, tiny pushes make it go very high. If you push at the wrong moments, your pushes fight the swing and nothing much happens. Air and creaky hinges steal a little each time, so without pushes the swing slowly stops. Springs, car wheels and radios all behave like that swing."
+try: "Tie a key to a string and let it swing. Move your hand a tiny bit left and right, slowly, then faster. Find the one speed that makes the key go wild."
+mins: 12
+quiz:
+- q: "A door closer lets the door slam and bounce. More damping or less?"
+  a: "More, up to the critical amount $`c^2 = 4mk`$. That gives the fastest closing with no bounce. Beyond that the door only gets slower."
+- q: "You drive an undamped spring exactly at its own frequency. What does the response look like?"
+  a: "$`t \\sin \\omega_0 t`$: a wave whose height grows in a straight line for ever. Real things have some damping, or they break first."
+- q: "Your trial solution for $`y'' + y = \\cos x`$ is $`K\\cos x + M\\sin x`$ and it gives $`0 = \\cos x`$. What now?"
+  a: "Both terms already solve the equation without a force. Multiply the guess by $`x`$. The answer is $`\\tfrac12 x \\sin x`$."
+src: [kreyszig, mit1803, tacoma, polyak]
 ---
 
-## 🧭 The big picture
+Follows Kreyszig sections 2.1–2.10. Read first: [Ch. 1](01-first-order-odes.md), complex numbers ($`e^{i\theta}`$).
+
+## The idea
 
 Newton's law $`F = ma`$ involves acceleration, a **second** derivative. So does almost everything that oscillates. The workhorse of this chapter is
 
@@ -21,7 +30,9 @@ and the whole theory rests on one fact: **linear ⟹ superposition**. Solutions 
 \boxed{\;y = \underbrace{c_1 y_1 + c_2 y_2}_{y_h:\ \text{homogeneous}} + \underbrace{y_p}_{\text{any one particular solution}}\;}
 ```
 
-## 🗺️ Concept map
+<div class="lab" data-lab="spring"></div>
+
+## How it fits together
 
 ```mermaid
 flowchart LR
@@ -38,7 +49,7 @@ flowchart LR
     G --> IVP["Fit y(x₀), y′(x₀)"]
 ```
 
-## 🔑 Core ideas, section by section
+## Section by section
 
 | § | Idea | Key formula |
 |---|---|---|
@@ -88,14 +99,14 @@ flowchart LR
 | spring $`k`$ | stiffness | $`1/C`$ (inverse capacitance) | stores energy |
 | force $`F(t)`$ | driver | $`E'(t)`$ | driver |
 
-## 💡 Aha! moments
+## Worth stopping for
 
 - **Euler's formula makes oscillation automatic.** Complex roots $`\alpha \pm i\omega`$ give $`e^{(\alpha + i\omega)x} = e^{\alpha x}(\cos\omega x + i\sin\omega x)`$, which is growth or decay multiplied by rotation.
 - **Resonance with no damping grows without bound.** If $`c = 0`$ and you drive at exactly $`\omega_0`$, then $`y_p = \frac{F_0}{2m\omega_0}\, t\sin\omega_0 t`$, and the factor $`t`$ grows forever. Driving *near* $`\omega_0`$ instead gives **beats**.
 - **Momentum in deep learning is a damped spring.** Heavy-ball momentum discretises $`\theta'' + \gamma\theta' + \nabla L(\theta) = 0`$. Too little friction (momentum near 1) gives overshoot and ringing. Too much gives a slow crawl. *Critical damping* is the sweet spot, and that is the intuition behind tuning $`\beta`$.
 - **Myth check:** the 1940 Tacoma Narrows collapse is often blamed on simple resonance. Engineers attribute it to *aeroelastic flutter*, a self-excited oscillation, which is a richer phenomenon than this chapter's model.
 
-## 🤖 Where it shows up
+## Where you meet it
 
 | Engineering | AI / computing |
 |---|---|
@@ -103,13 +114,13 @@ flowchart LR
 | RLC filters, radio tuning (resonance selects a station) | PID controllers for robots and autoscalers (critical damping = fastest settling) |
 | Shock absorbers designed near critical damping | Second-order learning-rate warm-up and EMA dynamics |
 
-## ⚠️ Pitfalls
+## Where people slip
 
 - Forgetting the **modification rule** gives you $`0 = r(x)`$ and a contradiction.
 - Apply initial conditions to the **full** solution $`y_h + y_p`$, not to $`y_h`$ alone.
 - $`W = 0`$ at one point means $`W \equiv 0`$ on the interval (Abel's formula), and the two functions are dependent.
 
-## 🧪 Try it
+## Run it
 
 ```python
 import numpy as np
@@ -120,18 +131,19 @@ lam = np.roots([m, c, k])
 print(f"{kind}damped, roots = {lam}")      # complex pair → rings while decaying
 ```
 
-## ✅ Book coverage
+```text
+underdamped, roots = [-0.2+0.9797959j -0.2-0.9797959j]
+```
 
-- [x] 2.1 Homogeneous Linear ODEs of Second Order
-- [x] 2.2 Homogeneous Linear ODEs with Constant Coefficients
-- [x] 2.3 Differential Operators
-- [x] 2.4 Modeling of Free Oscillations of a Mass–Spring System
-- [x] 2.5 Euler–Cauchy Equations
-- [x] 2.6 Existence and Uniqueness of Solutions. Wronskian
-- [x] 2.7 Nonhomogeneous ODEs
-- [x] 2.8 Modeling: Forced Oscillations. Resonance
-- [x] 2.9 Modeling: Electric Circuits
-- [x] 2.10 Solution by Variation of Parameters
+## In the book
 
----
-[← First-Order ODEs](01-first-order-odes.md) · [Index](../../README.md) · [Next: Higher-Order Linear ODEs →](03-higher-order-linear-odes.md)
+- 2.1 Homogeneous Linear ODEs of Second Order
+- 2.2 Homogeneous Linear ODEs with Constant Coefficients
+- 2.3 Differential Operators
+- 2.4 Modeling of Free Oscillations of a Mass–Spring System
+- 2.5 Euler–Cauchy Equations
+- 2.6 Existence and Uniqueness of Solutions. Wronskian
+- 2.7 Nonhomogeneous ODEs
+- 2.8 Modeling: Forced Oscillations. Resonance
+- 2.9 Modeling: Electric Circuits
+- 2.10 Solution by Variation of Parameters

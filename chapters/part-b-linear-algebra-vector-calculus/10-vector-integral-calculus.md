@@ -1,13 +1,22 @@
-# 10 · Vector Integral Calculus · Integral Theorems
-
-> *Green, Gauss and Stokes are one theorem: what happens inside a region equals what crosses its boundary.*
-
-**Part B · Linear Algebra, Vector Calculus** · Kreyszig §10.1–10.9 · ⏱ ~12 min · Prereqs: [Ch. 9](09-vector-differential-calculus.md), double integrals
-[← Grad, Div, Curl](09-vector-differential-calculus.md) · [Index](../../README.md) · [Next Part: Fourier Analysis →](../part-c-fourier-pdes/11-fourier-analysis.md)
-
+---
+title: "Vector Integral Calculus · Integral Theorems"
+dek: "Green, Gauss and Stokes are one theorem: what happens inside a region equals what crosses its boundary."
+ten: "You want to know how many people are in a hall. You could count heads. Or you could stand at the doors and count who goes in and who goes out. Both ways must agree. This chapter says that many big sums work like that: what happens inside can be read off at the edge. With that trick you can even measure the size of a lake by walking once around it."
+try: "Draw a blob on squared paper. Count the squares inside. Then use the lab above with the same corners, and compare."
+mins: 12
+quiz:
+- q: "Why do the arrows inside the grid disappear from the sum?"
+  a: "Every inner edge belongs to two cells. One walks along it upwards, the other downwards, and the two cancel. Only the outer edges are left."
+- q: "A field has zero curl everywhere except at one missing point. Can a loop around that point give something other than zero?"
+  a: "Yes, $`2\\pi`$ in the famous example. The hole breaks the rule, because the inside of the loop is no longer complete."
+- q: "What is Green's theorem in one dimension?"
+  a: "$`\\int_a^b f'(x)\\,dx = f(b) - f(a)`$. The edge of an interval is its two end points."
+src: [kreyszig, schey, planimeter, realnvp]
 ---
 
-## 🧭 The big picture
+Follows Kreyszig sections 10.1–10.9. Read first: [Ch. 9](09-vector-differential-calculus.md), double integrals.
+
+## The idea
 
 The Fundamental Theorem of Calculus, $`\int_a^b f'(x)\,dx = f(b) - f(a)`$, says the total change inside an interval is set by its two endpoints. This chapter lifts that idea to curves, surfaces and solids:
 
@@ -22,7 +31,9 @@ The Fundamental Theorem of Calculus, $`\int_a^b f'(x)\,dx = f(b) - f(a)`$, says 
   </picture>
 </p>
 
-## 🗺️ Concept map: one theorem, four faces
+<div class="lab" data-lab="planimeter"></div>
+
+## Map: one theorem, four faces
 
 ```mermaid
 flowchart TD
@@ -33,7 +44,7 @@ flowchart TD
     ST & DV --> GS["Generalized Stokes<br/>∫_Ω dω = ∮_∂Ω ω"]
 ```
 
-## 🔑 Core ideas, section by section
+## Section by section
 
 | § | Idea | Key formula |
 |---|---|---|
@@ -61,14 +72,14 @@ flowchart LR
     Q -->|"work from A to B, curl F = 0"| P["Find potential f: answer f(B) − f(A)"]
 ```
 
-## 💡 Aha! moments
+## Worth stopping for
 
 - **The shoelace formula is Green's theorem.** The area of a polygon with vertices $`(x_i, y_i)`$ is $`\tfrac12\left\vert\sum (x_i y_{i+1} - x_{i+1}y_i)\right\vert`$. GIS software, CAD tools and computer graphics use it constantly. Mechanical **planimeters** measure area by tracing only the boundary, for the same reason.
 - **The divergence theorem gives conservation laws.** "Rate of change inside = flux through the wall" yields the continuity equation, the heat equation ([Ch. 12](../part-c-fourier-pdes/12-partial-differential-equations.md)) and Gauss's law $`\oint \mathbf{E}\cdot\mathbf{n}\,dA = Q/\varepsilon_0`$.
 - **The Jacobian in a change of variables drives normalizing flows.** Generative models such as RealNVP and Glow compute exact likelihoods with $`p_X(\mathbf{x}) = p_Z(\mathbf{z})\,\left\vert\det \partial\mathbf{z}/\partial\mathbf{x}\right\vert`$, which is the $`dx\,dy`$ rule from §10.3 applied to densities.
 - **A Möbius strip has no consistent normal**, so flux through it is undefined. Orientation matters.
 
-## 🤖 Where it shows up
+## Where you meet it
 
 | Engineering | AI / computing |
 |---|---|
@@ -76,13 +87,13 @@ flowchart LR
 | Fluid mass and momentum balances, CFD finite-volume schemes | Polygon area / winding numbers in graphics and mapping |
 | Heat flux through walls, Ampère's circuital law | Conservation-aware physics-informed neural networks (PINNs) |
 
-## ⚠️ Pitfalls
+## Where people slip
 
 - Path independence requires a **simply connected** domain. The field $`\mathbf{F} = \frac{(-y, x)}{x^2+y^2}`$ has zero curl everywhere it is defined, yet its circulation around the origin is $`2\pi`$.
 - Orientation: Green and Stokes use a **counter-clockwise** boundary (region on your left), and Gauss uses the **outward** normal.
 - Do not forget the Jacobian factor when changing variables, such as the $`r`$ in $`r\,dr\,d\theta`$.
 
-## 🧪 Try it
+## Run it
 
 ```python
 import numpy as np
@@ -91,17 +102,18 @@ x = np.array([0, 4, 4, 0]); y = np.array([0, 0, 3, 3])
 print(0.5 * abs(np.dot(x, np.roll(y, -1)) - np.dot(y, np.roll(x, -1))))   # 12.0
 ```
 
-## ✅ Book coverage
+```text
+12.0
+```
 
-- [x] 10.1 Line Integrals
-- [x] 10.2 Path Independence of Line Integrals
-- [x] 10.3 Calculus Review: Double Integrals
-- [x] 10.4 Green's Theorem in the Plane
-- [x] 10.5 Surfaces for Surface Integrals
-- [x] 10.6 Surface Integrals
-- [x] 10.7 Triple Integrals. Divergence Theorem of Gauss
-- [x] 10.8 Further Applications of the Divergence Theorem
-- [x] 10.9 Stokes's Theorem
+## In the book
 
----
-[← Grad, Div, Curl](09-vector-differential-calculus.md) · [Index](../../README.md) · [Next Part: Fourier Analysis →](../part-c-fourier-pdes/11-fourier-analysis.md)
+- 10.1 Line Integrals
+- 10.2 Path Independence of Line Integrals
+- 10.3 Calculus Review: Double Integrals
+- 10.4 Green's Theorem in the Plane
+- 10.5 Surfaces for Surface Integrals
+- 10.6 Surface Integrals
+- 10.7 Triple Integrals. Divergence Theorem of Gauss
+- 10.8 Further Applications of the Divergence Theorem
+- 10.9 Stokes's Theorem

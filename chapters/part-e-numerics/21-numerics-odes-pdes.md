@@ -1,13 +1,22 @@
-# 21 · Numerics for ODEs and PDEs
-
-> *Every weather forecast, crash test and diffusion-model image is produced by a numerical solver taking small time steps.*
-
-**Part E · Numeric Analysis** · Kreyszig §21.1–21.7 · ⏱ ~12 min · Prereqs: [Ch. 1](../part-a-odes/01-first-order-odes.md), [Ch. 12](../part-c-fourier-pdes/12-partial-differential-equations.md), [Ch. 19](19-numerics-in-general.md)
-[← Numeric Linear Algebra](20-numeric-linear-algebra.md) · [Index](../../README.md) · [Next Part: Optimization →](../part-f-optimization-graphs/22-optimization-linear-programming.md)
-
+---
+title: "Numerics for ODEs and PDEs"
+dek: "Every weather forecast, crash test and diffusion-model image is produced by a numerical solver taking small time steps."
+ten: "A film is made of still pictures, and if you show enough of them per second it looks like real movement. Computers make weather forecasts in the same way, one still picture after another, each worked out from the last. If the steps between pictures are too long, something funny happens: a tiny wobble grows at every step until the picture is all zigzag. Then the forecast is nonsense, although every single step was worked out correctly."
+try: "Walk in a circle with your eyes closed, opening them only every tenth step. Then every third step. Which circle was rounder?"
+mins: 12
+quiz:
+- q: "You make the space grid twice as fine. What must happen to the time step of the simple heat scheme?"
+  a: "It must become four times smaller, since $`k \\le h^2/2`$. In total that is eight times the work in one dimension."
+- q: "Euler with 1000 steps or RK4 with 100?"
+  a: "RK4 uses 400 evaluations and is usually far more accurate. The order of a method beats patience."
+- q: "A solver is accurate on paper and explodes in practice. What did you forget?"
+  a: "Stability. The step must fit the fastest thing in the system, even if you do not care about that thing."
+src: [kreyszig, cfl, ddim, edm, dpmsolver, neuralode]
 ---
 
-## 🧭 The big picture
+Follows Kreyszig sections 21.1–21.7. Read first: [Ch. 1](../part-a-odes/01-first-order-odes.md), [Ch. 12](../part-c-fourier-pdes/12-partial-differential-equations.md), [Ch. 19](19-numerics-in-general.md).
+
+## The idea
 
 Replace derivatives by differences and march forward in steps of size $`h`$. A solver is judged on three things:
 
@@ -24,7 +33,9 @@ Replace derivatives by differences and march forward in steps of size $`h`$. A s
   </picture>
 </p>
 
-## 🗺️ Concept map: picking a method
+<div class="lab" data-lab="timestep"></div>
+
+## Map: picking a method
 
 ```mermaid
 flowchart TD
@@ -39,7 +50,7 @@ flowchart TD
     TY -->|"hyperbolic (wave)"| HY["Explicit scheme with<br/>CFL: ck/h ≤ 1 (§21.7)"]
 ```
 
-## 🔑 Core ideas, section by section
+## Section by section
 
 | § | Idea | Key formula |
 |---|---|---|
@@ -70,14 +81,14 @@ For $`y' = -1000\,(y - \cos x)`$, explicit Euler needs $`h < 0.002`$ to stay sta
 
 The scheme $`u_i^{n+1} = u_i^n + r(u_{i+1}^n - 2u_i^n + u_{i-1}^n)`$ multiplies the fastest grid mode by $`1 - 4r`$ each step. For $`r > \tfrac12`$ this factor is below $`-1`$, so the zig-zag mode flips sign and **grows** every step. That is the right-hand panel of the figure. Crank–Nicolson averages the explicit and implicit steps and is stable for any $`r`$.
 
-## 💡 Aha! moments
+## Worth stopping for
 
 - **Diffusion-model samplers are ODE solvers.** Generating an image means integrating the *probability-flow ODE* from noise to data. DDIM is essentially a first-order step. EDM (Karras et al., 2022) uses **Heun's method** (§21.1), and DPM-Solver uses higher-order multistep methods. Fewer, smarter steps mean faster image generation ([Ch. 34](../part-h-math-for-ai/34-stochastic-processes-diffusion.md)).
-- **Neural ODEs call adaptive RK solvers** (for example Dormand–Prince "dopri5", a descendant of RKF) inside the forward pass, and backpropagate with the *adjoint method*.
+- **Neural ODEs call adaptive RK solvers** (for example Dormand–Prince "dopri5", a later member of the family that RKF started) inside the forward pass, and backpropagate with the *adjoint method*.
 - **A learning-rate limit is a stability limit.** Gradient descent is explicit Euler on $`\theta' = -\nabla L`$. On a quadratic with curvature $`\lambda`$ it is stable only if $`\eta\lambda < 2`$, which is the same kind of stability region as in the middle panel.
 - **A naming coincidence:** the Adam optimiser stands for *adaptive moment estimation*. It has no relation to the Adams–Bashforth methods.
 
-## 🤖 Where it shows up
+## Where you meet it
 
 | Engineering | AI / computing |
 |---|---|
@@ -85,13 +96,13 @@ The scheme $`u_i^{n+1} = u_i^n + r(u_{i+1}^n - 2u_i^n + u_{i-1}^n)`$ multiplies 
 | CFD, weather and climate models (CFL-limited time steps) | Neural ODEs, physics simulators for robotics and RL |
 | Heat treatment and electronics thermal simulation | PINNs and neural operators trained against FD/FEM data |
 
-## ⚠️ Pitfalls
+## Where people slip
 
 - Halving $`h`$ only halves Euler's error. Use a higher-order method before you reach for tiny steps.
 - A method can be **accurate yet unstable**. Check the stability region against your problem's eigenvalues $`h\lambda`$.
 - Explicit PDE schemes: if you refine the space grid $`h`$ by 2, the heat scheme needs a time step $`k`$ that is 4× smaller ($`k \le h^2/2c^2`$).
 
-## 🧪 Try it
+## Run it
 
 ```python
 import numpy as np
@@ -102,15 +113,17 @@ for h in (0.0019, 0.0021):                  # explicit Euler: stable iff h < 0.0
     print(h, y)                             # ≈ cos(t)  vs  blows up
 ```
 
-## ✅ Book coverage
+```text
+0.0019 0.5824964761271703
+0.0021 -4.9698422158042595e+20
+```
 
-- [x] 21.1 Methods for First-Order ODEs
-- [x] 21.2 Multistep Methods
-- [x] 21.3 Methods for Systems and Higher Order ODEs
-- [x] 21.4 Methods for Elliptic PDEs
-- [x] 21.5 Neumann and Mixed Problems. Irregular Boundary
-- [x] 21.6 Methods for Parabolic PDEs
-- [x] 21.7 Method for Hyperbolic PDEs
+## In the book
 
----
-[← Numeric Linear Algebra](20-numeric-linear-algebra.md) · [Index](../../README.md) · [Next Part: Optimization →](../part-f-optimization-graphs/22-optimization-linear-programming.md)
+- 21.1 Methods for First-Order ODEs
+- 21.2 Multistep Methods
+- 21.3 Methods for Systems and Higher Order ODEs
+- 21.4 Methods for Elliptic PDEs
+- 21.5 Neumann and Mixed Problems. Irregular Boundary
+- 21.6 Methods for Parabolic PDEs
+- 21.7 Method for Hyperbolic PDEs

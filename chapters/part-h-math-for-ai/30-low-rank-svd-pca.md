@@ -1,13 +1,22 @@
-# 30 · Low-Rank Methods: SVD, PCA, Embeddings & LoRA
-
-> *Every matrix is a rotation, then a stretch, then another rotation. Keep only the largest stretches and you have compressed the matrix.*
-
-**Part H · Mathematics for AI** (beyond Kreyszig) · ⏱ ~12 min · Builds on: [Ch. 7](../part-b-linear-algebra-vector-calculus/07-linear-algebra-matrices-systems.md) rank, [Ch. 8](../part-b-linear-algebra-vector-calculus/08-eigenvalue-problems.md) eigenvalues, [Ch. 20](../part-e-numerics/20-numeric-linear-algebra.md) least squares
-[← Bayesian Inference](29-bayesian-inference-sampling.md) · [Index](../../README.md) · [Next: Neural Networks & Transformers →](31-neural-networks-transformers.md)
-
+---
+title: "Low-Rank Methods: SVD, PCA, Embeddings & LoRA"
+dek: "Every matrix is a rotation, then a stretch, then another rotation. Keep only the largest stretches and you have compressed the matrix."
+ten: "You want to describe a picture to a friend on the phone. First you say the most important thing: bright at the top, dark at the bottom. Then the next most important thing, and the next. After twenty sentences your friend has nearly the whole picture, although you left out thousands of dots. The trick is to find the sentences that say the most, and to say those first."
+try: "Draw a chessboard with only one rule: each square is 'row colour times column colour'. Sixteen plus and minus signs describe all 64 squares. That is a picture of rank one."
+mins: 12
+quiz:
+- q: "A 4096 × 4096 matrix is changed with rank 16. How many numbers do you store?"
+  a: "$`16 \\times 8192 = 131{,}072`$ in place of 16.8 million. That is 0.8%."
+- q: "The singular values are 10, 3 and 0.1. What do you lose if you keep two?"
+  a: "An error of size 0.1, and no matrix of rank 2 can do better."
+- q: "You forgot to subtract the mean before PCA. What does the first direction show?"
+  a: "Where the middle of the cloud is, not how it is spread."
+src: [mit18065, eckart, lora, qlora, dsv2, trefethen]
 ---
 
-## 🧭 The big picture
+Read first: [Ch. 7](../part-b-linear-algebra-vector-calculus/07-linear-algebra-matrices-systems.md) rank, [Ch. 8](../part-b-linear-algebra-vector-calculus/08-eigenvalue-problems.md) eigenvalues, [Ch. 20](../part-e-numerics/20-numeric-linear-algebra.md) least squares.
+
+## The idea
 
 Kreyszig's eigenvalue chapter covers square matrices. The **singular value decomposition** works for *every* matrix, including rectangular ones:
 
@@ -24,6 +33,8 @@ $`V^T`$ rotates, $`\Sigma`$ stretches along the axes, and $`U`$ rotates again. I
   </picture>
 </p>
 
+<div class="lab" data-lab="squeeze"></div>
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="../../assets/figures/ch30-low-rank-image-dark.svg">
@@ -31,7 +42,7 @@ $`V^T`$ rotates, $`\Sigma`$ stretches along the axes, and $`U`$ rotates again. I
   </picture>
 </p>
 
-## 🗺️ Which decomposition?
+## Which decomposition?
 
 ```mermaid
 flowchart TD
@@ -44,7 +55,7 @@ flowchart TD
     Q2 -->|"huge matrix, top-k only"| RS["Randomized SVD,<br/>power iteration"]
 ```
 
-## 🔑 Core ideas
+## The pieces
 
 ### SVD facts
 
@@ -91,20 +102,20 @@ $`B`$ is initialised to zero, so training starts exactly at the pretrained model
 
 Text, images and code are mapped to vectors $`\mathbf{e} \in \mathbb{R}^d`$, and similarity is the cosine $`\frac{\mathbf{a}\cdot\mathbf{b}}{\Vert\mathbf{a}\Vert\Vert\mathbf{b}\Vert}`$ ([Ch. 9](../part-b-linear-algebra-vector-calculus/09-vector-differential-calculus.md)). The **Johnson–Lindenstrauss lemma** says random projections to $`k = O(\log n/\varepsilon^2)`$ dimensions preserve all pairwise distances among $`n`$ points within $`1 \pm \varepsilon`$. That explains why moderately sized embeddings are enough, and why random projections are effective for approximate nearest-neighbour search.
 
-## 💡 Aha! moments
+## Worth stopping for
 
 - **The low-rank KV cache.** DeepSeek-V2's *Multi-head Latent Attention* stores a compressed low-rank latent instead of full keys and values, which shrinks the KV cache dramatically ([Ch. 33](33-efficient-inference.md)).
 - **The Netflix Prize was won largely with matrix factorisation.** The ratings matrix of users × movies is approximately low-rank because tastes have only a few underlying "directions".
 - **Spectral normalisation and conditioning** control $`\sigma_1`$, the largest stretch a layer can apply.
 - **Weight matrices of trained networks** often have heavy-tailed spectra: a few large singular values and a long tail. Pruning, compression and quantization strategies exploit this.
 
-## ⚠️ Pitfalls
+## Where people slip
 
 - PCA without centring gives a first component that just points at the mean. Without scaling, features with large units dominate.
 - PCA finds **linear** structure only. Curved manifolds need kernel PCA, UMAP or autoencoders.
 - The full SVD costs $`O(mn\min(m,n))`$. For huge matrices use truncated or randomized SVD.
 
-## 🧪 Try it
+## Run it
 
 ```python
 import numpy as np
@@ -118,9 +129,12 @@ for k in (16, 64, 128):
           f"params {k*(512+512)/W.size:.1%}")
 ```
 
-## 🔗 Connections
+```text
+16 rel. error 0.7525 params 6.2%
+64 rel. error 0.0011 params 25.0%
+128 rel. error 0.0008 params 50.0%
+```
+
+## Goes well with
 
 [Ch. 8](../part-b-linear-algebra-vector-calculus/08-eigenvalue-problems.md) eigen-decomposition · [Ch. 20](../part-e-numerics/20-numeric-linear-algebra.md) least squares, power method · [Ch. 32](32-number-formats-quantization.md) QLoRA · [Ch. 36](36-agentic-workflows.md) retrieval & memory
-
----
-[← Bayesian Inference](29-bayesian-inference-sampling.md) · [Index](../../README.md) · [Next: Neural Networks & Transformers →](31-neural-networks-transformers.md)

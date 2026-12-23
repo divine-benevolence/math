@@ -1,13 +1,22 @@
-# 15 · Power Series · Taylor Series
-
-> *Why does the series for $`1/(1+x^2)`$, a smooth function on the whole real line, fail for $`\vert x\vert > 1`$? The cause is a pole off the real axis, at $`\pm i`$.*
-
-**Part D · Complex Analysis** · Kreyszig §15.1–15.5 · ⏱ ~9 min · Prereqs: [Ch. 14](14-complex-integration.md), limits
-[← Complex Integration](14-complex-integration.md) · [Index](../../README.md) · [Next: Laurent Series & Residues →](16-laurent-series-residue-integration.md)
-
+---
+title: "Power Series · Taylor Series"
+dek: "Why does the series for $`1/(1+x^2)`$, a smooth function on the whole real line, fail for $`\\vert x\\vert > 1`$? The cause is a pole off the real axis, at $`\\pm i`$."
+ten: "Suppose you stand on a winding road at night with a small lamp. You see how the road starts, how it bends, and how the bend changes. From that you can guess the next few metres quite well. The more you notice about the spot where you stand, the farther you can guess. But if there is a cliff somewhere, even one off to the side of the road, your guess stops working at just that distance."
+try: "On a calculator work out 1 + 1 + 1/2 + 1/6 + 1/24 + 1/120. You get 2.7167. The number e is 2.7183. Six small steps were enough."
+mins: 9
+quiz:
+- q: "How far does the series of $`1/(1+x^2)`$ reach if you start at $`x = 1`$?"
+  a: "$`\\sqrt 2 \\approx 1.41`$, the distance from 1 to the poles at $`\\pm i`$."
+- q: "Which chapter 22 method uses one term of the series, and which uses two?"
+  a: "Gradient descent uses the slope. Newton's method also uses the bend, the second derivative."
+- q: "Why does every programming language have `log1p`?"
+  a: "$`1 + x`$ loses the digits of a tiny $`x`$ before the logarithm even starts. The series $`x - x^2/2 + \\dots`$ never forms that sum."
+src: [kreyszig, mit1804, needham, ntk, gelu]
 ---
 
-## 🧭 The big picture
+Follows Kreyszig sections 15.1–15.5. Read first: [Ch. 14](14-complex-integration.md), limits.
+
+## The idea
 
 A power series is an "infinite polynomial":
 
@@ -24,7 +33,9 @@ It converges inside a **disk** of radius $`R`$ and diverges outside it. Every an
   </picture>
 </p>
 
-## 🗺️ Concept map
+<div class="lab" data-lab="taylor"></div>
+
+## How it fits together
 
 ```mermaid
 flowchart LR
@@ -37,7 +48,7 @@ flowchart LR
     PS --> UC["Uniform convergence<br/>Weierstrass M-test (§15.5)"]
 ```
 
-## 🔑 Core ideas, section by section
+## Section by section
 
 | § | Idea | Key formula |
 |---|---|---|
@@ -65,14 +76,14 @@ flowchart LR
 
 Stopping after the degree-$`n`$ term leaves a remainder of order $`(z - z_0)^{n+1}`$. Close to $`z_0`$, **each extra term adds roughly one more order of accuracy**. Numerical methods ([Part E](../part-e-numerics/19-numerics-in-general.md)) are built on this fact.
 
-## 💡 Aha! moments
+## Worth stopping for
 
 - **Linearisation drives optimisation.** Gradient descent uses the first-order Taylor model $`L(\theta + \delta) \approx L + \nabla L^T\delta`$. Newton's method uses the second-order model with the Hessian. Quantisation-error analysis (GPTQ, OBS) also uses the second-order expansion: $`\Delta L \approx \tfrac12\delta^T H\delta`$ ([Ch. 32](../part-h-math-for-ai/32-number-formats-quantization.md)).
 - **The Neural Tangent Kernel** is the first-order Taylor expansion of a network in its *weights*. Very wide networks stay close to this linear model during training.
 - **GELU's popular approximation** $`0.5x\left(1 + \tanh\left[\sqrt{2/\pi}\,(x + 0.044715x^3)\right]\right)`$ is a truncated series fit. Hardware and homomorphic-encryption inference replace activations with **low-degree polynomials** for the same reason.
 - **`log1p(x)` and `expm1(x)` exist** because evaluating $`\ln(1+x)`$ directly loses precision for tiny $`x`$. These functions use the series instead.
 
-## 🤖 Where it shows up
+## Where you meet it
 
 | Engineering | AI / computing |
 |---|---|
@@ -80,13 +91,13 @@ Stopping after the degree-$`n`$ term leaves a remainder of order $`(z - z_0)^{n+
 | Perturbation methods, sensitivity analysis | Polynomial activation approximations (hardware, FHE) |
 | Numerical methods: finite differences, Runge–Kutta derivations | Numerically stable `log1p`, `expm1`, `logsumexp` |
 
-## ⚠️ Pitfalls
+## Where people slip
 
 - A function can be infinitely differentiable on $`\mathbb{R}`$ and still not equal its Taylor series. The classic example is $`e^{-1/x^2}`$, whose Maclaurin series is identically 0.
 - Check the **endpoints** of the interval of convergence separately: $`\sum z^n/n`$ converges at $`z = -1`$ but not at $`z = 1`$.
 - Pointwise convergence is not enough to swap limits and integrals. You need **uniform** convergence.
 
-## 🧪 Try it
+## Run it
 
 ```python
 import numpy as np
@@ -96,13 +107,16 @@ for N in (10, 20, 40):
     print(N, round(s, 2), "vs", round(1/(1+x**2), 4))   # partial sums explode
 ```
 
-## ✅ Book coverage
+```text
+10 -15.3 vs 0.4098
+20 -601.96 vs 0.4098
+40 -885339.12 vs 0.4098
+```
 
-- [x] 15.1 Sequences, Series, Convergence Tests
-- [x] 15.2 Power Series
-- [x] 15.3 Functions Given by Power Series
-- [x] 15.4 Taylor and Maclaurin Series
-- [x] 15.5 Uniform Convergence
+## In the book
 
----
-[← Complex Integration](14-complex-integration.md) · [Index](../../README.md) · [Next: Laurent Series & Residues →](16-laurent-series-residue-integration.md)
+- 15.1 Sequences, Series, Convergence Tests
+- 15.2 Power Series
+- 15.3 Functions Given by Power Series
+- 15.4 Taylor and Maclaurin Series
+- 15.5 Uniform Convergence

@@ -1,13 +1,22 @@
-# 34 · Stochastic Processes, SDEs & Diffusion Models
-
-> *A diffusion model learns to run the heat equation backwards, turning noise into images, audio and molecules.*
-
-**Part H · Mathematics for AI** (beyond Kreyszig) · ⏱ ~13 min · Builds on: [Ch. 12](../part-c-fourier-pdes/12-partial-differential-equations.md) heat equation, [Ch. 21](../part-e-numerics/21-numerics-odes-pdes.md) ODE solvers, [Ch. 24](../part-g-probability-statistics/24-data-analysis-probability.md) normal distribution, [Ch. 29](29-bayesian-inference-sampling.md) Langevin dynamics
-[← Efficient Inference](33-efficient-inference.md) · [Index](../../README.md) · [Next: Reinforcement Learning →](35-reinforcement-learning.md)
-
+---
+title: "Stochastic Processes, SDEs & Diffusion Models"
+dek: "A diffusion model learns to run the heat equation backwards, turning noise into images, audio and molecules."
+ten: "Drop ink into water and it spreads until the water is evenly grey. Nobody has ever seen the ink come back together. But suppose you had watched a million drops spread, and at every moment you knew which way each speck most likely came from. Then you could push every speck back a little, again and again, until a drop appears. Computers paint pictures in this way: they start with noise and push it back, step by step."
+try: "Build a small sand castle, then shake the tray a little, and a little more. Take a photo after each shake. Now play the photos backwards: that is what a picture machine learns."
+mins: 13
+quiz:
+- q: "A drunk walker has gone 10 metres after 100 steps. How far after 400?"
+  a: "About 20 metres. The distance grows like the square root of the number of steps."
+- q: "What does the network in a diffusion model really learn?"
+  a: "The arrow that points to where data is denser, the score. Guessing the noise is the same thing up to a factor."
+- q: "Why does the noise term have $`\\sqrt h`$ and not $`h`$?"
+  a: "Variances add over time, not distances. With $`h`$ the noise would disappear as the steps get smaller."
+src: [scoresde, ddpm, ddim, edm, dpmsolver, flowmatch, einstein]
 ---
 
-## 🧭 The big picture
+Read first: [Ch. 12](../part-c-fourier-pdes/12-partial-differential-equations.md) heat equation, [Ch. 21](../part-e-numerics/21-numerics-odes-pdes.md) ODE solvers, [Ch. 24](../part-g-probability-statistics/24-data-analysis-probability.md) normal distribution, [Ch. 29](29-bayesian-inference-sampling.md) Langevin dynamics.
+
+## The idea
 
 Kreyszig's ODEs are deterministic. A **stochastic differential equation (SDE)** adds continuous random kicks:
 
@@ -24,7 +33,9 @@ where $`\mathbf{W}_t`$ is **Brownian motion**. Individual paths are random, but 
   </picture>
 </p>
 
-## 🗺️ Concept map
+<div class="lab" data-lab="denoise"></div>
+
+## How it fits together
 
 ```mermaid
 flowchart LR
@@ -39,7 +50,7 @@ flowchart LR
     SC --> REV["Reverse SDE / probability-flow ODE<br/>→ generate"]
 ```
 
-## 🔑 Core ideas
+## The pieces
 
 ### Brownian motion
 
@@ -97,19 +108,19 @@ The probability-flow ODE is deterministic, with the same marginals as the SDE. T
 | Poisson process | events at rate $`\lambda`$, exponential gaps | request arrivals at inference servers ([Ch. 24](../part-g-probability-statistics/24-data-analysis-probability.md)) |
 | Markov chain | memoryless transitions $`P`$ | MCMC, PageRank, LLM token generation |
 
-## 💡 Aha! moments
+## Worth stopping for
 
 - **Einstein (1905) used Brownian motion to argue that atoms exist:** the $`\sqrt t`$ spreading of pollen grains let him estimate molecular sizes. The same $`\sqrt t`$ appears in every noise schedule.
 - **Denoising is score estimation.** Tweedie's formula says the best denoiser $`E[\mathbf{x}_0\mid\mathbf{x}_t]`$ is the noisy input plus (noise variance) × (score). Learning to denoise is therefore the same as learning $`\nabla\log p`$.
 - **SGD behaves like a Langevin process.** Mini-batch noise makes SGD resemble an SDE whose "temperature" scales with $`\eta/B`$. That is one explanation of why small batches find flatter minima.
 
-## ⚠️ Pitfalls
+## Where people slip
 
 - Noise enters with $`\sqrt h`$, not $`h`$. Writing $`g\,h\,\xi`$ in Euler–Maruyama is a classic bug.
 - Ordinary calculus rules fail for Itô integrals. Remember the $`\tfrac12\phi'' g^2`$ term.
 - Too few sampling steps with a first-order solver gives blurry or off-distribution samples. Switch to a higher-order solver before adding steps.
 
-## 🧪 Try it: Euler–Maruyama for an OU process
+## Run it: Euler–Maruyama for an OU process
 
 ```python
 import numpy as np
@@ -121,9 +132,10 @@ for _ in range(n):
 print(x.mean().round(3), x.var().round(3), sigma**2 / (2*theta))   # ≈ 0, ≈ 0.25 = stationary variance
 ```
 
-## 🔗 Connections
+```text
+0.004 0.259 0.25
+```
+
+## Goes well with
 
 [Ch. 12](../part-c-fourier-pdes/12-partial-differential-equations.md) heat equation · [Ch. 21](../part-e-numerics/21-numerics-odes-pdes.md) solvers · [Ch. 29](29-bayesian-inference-sampling.md) MCMC and Langevin · [Ch. 9](../part-b-linear-algebra-vector-calculus/09-vector-differential-calculus.md) gradient fields
-
----
-[← Efficient Inference](33-efficient-inference.md) · [Index](../../README.md) · [Next: Reinforcement Learning →](35-reinforcement-learning.md)

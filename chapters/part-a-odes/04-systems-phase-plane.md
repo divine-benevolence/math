@@ -1,13 +1,22 @@
-# 4 · Systems of ODEs · Phase Plane · Qualitative Methods
-
-> *You can know how a system behaves without solving it. Two numbers, the trace and the determinant, tell you its fate.*
-
-**Part A · Ordinary Differential Equations** · Kreyszig §4.0–4.6 · ⏱ ~12 min · Prereqs: [Ch. 2](02-second-order-linear-odes.md), eigenvalues ([Ch. 8](../part-b-linear-algebra-vector-calculus/08-eigenvalue-problems.md))
-[← Higher-Order Linear ODEs](03-higher-order-linear-odes.md) · [Index](../../README.md) · [Next: Series Solutions & Special Functions →](05-series-solutions-special-functions.md)
-
+---
+title: "Systems of ODEs · Phase Plane · Qualitative Methods"
+dek: "You can know how a system behaves without solving it. Two numbers, the trace and the determinant, tell you its fate."
+ten: "Picture a leaf in a bathtub. Sometimes the water carries it round and round. Sometimes it spirals into the drain. Sometimes it drifts to the middle and then shoots off to the side. You do not have to follow every drop of water. If you know how the water moves near the still point, you know what will happen to the leaf wherever you drop it."
+try: "Fill the sink, drop in a bit of paper and pull the plug. You are watching a stable spiral. Then find out whether it makes a difference where you drop the paper."
+mins: 12
+quiz:
+- q: "The trace is -2 and the determinant is 5. What kind of point is it?"
+  a: "$`p^2 - 4q = 4 - 20 < 0`$, so it is a spiral, and $`p < 0`$ makes it stable. Everything winds into the middle."
+- q: "The determinant is negative. Do you need the trace?"
+  a: "No. A negative determinant means one root on each side of zero. That is a saddle, and a saddle is never stable."
+- q: "Two networks play a game with $`x' = -y`$ and $`y' = x`$. Will training end?"
+  a: "No. The trace is 0 and the determinant is 1, a centre. They go round each other for ever until something adds damping."
+src: [kreyszig, mit1803, strogatz, ganconv, s4, mamba]
 ---
 
-## 🧭 The big picture
+Follows Kreyszig sections 4.0–4.6. Read first: [Ch. 2](02-second-order-linear-odes.md), eigenvalues ([Ch. 8](../part-b-linear-algebra-vector-calculus/08-eigenvalue-problems.md)).
+
+## The idea
 
 Real systems have several interacting parts: predator and prey, two coupled tanks, the currents in a network, the neurons in a layer. Stack the unknowns into a vector and the ODE becomes
 
@@ -24,7 +33,9 @@ The key idea is to stop plotting $`y(t)`$ and plot **trajectories in the phase p
   </picture>
 </p>
 
-## 🗺️ Concept map
+<div class="lab" data-lab="phase"></div>
+
+## How it fits together
 
 ```mermaid
 flowchart LR
@@ -38,7 +49,7 @@ flowchart LR
     S --> NH["Nonhomogeneous y′ = Ay + g:<br/>undetermined coeffs · variation of params · diagonalization"]
 ```
 
-## 🔑 Core ideas, section by section
+## Section by section
 
 | § | Idea | Key formula |
 |---|---|---|
@@ -86,13 +97,13 @@ The linearization predicts the local picture correctly for saddles, nodes and sp
 | Lotka–Volterra | $`y_1' = a y_1 - b y_1 y_2,\ \ y_2' = -k y_2 + l y_1 y_2`$ | prey and predators cycle forever around a center |
 | Van der Pol | $`y'' - \mu(1 - y^2)y' + y = 0`$ | a **limit cycle**: every orbit is attracted to one loop |
 
-## 💡 Aha! moments
+## Worth stopping for
 
 - **GAN training can orbit forever.** Simultaneous gradient descent–ascent on the bilinear game $`\min_x\max_y xy`$ gives $`x' = -y,\ y' = x`$. That system is a **center**, so the players circle the equilibrium and never reach it. Methods such as extragradient and optimism add a little "damping" that turns the center into a stable spiral.
 - **State-space models are this chapter.** S4 and Mamba-style sequence layers are built on $`\mathbf{h}' = A\mathbf{h} + B u`$ and $`y = C\mathbf{h}`$. Training keeps $`A`$'s eigenvalues in the left half-plane, which is the stability criterion above.
 - **Linear RNNs explode or vanish according to the same rule.** Eigenvalues of the recurrent matrix outside or inside the unit circle are the discrete-time version of right and left half-planes.
 
-## 🤖 Where it shows up
+## Where you meet it
 
 | Engineering | AI / computing |
 |---|---|
@@ -100,13 +111,13 @@ The linearization predicts the local picture correctly for saddles, nodes and sp
 | Power-grid swing equations (synchronisation = stable node) | GAN and min-max dynamics, multi-agent learning |
 | Epidemiology (SIR), ecology (predator–prey) | Gradient-flow analysis of training near minima (Hessian eigenvalues) |
 
-## ⚠️ Pitfalls
+## Where people slip
 
 - A **center** in the linearization does not guarantee a center in the nonlinear system.
 - For a repeated eigenvalue with only one eigenvector, the second solution is $`\mathbf{x}te^{\lambda t} + \mathbf{u}e^{\lambda t}`$, not $`t`$ times the first solution alone.
 - Stable does not mean *attractive*: centers are stable but solutions never converge to them.
 
-## 🧪 Try it
+## Run it
 
 ```python
 import numpy as np
@@ -115,15 +126,16 @@ p, q = np.trace(A), np.linalg.det(A)
 print(p, q, p*p - 4*q, np.linalg.eigvals(A))   # p<0, q>0, Δ<0 → stable spiral
 ```
 
-## ✅ Book coverage
+```text
+-0.6 1.09 -4.0 [-0.3+1.j -0.3-1.j]
+```
 
-- [x] 4.0 For Reference: Basics of Matrices and Vectors
-- [x] 4.1 Systems of ODEs as Models in Engineering Applications
-- [x] 4.2 Basic Theory of Systems of ODEs. Wronskian
-- [x] 4.3 Constant-Coefficient Systems. Phase Plane Method
-- [x] 4.4 Criteria for Critical Points. Stability
-- [x] 4.5 Qualitative Methods for Nonlinear Systems
-- [x] 4.6 Nonhomogeneous Linear Systems of ODEs
+## In the book
 
----
-[← Higher-Order Linear ODEs](03-higher-order-linear-odes.md) · [Index](../../README.md) · [Next: Series Solutions & Special Functions →](05-series-solutions-special-functions.md)
+- 4.0 For Reference: Basics of Matrices and Vectors
+- 4.1 Systems of ODEs as Models in Engineering Applications
+- 4.2 Basic Theory of Systems of ODEs. Wronskian
+- 4.3 Constant-Coefficient Systems. Phase Plane Method
+- 4.4 Criteria for Critical Points. Stability
+- 4.5 Qualitative Methods for Nonlinear Systems
+- 4.6 Nonhomogeneous Linear Systems of ODEs

@@ -1,13 +1,22 @@
-# 22 · Unconstrained Optimization · Linear Programming
-
-> *Gradient descent trains every neural network. The simplex method schedules airlines, factories and power grids. Both are in this chapter.*
-
-**Part F · Optimization, Graphs** · Kreyszig §22.1–22.4 · ⏱ ~10 min · Prereqs: gradients ([Ch. 9](../part-b-linear-algebra-vector-calculus/09-vector-differential-calculus.md)), linear systems ([Ch. 7](../part-b-linear-algebra-vector-calculus/07-linear-algebra-matrices-systems.md))
-[← Numerics for ODEs & PDEs](../part-e-numerics/21-numerics-odes-pdes.md) · [Index](../../README.md) · [Next: Graphs & Combinatorial Optimization →](23-graphs-combinatorial-optimization.md)
-
+---
+title: "Unconstrained Optimization · Linear Programming"
+dek: "Gradient descent trains every neural network. The simplex method schedules airlines, factories and power grids. Both are in this chapter."
+ten: "You have flour for ten cakes and eggs for seven, and you want to sell as much as you can. Draw all the plans that are possible: they fill a shape with straight sides. The best plan is always in a corner of the shape, never in the middle. So you do not have to try every plan. You walk from corner to corner, always to a better one, and when no neighbour is better you are done."
+try: "Lay a ruler on a cut-out paper shape with straight sides and slide it, without turning it, until it is just about to fall off. The last thing it touches is a corner."
+mins: 10
+quiz:
+- q: "Why is the best point of a linear program at a corner?"
+  a: "In the middle you can always go a bit further in the good direction. On an edge you can slide along it. Only in a corner are you stuck."
+- q: "Steepest descent zigzags in a narrow valley. Why?"
+  a: "The steepest way points at the opposite wall and hardly along the valley. The narrower it is, the worse."
+- q: "What is a shadow price?"
+  a: "How much more you would earn with one more unit of something scarce. For things you have left over it is zero."
+src: [kreyszig, boyd, karmarkar, sinkhorn]
 ---
 
-## 🧭 The big picture
+Follows Kreyszig sections 22.1–22.4. Read first: gradients ([Ch. 9](../part-b-linear-algebra-vector-calculus/09-vector-differential-calculus.md)), linear systems ([Ch. 7](../part-b-linear-algebra-vector-calculus/07-linear-algebra-matrices-systems.md)).
+
+## The idea
 
 Optimisation means choosing the best $`\mathbf{x}`$:
 
@@ -30,7 +39,9 @@ This chapter covers the two extreme cases:
   </picture>
 </p>
 
-## 🗺️ Concept map
+<div class="lab" data-lab="corner"></div>
+
+## How it fits together
 
 ```mermaid
 flowchart LR
@@ -44,7 +55,7 @@ flowchart LR
     CON --> NL["Nonlinear: Lagrange / KKT (Ch. 27)"]
 ```
 
-## 🔑 Core ideas, section by section
+## Section by section
 
 | § | Idea | Key formula |
 |---|---|---|
@@ -76,14 +87,14 @@ flowchart TD
     PIV --> Q
 ```
 
-## 💡 Aha! moments
+## Worth stopping for
 
 - **Training a network is steepest descent with noise.** SGD estimates $`\nabla f`$ from a mini-batch. The zig-zag problem above explains why plain SGD struggles on ill-conditioned losses and why **momentum** helps: it averages out the oscillating components.
 - **Optimal transport is a linear program.** The Wasserstein (*earth mover's*) distance between two distributions is the optimum of an LP over transport plans. Sinkhorn's algorithm solves an entropy-regularised version on GPUs, and it is used in generative modelling, domain adaptation and token-to-expert routing.
 - **LP duality pairs every LP with a twin.** Each maximisation problem has a minimisation partner with the same optimal value. Shadow prices, max-flow/min-cut ([Ch. 23](23-graphs-combinatorial-optimization.md)) and SVM theory all come from duality.
 - **Simplex is exponential in the worst case but fast in practice.** Klee and Minty built cubes where it visits every vertex. Interior-point methods (Karmarkar, 1984) are polynomial and are the default for very large LPs.
 
-## 🤖 Where it shows up
+## Where you meet it
 
 | Engineering | AI / computing |
 |---|---|
@@ -91,13 +102,13 @@ flowchart TD
 | Power-grid dispatch, network design | Optimal transport (Wasserstein), LP relaxations for routing and scheduling |
 | Supply chains, airline crew scheduling (integer LP) | GPU-cluster job scheduling, compiler instruction scheduling |
 
-## ⚠️ Pitfalls
+## Where people slip
 
 - Steepest descent finds a **local** minimum, and only a stationary point if $`f`$ is non-convex.
 - The step length matters as much as the direction: too large diverges, too small crawls.
 - LP: an unbounded feasible region can make the objective unbounded, and an empty feasible region means no solution at all. Check both before pivoting.
 
-## 🧪 Try it
+## Run it
 
 ```python
 from scipy.optimize import linprog
@@ -106,12 +117,13 @@ res = linprog(c=[-3, -2], A_ub=[[1, 0], [1, 1], [1, 3]], b_ub=[4, 6, 12])
 print(res.x, -res.fun)          # [4. 2.] 16.0  ← a vertex of the polygon
 ```
 
-## ✅ Book coverage
+```text
+[4. 2.] 16.0
+```
 
-- [x] 22.1 Basic Concepts. Unconstrained Optimization: Method of Steepest Descent
-- [x] 22.2 Linear Programming
-- [x] 22.3 Simplex Method
-- [x] 22.4 Simplex Method: Difficulties
+## In the book
 
----
-[← Numerics for ODEs & PDEs](../part-e-numerics/21-numerics-odes-pdes.md) · [Index](../../README.md) · [Next: Graphs & Combinatorial Optimization →](23-graphs-combinatorial-optimization.md)
+- 22.1 Basic Concepts. Unconstrained Optimization: Method of Steepest Descent
+- 22.2 Linear Programming
+- 22.3 Simplex Method
+- 22.4 Simplex Method: Difficulties

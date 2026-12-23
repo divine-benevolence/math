@@ -1,13 +1,22 @@
-# 14 · Complex Integration
-
-> *Know an analytic function on a closed curve and you know it at every point inside, together with all its derivatives.*
-
-**Part D · Complex Analysis** · Kreyszig §14.1–14.4 · ⏱ ~9 min · Prereqs: [Ch. 13](13-complex-numbers-functions.md), line integrals ([Ch. 10](../part-b-linear-algebra-vector-calculus/10-vector-integral-calculus.md))
-[← Complex Numbers](13-complex-numbers-functions.md) · [Index](../../README.md) · [Next: Power & Taylor Series →](15-power-series-taylor-series.md)
-
+---
+title: "Complex Integration"
+dek: "Know an analytic function on a closed curve and you know it at every point inside, together with all its derivatives."
+ten: "Tie a dog to a tree with a long lead and let it run round the garden and home again. If it did not run around the tree, the lead comes back loose. If it did, the lead is wound once around. It does not matter how wildly the dog ran. All that counts is whether the tree was inside. These integrals count in the same way, and each turn around the tree is worth two pi i."
+try: "Put a chair in the room, hold one end of a string and give the other to somebody who stands still. Walk any loop you like. Pull. Is the chair caught?"
+mins: 9
+quiz:
+- q: "You drag the loop over the singular point. What happens to the integral?"
+  a: "It jumps by $`2\\pi i`$ times the residue in one go. While you are not crossing a point, the value does not move at all."
+- q: "What do you need to know to find f in the middle of a disk?"
+  a: "Only its values on the rim. The value in the middle is their average."
+- q: "Does $`\\oint f\\,dz = 0`$ for one loop prove that f is analytic?"
+  a: "No. $`1/z^2`$ gives zero around the origin and has a pole there. You need zero for every loop."
+src: [kreyszig, mit1804, needham, s4]
 ---
 
-## 🧭 The big picture
+Follows Kreyszig sections 14.1–14.4. Read first: [Ch. 13](13-complex-numbers-functions.md), line integrals ([Ch. 10](../part-b-linear-algebra-vector-calculus/10-vector-integral-calculus.md)).
+
+## The idea
 
 Integrate $`f(z)`$ along a curve $`C`$ given by $`z(t)`$, $`a \le t \le b`$:
 
@@ -31,7 +40,9 @@ The chapter rests on one calculation and two theorems:
   </picture>
 </p>
 
-## 🗺️ Concept map
+<div class="lab" data-lab="loop"></div>
+
+## How it fits together
 
 ```mermaid
 flowchart TD
@@ -44,7 +55,7 @@ flowchart TD
     DER --> LV["Liouville · Morera ·<br/>Fundamental Theorem of Algebra"]
 ```
 
-## 🔑 Core ideas, section by section
+## Section by section
 
 | § | Idea | Key formula |
 |---|---|---|
@@ -68,14 +79,14 @@ You can deform a contour freely as long as you do not **cross a singularity**. A
 | **Fundamental Theorem of Algebra** | every non-constant polynomial has a complex root | a two-line proof from Liouville applied to $`1/p(z)`$ |
 | **Mean value** | $`f(z_0)`$ = average of $`f`$ on any circle around $`z_0`$ | the basis of harmonic-function theory ([Ch. 18](18-complex-analysis-potential-theory.md)) |
 
-## 💡 Aha! moments
+## Worth stopping for
 
 - **The value inside is fixed by the boundary.** The integral formula reconstructs $`f`$ at every interior point from boundary data alone. Real functions have no such rigidity.
 - **S4's Cauchy kernel.** The S4 state-space model computes its convolution kernel by evaluating a *Cauchy kernel* $`\sum_j \frac{c_j}{\omega - \lambda_j}`$, the same $`1/(z - z_0)`$ structure as this chapter, with fast algorithms borrowed from numerical analysis.
 - **Contour integrals in numerical linear algebra.** Matrix functions $`f(A) = \frac{1}{2\pi i}\oint f(z)(zI - A)^{-1}dz`$ and contour-based eigensolvers (such as FEAST) apply Cauchy's formula to matrices.
 - **The inverse Laplace transform is a contour integral** (the Bromwich integral). Table lookups in [Ch. 6](../part-a-odes/06-laplace-transforms.md) are shortcuts for it.
 
-## 🤖 Where it shows up
+## Where you meet it
 
 | Engineering | AI / computing |
 |---|---|
@@ -83,13 +94,13 @@ You can deform a contour freely as long as you do not **cross a singularity**. A
 | Nyquist stability criterion (counting encirclements) | Contour-integral eigensolvers, matrix functions |
 | Lift on airfoils via circulation ([Ch. 18](18-complex-analysis-potential-theory.md)) | Analytic combinatorics: asymptotics of counting sequences |
 
-## ⚠️ Pitfalls
+## Where people slip
 
 - Cauchy's theorem needs **simple connectivity**, or must account for every hole. $`\oint dz/z = 2\pi i \ne 0`$ around the origin, even though $`1/z`$ is analytic on the circle.
 - Orientation: the standard direction is counter-clockwise. Clockwise flips the sign.
 - $`\oint f\,dz = 0`$ does **not** imply $`f`$ is analytic (for example, $`\oint dz/z^2 = 0`$). Morera's theorem needs this for *every* closed path.
 
-## 🧪 Try it
+## Run it
 
 ```python
 import numpy as np
@@ -99,12 +110,14 @@ print(np.trapezoid(f(z)/z * dz, t) / (2j*np.pi))        # ≈ e^0 = 1  (Cauchy f
 print(np.trapezoid(f(z)/z**3 * dz, t) * 2/(2j*np.pi))   # ≈ f''(0) = 1
 ```
 
-## ✅ Book coverage
+```text
+(1+0j)
+(0.9999999999999999+7.067899292141149e-17j)
+```
 
-- [x] 14.1 Line Integral in the Complex Plane
-- [x] 14.2 Cauchy's Integral Theorem
-- [x] 14.3 Cauchy's Integral Formula
-- [x] 14.4 Derivatives of Analytic Functions
+## In the book
 
----
-[← Complex Numbers](13-complex-numbers-functions.md) · [Index](../../README.md) · [Next: Power & Taylor Series →](15-power-series-taylor-series.md)
+- 14.1 Line Integral in the Complex Plane
+- 14.2 Cauchy's Integral Theorem
+- 14.3 Cauchy's Integral Formula
+- 14.4 Derivatives of Analytic Functions

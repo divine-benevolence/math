@@ -1,13 +1,22 @@
-# 33 · Model Compression & Efficient Inference
-
-> *Generating one token at batch size 1 reads every weight from memory once. That fact sets most of the economics of LLM serving.*
-
-**Part H · Mathematics for AI** (beyond Kreyszig) · ⏱ ~15 min · Builds on: [Ch. 7](../part-b-linear-algebra-vector-calculus/07-linear-algebra-matrices-systems.md) matmul cost, [Ch. 28](28-information-theory.md) KL, [Ch. 31](31-neural-networks-transformers.md) transformers, [Ch. 32](32-number-formats-quantization.md) quantization
-[← Number Formats & Quantization](32-number-formats-quantization.md) · [Index](../../README.md) · [Next: Stochastic Processes & Diffusion →](34-stochastic-processes-diffusion.md)
-
+---
+title: "Model Compression & Efficient Inference"
+dek: "Generating one token at batch size 1 reads every weight from memory once. That fact sets most of the economics of LLM serving."
+ten: "A cook works very fast, but every ingredient has to come from a far-away cellar. Most of the time the cook just waits. It does not help to hire a faster cook. It helps to cook for thirty guests at once, since each trip to the cellar then serves all of them. Or to use smaller packets, so that more fits in one trip. Computers that write text are cooks with a far-away cellar."
+try: "Build a tower from ten bricks that lie in the next room. First fetch them one at a time, then all in a box. What took the time, building or walking?"
+mins: 15
+quiz:
+- q: "A 14 GB model runs on a card with 3.35 TB/s. How fast can one user get text, at best?"
+  a: "About 240 tokens per second. Each token needs every weight to be read once."
+- q: "Why does the batch help so much?"
+  a: "The weights are read once and used for everybody. Until the arithmetic becomes the limit, more users cost almost nothing."
+- q: "Does speculative decoding change the text?"
+  a: "No. The rule for accepting and redrawing gives exactly the distribution of the large model."
+src: [roofline, flash, vllm, specdec, gqa, mqa, dsv2, distill]
 ---
 
-## 🧭 The big picture
+Read first: [Ch. 7](../part-b-linear-algebra-vector-calculus/07-linear-algebra-matrices-systems.md) matmul cost, [Ch. 28](28-information-theory.md) KL, [Ch. 31](31-neural-networks-transformers.md) transformers, [Ch. 32](32-number-formats-quantization.md) quantization.
+
+## The idea
 
 Efficient inference rests on two numbers for every operation, **FLOPs** and **bytes moved**, and on the hardware's two limits, **peak compute** and **memory bandwidth**. Their ratio, the **arithmetic intensity**, tells you which limit you hit and therefore which optimisation will help.
 
@@ -18,7 +27,9 @@ Efficient inference rests on two numbers for every operation, **FLOPs** and **by
   </picture>
 </p>
 
-## 🔑 Core ideas
+<div class="lab" data-lab="roof"></div>
+
+## The pieces
 
 ### 1 · The roofline model
 
@@ -89,7 +100,7 @@ At $`\alpha = 0.8`$ and $`\gamma = 4`$ that is about 3.4 tokens per pass (figure
 
 Data parallelism replicates the model, **tensor** parallelism splits matrices across GPUs (needs fast links), **pipeline** parallelism splits layers (watch the pipeline bubble), and **expert** parallelism spreads MoE experts.
 
-## 🗺️ The efficiency toolbox
+## The efficiency toolbox
 
 ```mermaid
 mindmap
@@ -115,19 +126,19 @@ mindmap
       PagedAttention
 ```
 
-## 💡 Aha! moments
+## Worth stopping for
 
 - **Batching is nearly free when you are memory-bound.** Decoding 32 sequences reads the weights once instead of 32 times, so throughput rises almost 32× while per-token latency barely changes, until you approach the ridge point or run out of KV memory.
 - **The 6ND rule:** training a 7B model on 2T tokens costs about $`6\times 7\times10^9\times 2\times10^{12} \approx 8.4\times10^{22}`$ FLOPs. At 40% utilisation of a ~1 PFLOP/s GPU, that is about $`2.1\times10^8`$ GPU-seconds, roughly 58,000 GPU-hours.
 - **Long-context cost is mostly the KV cache,** not the weights. GQA and KV quantization matter more than weight quantization beyond about 32k tokens.
 
-## ⚠️ Pitfalls
+## Where people slip
 
 - Optimising FLOPs for a memory-bound workload does little. Profile first and locate the workload on the roofline.
 - Speculative decoding helps only when the draft model is cheap **and** usually agrees with the target. Low $`\alpha`$ wastes compute.
 - Unstructured sparsity rarely speeds up dense GPU kernels. Use structured or 2:4 patterns.
 
-## 🧪 Try it: a serving back-of-the-envelope
+## Run it: a serving back-of-the-envelope
 
 ```python
 params, bits = 8e9, 4                 # 8B model, 4-bit weights
@@ -139,9 +150,11 @@ print(f"weights {w_bytes/1e9:.1f} GB, KV cache {kv_bytes/2**30:.1f} GiB")
 print(f"batch-1 decode ceiling ≈ {bw / w_bytes:.0f} tokens/s")
 ```
 
-## 🔗 Connections
+```text
+weights 4.0 GB, KV cache 64.0 GiB
+batch-1 decode ceiling ≈ 838 tokens/s
+```
+
+## Goes well with
 
 [Ch. 7](../part-b-linear-algebra-vector-calculus/07-linear-algebra-matrices-systems.md) $`2mnk`$ FLOPs · [Ch. 19](../part-e-numerics/19-numerics-in-general.md) stable softmax · [Ch. 30](30-low-rank-svd-pca.md) low rank · [Ch. 32](32-number-formats-quantization.md) quantization · [Ch. 36](36-agentic-workflows.md) cost and latency of agents
-
----
-[← Number Formats & Quantization](32-number-formats-quantization.md) · [Index](../../README.md) · [Next: Stochastic Processes & Diffusion →](34-stochastic-processes-diffusion.md)

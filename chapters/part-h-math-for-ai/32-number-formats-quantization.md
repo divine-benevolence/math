@@ -1,13 +1,22 @@
-# 32 · Number Formats & Quantization
-
-> *A 70-billion-parameter model is 140 GB in BF16 and 35 GB in 4-bit. Done carefully, the 4-bit version loses surprisingly little quality.*
-
-**Part H · Mathematics for AI** (beyond Kreyszig) · ⏱ ~15 min · Builds on: [Ch. 19](../part-e-numerics/19-numerics-in-general.md) round-off, [Ch. 24](../part-g-probability-statistics/24-data-analysis-probability.md) uniform distribution, [Ch. 15](../part-d-complex-analysis/15-power-series-taylor-series.md) Taylor expansion
-[← Neural Networks & Transformers](31-neural-networks-transformers.md) · [Index](../../README.md) · [Next: Efficient Inference →](33-efficient-inference.md)
-
+---
+title: "Number Formats & Quantization"
+dek: "A 70-billion-parameter model is 140 GB in BF16 and 35 GB in 4-bit. Done carefully, the 4-bit version loses surprisingly little quality."
+ten: "You have a ruler with only a few marks on it. Every length has to be rounded to the nearest mark. If one giant toy has to fit on the ruler as well, the marks are far apart and all small toys get the same length. Better: put the giant aside, or give every box of toys its own ruler. Then a few marks are enough, and the list of lengths takes up far less room."
+try: "Measure ten things on your desk to the nearest 5 cm, then to the nearest 1 cm. How many things have the same length in the first list?"
+mins: 15
+quiz:
+- q: "How much does one more bit reduce the noise?"
+  a: "By a factor of four in power, about 6 dB. The steps get half as wide, and the error is squared."
+- q: "Why does the best range end before the largest value?"
+  a: "Cutting off a few rare giants hurts less than making the steps coarser for everybody else."
+- q: "How much memory do the weights of a 70B model need with 4 bits?"
+  a: "35 GB plus a little for the scales. In BF16 it is 140 GB."
+src: [fp8, mx, gptq, awq, smoothquant, llmint8, quarot, qlora]
 ---
 
-## 🧭 The big picture
+Read first: [Ch. 19](../part-e-numerics/19-numerics-in-general.md) round-off, [Ch. 24](../part-g-probability-statistics/24-data-analysis-probability.md) uniform distribution, [Ch. 15](../part-d-complex-analysis/15-power-series-taylor-series.md) Taylor expansion.
+
+## The idea
 
 **Quantization** maps high-precision numbers to a small set of representable values. Fewer bits per weight means:
 
@@ -24,7 +33,9 @@ The cost is **rounding error**. The mathematics of quantization is about where t
   </picture>
 </p>
 
-## 🔑 Core ideas
+<div class="lab" data-lab="snap"></div>
+
+## The pieces
 
 ### Floating point in one line
 
@@ -104,7 +115,7 @@ This is the Taylor expansion of [Ch. 15](../part-d-complex-analysis/15-power-ser
 
 $`\operatorname{round}`$ has zero gradient almost everywhere. QAT uses fake quantization in the forward pass and treats rounding as the identity in the backward pass (**STE**: $`\partial\,\operatorname{round}(x)/\partial x \approx 1`$ inside the clipping range, 0 outside), so the weights learn to sit where rounding does little harm.
 
-## 🗺️ Choosing a scheme
+## Choosing a scheme
 
 ```mermaid
 flowchart TD
@@ -119,20 +130,20 @@ flowchart TD
     EV -->|no| FIX["Smaller groups · rotation · keep sensitive layers in BF16 · QAT"]
 ```
 
-## 💡 Aha! moments
+## Worth stopping for
 
 - **Memory arithmetic decides deployment.** Weights take $`N\times\frac{\text{bits}}{8}`$ bytes: a 70B model needs 140 GB in BF16, 70 GB in FP8 and 35 GB in INT4, plus scales. A model that fits on one GPU avoids cross-GPU communication entirely.
 - **Floats are logarithmic grids.** That is why FP8 handles the heavy-tailed, wide-range values of activations and gradients better than INT8 at the same bit-width (figure, top left), and why INT works well once per-group scales have removed the range problem.
 - **BF16 won training** because range matters more than precision for gradients: FP16's maximum of 65,504 overflows, while BF16 shares FP32's exponent.
 - **Quantization noise acts like a small weight perturbation**, $`\Delta L \approx \tfrac12\boldsymbol\delta^TH\boldsymbol\delta`$. Models trained to flat minima (small Hessian eigenvalues) quantize better.
 
-## ⚠️ Pitfalls
+## Where people slip
 
 - Evaluate quantized models on **downstream tasks and long generations**, not only perplexity. Errors can compound in reasoning chains ([Ch. 36](36-agentic-workflows.md)).
 - Calibration data should match deployment data. A code model calibrated on news text quantizes poorly.
 - Summation needs headroom: INT8 products accumulate in INT32 and FP8 matmuls accumulate in FP32 (or at least BF16). Accumulating in low precision silently loses mass.
 
-## 🧪 Try it: per-tensor vs per-channel INT4
+## Run it: per-tensor vs per-channel INT4
 
 ```python
 import numpy as np
@@ -146,9 +157,10 @@ mse_channel = np.mean((W - quant(W, np.abs(W).max(1, keepdims=True) / 7))**2)
 print(f"per-tensor MSE {mse_tensor:.4f}   per-channel MSE {mse_channel:.4f}")
 ```
 
-## 🔗 Connections
+```text
+per-tensor MSE 0.2164   per-channel MSE 0.0507
+```
+
+## Goes well with
 
 [Ch. 19](../part-e-numerics/19-numerics-in-general.md) floating point · [Ch. 20](../part-e-numerics/20-numeric-linear-algebra.md) conditioning, Cholesky · [Ch. 30](30-low-rank-svd-pca.md) QLoRA · [Ch. 33](33-efficient-inference.md) bandwidth and the roofline
-
----
-[← Neural Networks & Transformers](31-neural-networks-transformers.md) · [Index](../../README.md) · [Next: Efficient Inference →](33-efficient-inference.md)

@@ -1,9 +1,9 @@
-# Appendix · Formula Sheet (Auxiliary Material)
-
-> *The formulas you would otherwise look up repeatedly, collected on one page. This follows Kreyszig's Appendix 3.*
-
-[← Agentic Workflows](../part-h-math-for-ai/36-agentic-workflows.md) · [Index](../../README.md)
-
+---
+title: "Formula Sheet"
+dek: "The formulas you would otherwise look up repeatedly, collected on one page. This follows Kreyszig's Appendix 3."
+ten: "This is the page with the tools, like the drawer in the kitchen. You do not read a drawer from left to right. You open it, take what you need and close it again. If you forget where something is, look here first."
+try: "Hum a note together with somebody. If you are slightly apart you hear a slow wah-wah-wah. The formula for that is in the table: the sum of two waves."
+src: [kreyszig, dlmf, scipy]
 ---
 
 ## A3.1 · Special functions
@@ -25,6 +25,8 @@
 | $`\sin^2 x = \tfrac12(1 - \cos 2x)`$ | $`\cos^2 x = \tfrac12(1 + \cos 2x)`$ |
 | $`\sin x\cos y = \tfrac12[\sin(x+y) + \sin(x-y)]`$ | $`\cos x\cos y = \tfrac12[\cos(x+y) + \cos(x-y)]`$ |
 | $`A\cos x + B\sin x = R\cos(x - \delta)`$ | $`R = \sqrt{A^2 + B^2},\ \tan\delta = B/A`$ |
+
+<div class="lab" data-lab="wavesum"></div>
 
 ### Gamma, Beta, error function
 
@@ -113,6 +115,3 @@
 ## About the book's other appendices
 
 Kreyszig's **Appendix 1** (references), **Appendix 2** (answers to odd-numbered problems), **Appendix 4** (additional proofs) and **Appendix 5** (tables of Bessel, Gamma, normal, t, χ² and F distributions) are meant to be used alongside the book. For the tables, `scipy.special` and `scipy.stats` give any value to machine precision, for example `scipy.stats.t.ppf(0.975, df=10)`.
-
----
-[← Agentic Workflows](../part-h-math-for-ai/36-agentic-workflows.md) · [Index](../../README.md)

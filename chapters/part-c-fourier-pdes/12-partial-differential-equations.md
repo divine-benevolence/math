@@ -1,13 +1,22 @@
-# 12 · Partial Differential Equations (PDEs)
-
-> *Three equations describe most of classical physics: waves move, heat spreads, and potentials settle.*
-
-**Part C · Fourier Analysis, PDEs** · Kreyszig §12.1–12.12 · ⏱ ~14 min · Prereqs: [Ch. 11](11-fourier-analysis.md), [Ch. 5](../part-a-odes/05-series-solutions-special-functions.md)
-[← Fourier Analysis](11-fourier-analysis.md) · [Index](../../README.md) · [Next Part: Complex Numbers →](../part-d-complex-analysis/13-complex-numbers-functions.md)
-
+---
+title: "Partial Differential Equations (PDEs)"
+dek: "Three equations describe most of classical physics: waves move, heat spreads, and potentials settle."
+ten: "Take a rope and a bar of iron. Give the rope a bump and the bump runs away along the rope and keeps its shape. Heat one spot of the iron and the warmth does not run anywhere. It sinks and spreads until everything is equally warm. The rope remembers, the iron forgets. A third thing, a soap film on a bent wire, has already settled: every spot is about the average of its neighbours."
+try: "Put a drop of ink into a glass of still water and do not touch it. Come back after ten minutes and after an hour. To get twice as wide, the cloud needs about four times as long."
+mins: 14
+quiz:
+- q: "Why can you guess the past of a wave but not of a warm bar?"
+  a: "The wave keeps all its detail. In the bar the fine detail shrinks like $`e^{-n^2 t}`$, so going backwards means multiplying tiny errors by enormous numbers."
+- q: "Both ends of the bar are insulated. Sines or cosines?"
+  a: "Cosines. No heat flows through the ends, so the curve must be flat there."
+- q: "What does it mean that the Laplacian is zero at a point?"
+  a: "The value there is the average of the values around it, so there is no peak and no dip."
+src: [kreyszig, kac, scoresde, pinn, fno]
 ---
 
-## 🧭 The big picture
+Follows Kreyszig sections 12.1–12.12. Read first: [Ch. 11](11-fourier-analysis.md), [Ch. 5](../part-a-odes/05-series-solutions-special-functions.md).
+
+## The idea
 
 When a quantity depends on **space and time**, its law is a PDE. Three model equations cover most of engineering:
 
@@ -26,7 +35,9 @@ The main tool is **separation of variables** $`u = F(x)\,G(t)`$. It turns one PD
   </picture>
 </p>
 
-## 🗺️ Concept map: which method?
+<div class="lab" data-lab="waveheat"></div>
+
+## Map: which method?
 
 ```mermaid
 flowchart TD
@@ -39,7 +50,7 @@ flowchart TD
     D -->|"irregular shape"| NUM["Numerics: finite differences (Ch. 21)"]
 ```
 
-## 🔑 Core ideas, section by section
+## Section by section
 
 | § | Idea | Key formula |
 |---|---|---|
@@ -74,14 +85,14 @@ flowchart TD
 
 The circular membrane vibrates in modes $`J_n(\alpha_{nm} r/R)\cos n\theta`$. Their frequencies are set by the zeros of the Bessel functions, so the overtones are **not** whole-number multiples of the fundamental. A string's overtones are, which is why a guitar sounds pitched and a drum sounds percussive.
 
-## 💡 Aha! moments
+## Worth stopping for
 
 - **Diffusion models run the heat equation.** The solution of the heat equation is the initial data **convolved with a Gaussian** whose variance grows as $`2c^2t`$. Adding Gaussian noise to data, the forward process of score-based diffusion models, evolves the data density by exactly this kind of equation. Generation runs it *backwards* using a learned score ([Ch. 34](../part-h-math-for-ai/34-stochastic-processes-diffusion.md)).
 - **Graph neural networks diffuse.** Repeated neighbour averaging $`\mathbf{x} \leftarrow \mathbf{x} - \eta L\mathbf{x}`$ (with $`L`$ the graph Laplacian) is the heat equation on a graph. It explains *over-smoothing*: after many layers every node looks alike.
 - **Laplace's equation means "be the average".** A harmonic function equals its average on every circle. Jacobi iteration on a grid ([Ch. 21](../part-e-numerics/21-numerics-odes-pdes.md)) uses this directly.
 - **Physics-informed neural networks (PINNs)** add $`\Vert u_t - c^2 u_{xx}\Vert^2`$ to the loss so the network must obey the PDE. Neural operators (FNO, DeepONet) learn the map from initial data to solution.
 
-## 🤖 Where it shows up
+## Where you meet it
 
 | Engineering | AI / computing |
 |---|---|
@@ -89,13 +100,13 @@ The circular membrane vibrates in modes $`J_n(\alpha_{nm} r/R)\cos n\theta`$. Th
 | Heat sinks, chip thermal design, curing, groundwater (diffusion) | GNN message passing, over-smoothing analysis |
 | Electrostatics, steady heat, potential flow (Laplace) | PINNs, Fourier Neural Operators, image denoising and inpainting (Poisson editing) |
 
-## ⚠️ Pitfalls
+## Where people slip
 
 - The boundary conditions determine the eigenfunctions. Insulated ends ($`u_x = 0`$) give **cosines**, and fixed temperature ($`u = 0`$) gives **sines**.
 - Non-homogeneous BCs: first subtract a steady-state solution so that the BCs become homogeneous.
 - The heat equation is **ill-posed backwards in time**, because high frequencies blow up like $`e^{+n^2 t}`$. Deblurring is hard for this reason, and diffusion models need a learned score to reverse it.
 
-## 🧪 Try it
+## Run it
 
 ```python
 import numpy as np
@@ -107,20 +118,21 @@ u = lambda t: sum(b*np.sin(n*x)*np.exp(-(c*n)**2*t) for n, b in enumerate(B, 1))
 print(u(0).max().round(3), u(1).max().round(3))           # 1.557 → 0.468  (peak melts)
 ```
 
-## ✅ Book coverage
+```text
+1.557 0.468
+```
 
-- [x] 12.1 Basic Concepts of PDEs
-- [x] 12.2 Modeling: Vibrating String, Wave Equation
-- [x] 12.3 Solution by Separating Variables. Use of Fourier Series
-- [x] 12.4 D'Alembert's Solution of the Wave Equation. Characteristics
-- [x] 12.5 Modeling: Heat Flow from a Body in Space. Heat Equation
-- [x] 12.6 Heat Equation: Solution by Fourier Series. Steady Two-Dimensional Heat Problems. Dirichlet Problem
-- [x] 12.7 Heat Equation: Modeling Very Long Bars. Solution by Fourier Integrals and Transforms
-- [x] 12.8 Modeling: Membrane, Two-Dimensional Wave Equation
-- [x] 12.9 Rectangular Membrane. Double Fourier Series
-- [x] 12.10 Laplacian in Polar Coordinates. Circular Membrane. Fourier–Bessel Series
-- [x] 12.11 Laplace's Equation in Cylindrical and Spherical Coordinates. Potential
-- [x] 12.12 Solution of PDEs by Laplace Transforms
+## In the book
 
----
-[← Fourier Analysis](11-fourier-analysis.md) · [Index](../../README.md) · [Next Part: Complex Numbers →](../part-d-complex-analysis/13-complex-numbers-functions.md)
+- 12.1 Basic Concepts of PDEs
+- 12.2 Modeling: Vibrating String, Wave Equation
+- 12.3 Solution by Separating Variables. Use of Fourier Series
+- 12.4 D'Alembert's Solution of the Wave Equation. Characteristics
+- 12.5 Modeling: Heat Flow from a Body in Space. Heat Equation
+- 12.6 Heat Equation: Solution by Fourier Series. Steady Two-Dimensional Heat Problems. Dirichlet Problem
+- 12.7 Heat Equation: Modeling Very Long Bars. Solution by Fourier Integrals and Transforms
+- 12.8 Modeling: Membrane, Two-Dimensional Wave Equation
+- 12.9 Rectangular Membrane. Double Fourier Series
+- 12.10 Laplacian in Polar Coordinates. Circular Membrane. Fourier–Bessel Series
+- 12.11 Laplace's Equation in Cylindrical and Spherical Coordinates. Potential
+- 12.12 Solution of PDEs by Laplace Transforms

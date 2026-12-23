@@ -1,13 +1,22 @@
-# 28 · Information Theory
-
-> *An LLM's training loss is measured in bits. Predicting well and compressing well turn out to be the same problem.*
-
-**Part H · Mathematics for AI** (beyond Kreyszig) · ⏱ ~11 min · Builds on: [Ch. 24](../part-g-probability-statistics/24-data-analysis-probability.md) probability, [Ch. 25](../part-g-probability-statistics/25-mathematical-statistics.md) maximum likelihood
-[← Optimization for ML](27-optimization-for-ml.md) · [Index](../../README.md) · [Next: Bayesian Inference & Sampling →](29-bayesian-inference-sampling.md)
-
+---
+title: "Information Theory"
+dek: "An LLM's training loss is measured in bits. Predicting well and compressing well turn out to be the same problem."
+ten: "I think of an animal and you ask yes-or-no questions. If I always choose 'cat', you need no questions: there is no surprise in me. If I choose among eight animals fairly, you need three. That number, the questions you need on average, is called entropy, and one question is one bit. If you guess badly what I like to choose, you waste questions. A language model plays this game with the next word."
+try: "Play it: one of 16 cards, only yes-or-no questions. Always ask so that half of the cards drop out. You never need more than four."
+mins: 11
+quiz:
+- q: "A language model has a perplexity of 8. What does that feel like?"
+  a: "At every word it is as unsure as if it had to throw a fair die with 8 sides. That is a loss of 3 bits."
+- q: "The loss has stopped at the entropy of the text. Can more training help?"
+  a: "No. What is left is real surprise in the text, and nobody can predict it."
+- q: "Your code gives an event the probability 0 and it happens. What does it cost?"
+  a: "Infinitely many bits. So never say never: keep a little probability for everything."
+src: [shannon, mackay, cover, distill, clip, infonce]
 ---
 
-## 🧭 The big picture
+Read first: [Ch. 24](../part-g-probability-statistics/24-data-analysis-probability.md) probability, [Ch. 25](../part-g-probability-statistics/25-mathematical-statistics.md) maximum likelihood.
+
+## The idea
 
 Claude Shannon (1948) asked how many bits are needed to describe the outcome of a random source. The answer is its **entropy**:
 
@@ -24,7 +33,9 @@ That one definition grows into the language of modern ML: **cross-entropy** is t
   </picture>
 </p>
 
-## 🗺️ How the quantities relate
+<div class="lab" data-lab="bits"></div>
+
+## How the quantities relate
 
 ```mermaid
 flowchart LR
@@ -36,7 +47,7 @@ flowchart LR
     MI --> CL["Contrastive learning<br/>(InfoNCE bound)"]
 ```
 
-## 🔑 Core ideas
+## The pieces
 
 | Quantity | Formula | Meaning |
 |---|---|---|
@@ -71,7 +82,7 @@ $`H(p)`$ does not depend on $`\theta`$. So **minimising cross-entropy = minimisi
 
 A channel with bandwidth $`B`$ and signal-to-noise ratio $`\text{SNR}`$ can carry at most $`C = B\log_2(1 + \text{SNR})`$ bits/s (Shannon–Hartley). Wi-Fi, 5G and deep-space links all operate against this limit.
 
-## 💡 Aha! moments
+## Worth stopping for
 
 - **Prediction is compression.** Arithmetic coding turns any probabilistic predictor into a compressor whose size is close to the model's cross-entropy. An LLM with a loss of 0.7 nats/token would compress its text to about $`0.7\times 1.443 \approx 1`$ bit per token.
 - **Softmax is a maximum-entropy distribution.** Among all distributions with given expected "energies", the one with maximum entropy is $`p_i \propto e^{z_i/T}`$. Temperature trades entropy against fitting the logits.
@@ -79,13 +90,13 @@ A channel with bandwidth $`B`$ and signal-to-noise ratio $`\text{SNR}`$ can carr
 - **CLIP-style contrastive learning** maximises the InfoNCE objective, which lower-bounds the mutual information between image and text embeddings.
 - **RLHF keeps the model close to its reference** with a KL penalty $`\beta\,D_{KL}(\pi\Vert\pi_{\text{ref}})`$, a budget on how far the model may move ([Ch. 35](35-reinforcement-learning.md)).
 
-## ⚠️ Pitfalls
+## Where people slip
 
 - $`D_{KL}(p\Vert q) = \infty`$ if $`q(x) = 0`$ anywhere that $`p(x) > 0`$. Label smoothing and probability floors exist for this reason.
 - Perplexities are only comparable with the **same tokenizer**. Bits-per-byte normalises across tokenizers.
 - Entropy of a continuous variable (*differential* entropy) can be negative and depends on units. KL and mutual information stay well defined.
 
-## 🧪 Try it
+## Run it
 
 ```python
 import numpy as np
@@ -94,9 +105,10 @@ nats = -np.log(p_correct).mean()
 print(f"loss {nats:.3f} nats/token = {nats/np.log(2):.3f} bits/token, perplexity {np.exp(nats):.2f}")
 ```
 
-## 🔗 Connections
+```text
+loss 0.985 nats/token = 1.421 bits/token, perplexity 2.68
+```
+
+## Goes well with
 
 [Ch. 24](../part-g-probability-statistics/24-data-analysis-probability.md) distributions · [Ch. 25](../part-g-probability-statistics/25-mathematical-statistics.md) MLE · [Ch. 29](29-bayesian-inference-sampling.md) variational inference (ELBO) · [Ch. 33](33-efficient-inference.md) distillation · [Ch. 35](35-reinforcement-learning.md) KL-regularised RL
-
----
-[← Optimization for ML](27-optimization-for-ml.md) · [Index](../../README.md) · [Next: Bayesian Inference & Sampling →](29-bayesian-inference-sampling.md)

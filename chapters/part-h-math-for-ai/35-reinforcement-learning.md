@@ -1,13 +1,22 @@
-# 35 · Reinforcement Learning & Sequential Decisions
-
-> *Bellman's principle from graph theory, combined with probability, gives the mathematics used to train models from rewards.*
-
-**Part H · Mathematics for AI** (beyond Kreyszig) · ⏱ ~13 min · Builds on: [Ch. 23](../part-f-optimization-graphs/23-graphs-combinatorial-optimization.md) Bellman's principle, [Ch. 24](../part-g-probability-statistics/24-data-analysis-probability.md) expectation, [Ch. 27](27-optimization-for-ml.md) gradient methods, [Ch. 28](28-information-theory.md) KL
-[← Stochastic Processes & Diffusion](34-stochastic-processes-diffusion.md) · [Index](../../README.md) · [Next: Agentic Workflows →](36-agentic-workflows.md)
-
+---
+title: "Reinforcement Learning & Sequential Decisions"
+dek: "Bellman's principle from graph theory, combined with probability, gives the mathematics used to train models from rewards."
+ten: "Hide a treat in a maze and let a mouse find it. The square next to the treat is good. The square next to that one is nearly as good, because from there you get to a good one. So 'goodness' spreads backwards from the treat through the maze, a little weaker with each step. When it has reached every square, the mouse only has to step to the best neighbour each time. No map is needed."
+try: "Draw a grid of squares, put a star in one and write 10 on it. Write 9 on its neighbours, then 8, and so on. Start anywhere, always go to the larger number, and you reach the star."
+mins: 13
+quiz:
+- q: "The discount is 0.9. How far does the agent look ahead?"
+  a: "About $`1/(1-0.9) = 10`$ steps. Rewards further away hardly count."
+- q: "What does an advantage of 0 mean?"
+  a: "The action was just as good as usual, so there is nothing to learn from it."
+- q: "Why does training a language model with rewards include a penalty for moving away?"
+  a: "The reward is only a stand-in for what we want. The penalty keeps the model near its old self, where the stand-in can still be trusted."
+src: [suttonbarto, bellman, ppo, dpo, grpo, instructgpt]
 ---
 
-## 🧭 The big picture
+Read first: [Ch. 23](../part-f-optimization-graphs/23-graphs-combinatorial-optimization.md) Bellman's principle, [Ch. 24](../part-g-probability-statistics/24-data-analysis-probability.md) expectation, [Ch. 27](27-optimization-for-ml.md) gradient methods, [Ch. 28](28-information-theory.md) KL.
+
+## The idea
 
 An **agent** acts, the **environment** responds with a new state and a reward, and the agent tries to maximise the total discounted reward:
 
@@ -24,7 +33,9 @@ There is no teacher giving the right answer, only a scalar score, often delayed.
   </picture>
 </p>
 
-## 🗺️ The landscape
+<div class="lab" data-lab="maze"></div>
+
+## The landscape
 
 ```mermaid
 flowchart TD
@@ -37,7 +48,7 @@ flowchart TD
     PG --> LLM["LLM post-training:<br/>RLHF (PPO), DPO, GRPO, RLVR"]
 ```
 
-## 🔑 Core ideas
+## The pieces
 
 ### Markov decision processes & value functions
 
@@ -95,19 +106,19 @@ No strategy can beat $`\Omega(\log T)`$ regret (Lai–Robbins). MCTS applies UCB
 | **GRPO** | sample a group of $`G`$ answers per prompt; advantage = (reward − group mean) / group std; no value network |
 | **RLVR** | rewards from verifiers (unit tests, exact-match math answers), which feed reasoning-model training |
 
-## 💡 Aha! moments
+## Worth stopping for
 
 - **DPO is a closed-form shortcut.** The KL-regularised objective has the optimal policy $`\pi^* \propto \pi_{\text{ref}}\,e^{r/\beta}`$. Solve for $`r`$, substitute into Bradley–Terry, and the reward model disappears, leaving a classification-style loss on preference pairs.
 - **The discount factor sets a horizon:** $`\sum\gamma^k = \frac{1}{1-\gamma}`$, so $`\gamma = 0.99`$ means the agent effectively looks about 100 steps ahead.
 - **Reward hacking is Goodhart's law in mathematical form.** Optimise a proxy hard enough and it diverges from the true goal. The KL penalty to $`\pi_{\text{ref}}`$ limits how far the policy can drift.
 
-## ⚠️ Pitfalls
+## Where people slip
 
 - Policy-gradient estimates have **high variance**. Use baselines, advantage normalisation and large batches.
 - With function approximation, off-policy learning and bootstrapping together (the "deadly triad") can diverge. Target networks and replay buffers mitigate this.
 - Sparse rewards give no learning signal until the agent succeeds by chance. Use shaped rewards, curricula or demonstrations.
 
-## 🧪 Try it: value iteration in a few lines
+## Run it: value iteration in a few lines
 
 ```python
 import numpy as np
@@ -123,9 +134,10 @@ for _ in range(100):
 print(V.round(3))      # values rise toward the goal: the policy is "go right"
 ```
 
-## 🔗 Connections
+```text
+[0.427 0.519 0.621 0.734 0.86  0.   ]
+```
+
+## Goes well with
 
 [Ch. 23](../part-f-optimization-graphs/23-graphs-combinatorial-optimization.md) Bellman's principle · [Ch. 29](29-bayesian-inference-sampling.md) Thompson sampling · [Ch. 28](28-information-theory.md) KL regularisation · [Ch. 36](36-agentic-workflows.md) agents in practice
-
----
-[← Stochastic Processes & Diffusion](34-stochastic-processes-diffusion.md) · [Index](../../README.md) · [Next: Agentic Workflows →](36-agentic-workflows.md)

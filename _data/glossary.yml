@@ -1,0 +1,111 @@
+- {"t": "Derivative", "d": "How fast something changes at one point: the slope of its curve there.", "u": "/chapters/part-a-odes/01-first-order-odes", "a": ["derivatives"]}
+- {"t": "Ordinary differential equation", "d": "A rule that ties a quantity to its own rate of change. You solve it to get the whole curve.", "u": "/chapters/part-a-odes/01-first-order-odes", "a": ["ODE", "ODEs"]}
+- {"t": "Initial value", "d": "Where you start. The rule gives slopes, and the start picks one curve among all of them.", "u": "/chapters/part-a-odes/01-first-order-odes", "a": ["initial condition", "initial conditions", "initial values"]}
+- {"t": "Euler's method", "d": "Follow the slope for a small step, then look at the slope again. The simplest way to solve an ODE on a computer.", "u": "/chapters/part-e-numerics/21-numerics-odes-pdes", "a": ["Euler method"]}
+- {"t": "Logistic curve", "d": "Growth that slows down as it nears a limit. The sigmoid of a neural network is the same curve.", "u": "/chapters/part-a-odes/01-first-order-odes", "a": ["sigmoid"]}
+- {"t": "Damping", "d": "Whatever takes energy out of a swing, such as friction.", "u": "/chapters/part-a-odes/02-second-order-linear-odes", "a": ["damped"]}
+- {"t": "Resonance", "d": "Pushing in time with a system's own rhythm, so that small pushes add up to a large swing.", "u": "/chapters/part-a-odes/02-second-order-linear-odes"}
+- {"t": "Superposition", "d": "For a linear rule, the sum of two solutions is a solution too.", "u": "/chapters/part-a-odes/02-second-order-linear-odes"}
+- {"t": "Characteristic equation", "d": "The polynomial you get when you try an exponential in a linear ODE. Its roots tell you how solutions behave.", "u": "/chapters/part-a-odes/03-higher-order-linear-odes", "a": ["characteristic polynomial"]}
+- {"t": "Phase plane", "d": "A map with one axis for each of two quantities. A solution is a path across it, and time is not drawn.", "u": "/chapters/part-a-odes/04-systems-phase-plane", "a": ["phase portrait", "phase portraits"]}
+- {"t": "Trace", "d": "The sum of the numbers on the diagonal of a square matrix. It is also the sum of the eigenvalues.", "u": "/chapters/part-a-odes/04-systems-phase-plane"}
+- {"t": "Determinant", "d": "The factor by which a matrix stretches areas or volumes. Zero means that it flattens space.", "u": "/chapters/part-b-linear-algebra-vector-calculus/07-linear-algebra-matrices-systems", "a": ["determinants"]}
+- {"t": "Saddle point", "d": "A place that is a valley in one direction and a ridge in another.", "u": "/chapters/part-a-odes/04-systems-phase-plane", "a": ["saddle points"]}
+- {"t": "Bessel function", "d": "The wave shapes of a round drum, as sine is the wave shape of a string.", "u": "/chapters/part-a-odes/05-series-solutions-special-functions", "a": ["Bessel functions"]}
+- {"t": "Legendre polynomial", "d": "The shapes that take the place of sine waves on a sphere.", "u": "/chapters/part-a-odes/05-series-solutions-special-functions", "a": ["Legendre polynomials"]}
+- {"t": "Laplace transform", "d": "A change of view that turns derivatives into multiplication by s, so that an ODE becomes algebra.", "u": "/chapters/part-a-odes/06-laplace-transforms", "a": ["Laplace transforms"]}
+- {"t": "Convolution", "d": "Slide one curve along another, multiply and add up. It gives the answer of a system to any input once you know its answer to one tap.", "u": "/chapters/part-a-odes/06-laplace-transforms", "a": ["convolutions"]}
+- {"t": "Impulse", "d": "One very short, very strong tap. Its ideal form is Dirac's delta.", "u": "/chapters/part-a-odes/06-laplace-transforms", "a": ["delta function"]}
+- {"t": "Matrix", "d": "A table of numbers that moves every point of space at once, by a linear rule.", "u": "/chapters/part-b-linear-algebra-vector-calculus/07-linear-algebra-matrices-systems", "a": ["matrices"]}
+- {"t": "Rank", "d": "The number of directions that are left after a matrix has done its work.", "u": "/chapters/part-b-linear-algebra-vector-calculus/07-linear-algebra-matrices-systems"}
+- {"t": "Null space", "d": "All the vectors that a matrix sends to zero.", "u": "/chapters/part-b-linear-algebra-vector-calculus/07-linear-algebra-matrices-systems", "a": ["nullspace"]}
+- {"t": "Eigenvector", "d": "A direction that a matrix does not turn, only stretches.", "u": "/chapters/part-b-linear-algebra-vector-calculus/08-eigenvalue-problems", "a": ["eigenvectors"]}
+- {"t": "Eigenvalue", "d": "The factor by which a matrix stretches one of its eigenvectors.", "u": "/chapters/part-b-linear-algebra-vector-calculus/08-eigenvalue-problems", "a": ["eigenvalues"]}
+- {"t": "Orthogonal matrix", "d": "A matrix that only turns or mirrors. Lengths and angles stay as they are.", "u": "/chapters/part-b-linear-algebra-vector-calculus/08-eigenvalue-problems", "a": ["orthogonal matrices"]}
+- {"t": "Gradient", "d": "The arrow that points straight uphill, as long as the slope is steep.", "u": "/chapters/part-b-linear-algebra-vector-calculus/09-vector-differential-calculus", "a": ["gradients"]}
+- {"t": "Divergence", "d": "How much more flows out of a tiny box than into it.", "u": "/chapters/part-b-linear-algebra-vector-calculus/09-vector-differential-calculus"}
+- {"t": "Curl", "d": "How fast a tiny paddle wheel would spin at that point.", "u": "/chapters/part-b-linear-algebra-vector-calculus/09-vector-differential-calculus"}
+- {"t": "Line integral", "d": "Adding up a quantity step by step along a path.", "u": "/chapters/part-b-linear-algebra-vector-calculus/10-vector-integral-calculus", "a": ["line integrals"]}
+- {"t": "Fourier series", "d": "A repeating curve written as a sum of sines and cosines.", "u": "/chapters/part-c-fourier-pdes/11-fourier-analysis", "a": ["Fourier coefficients"]}
+- {"t": "Fourier transform", "d": "The recipe of a signal: how much of every frequency it holds.", "u": "/chapters/part-c-fourier-pdes/11-fourier-analysis"}
+- {"t": "FFT", "d": "A quick way to work out the recipe. For a million samples it needs about 20 million multiplications instead of a million million.", "u": "/chapters/part-c-fourier-pdes/11-fourier-analysis", "a": ["fast Fourier transform"]}
+- {"t": "Partial differential equation", "d": "A rule for something that changes in more than one direction, for example in space and in time.", "u": "/chapters/part-c-fourier-pdes/12-partial-differential-equations", "a": ["PDE", "PDEs"]}
+- {"t": "Heat equation", "d": "The law of spreading: each point moves toward the average of its neighbours.", "u": "/chapters/part-c-fourier-pdes/12-partial-differential-equations"}
+- {"t": "Wave equation", "d": "The law of a stretched string: the more it is bent at a point, the harder it is pulled back.", "u": "/chapters/part-c-fourier-pdes/12-partial-differential-equations"}
+- {"t": "Laplace equation", "d": "The law of things that have settled: every point is the average of its neighbours.", "u": "/chapters/part-c-fourier-pdes/12-partial-differential-equations", "a": ["Laplace's equation"]}
+- {"t": "Complex number", "d": "A number with two parts that can be drawn as a point in the plane. Multiplying by it turns and stretches.", "u": "/chapters/part-d-complex-analysis/13-complex-numbers-functions", "a": ["complex numbers"]}
+- {"t": "Analytic function", "d": "A function of a complex number that has a derivative. Small neighbourhoods are only turned and stretched.", "u": "/chapters/part-d-complex-analysis/13-complex-numbers-functions", "a": ["analytic", "holomorphic"]}
+- {"t": "RoPE", "d": "Rotary position embedding: the position of a word is written into its vector by turning it.", "u": "/chapters/part-h-math-for-ai/31-neural-networks-transformers"}
+- {"t": "Cauchy's integral formula", "d": "For an analytic function the values on a loop fix every value inside.", "u": "/chapters/part-d-complex-analysis/14-complex-integration", "a": ["Cauchy's formula"]}
+- {"t": "Radius of convergence", "d": "How far from its centre a power series can be trusted. It ends at the nearest pole.", "u": "/chapters/part-d-complex-analysis/15-power-series-taylor-series"}
+- {"t": "Taylor series", "d": "A function rebuilt from its value and all its derivatives at one point.", "u": "/chapters/part-d-complex-analysis/15-power-series-taylor-series", "a": ["Taylor polynomial"]}
+- {"t": "Pole", "d": "A point where a function shoots up to infinity like 1/z or a power of it.", "u": "/chapters/part-d-complex-analysis/16-laurent-series-residue-integration", "a": ["poles"]}
+- {"t": "Residue", "d": "What a pole adds to a loop around it, divided by 2πi.", "u": "/chapters/part-d-complex-analysis/16-laurent-series-residue-integration", "a": ["residues"]}
+- {"t": "Conformal map", "d": "A map that bends the plane and keeps every angle.", "u": "/chapters/part-d-complex-analysis/17-conformal-mapping", "a": ["conformal", "conformal mapping"]}
+- {"t": "Potential", "d": "A height map whose downhill direction gives the force or the flow.", "u": "/chapters/part-d-complex-analysis/18-complex-analysis-potential-theory", "a": ["potentials"]}
+- {"t": "Round-off", "d": "The small error made because a computer keeps only so many digits.", "u": "/chapters/part-e-numerics/19-numerics-in-general", "a": ["round-off error", "rounding error"]}
+- {"t": "Floating point", "d": "Numbers stored as a few digits and an exponent, like 6.02 × 10²³.", "u": "/chapters/part-e-numerics/19-numerics-in-general", "a": ["floating-point"]}
+- {"t": "Machine epsilon", "d": "The gap between 1 and the next number a computer can store.", "u": "/chapters/part-e-numerics/19-numerics-in-general"}
+- {"t": "Newton's method", "d": "Follow the tangent to the axis and guess again there. Near the answer the right digits double at each step.", "u": "/chapters/part-e-numerics/19-numerics-in-general", "a": ["Newton–Raphson"]}
+- {"t": "Condition number", "d": "The largest factor by which a problem can blow up a small error in its data.", "u": "/chapters/part-e-numerics/20-numeric-linear-algebra", "a": ["conditioning", "ill-conditioned"]}
+- {"t": "Least squares", "d": "Choose the line that makes the sum of the squared misses as small as possible.", "u": "/chapters/part-e-numerics/20-numeric-linear-algebra"}
+- {"t": "Runge–Kutta", "d": "Methods that look at the slope several times inside one step, to get a far better step.", "u": "/chapters/part-e-numerics/21-numerics-odes-pdes", "a": ["RK4"]}
+- {"t": "Stability", "d": "Errors do not grow from step to step.", "u": "/chapters/part-e-numerics/21-numerics-odes-pdes", "a": ["unstable"]}
+- {"t": "Stiff", "d": "An equation with a very fast and a very slow part, which forces simple methods to take tiny steps.", "u": "/chapters/part-e-numerics/21-numerics-odes-pdes", "a": ["stiffness"]}
+- {"t": "Steepest descent", "d": "Always walk straight downhill.", "u": "/chapters/part-f-optimization-graphs/22-optimization-linear-programming", "a": ["gradient descent"]}
+- {"t": "Linear programming", "d": "Find the best plan when the goal and all limits are straight lines or planes.", "u": "/chapters/part-f-optimization-graphs/22-optimization-linear-programming", "a": ["linear program", "LP"]}
+- {"t": "Convex", "d": "Bowl-shaped: a straight line between two points of the curve never dips below it. There is only one valley.", "u": "/chapters/part-h-math-for-ai/27-optimization-for-ml", "a": ["convexity"]}
+- {"t": "Shortest path", "d": "The way through a network with the smallest total length.", "u": "/chapters/part-f-optimization-graphs/23-graphs-combinatorial-optimization", "a": ["shortest paths"]}
+- {"t": "Spanning tree", "d": "The fewest links that still join all points.", "u": "/chapters/part-f-optimization-graphs/23-graphs-combinatorial-optimization", "a": ["minimum spanning tree"]}
+- {"t": "Bayes' theorem", "d": "How to turn 'how likely is this evidence if it is true' into 'how likely is it true, given this evidence'.", "u": "/chapters/part-g-probability-statistics/24-data-analysis-probability", "a": ["Bayes' rule"]}
+- {"t": "Variance", "d": "The average squared distance from the mean.", "u": "/chapters/part-g-probability-statistics/24-data-analysis-probability"}
+- {"t": "Normal distribution", "d": "The bell curve. Sums of many small independent things come out close to it.", "u": "/chapters/part-g-probability-statistics/24-data-analysis-probability", "a": ["Gaussian"]}
+- {"t": "Central limit theorem", "d": "Why the bell curve is everywhere: averages of many independent draws follow it, whatever the draws look like.", "u": "/chapters/part-g-probability-statistics/24-data-analysis-probability"}
+- {"t": "Confidence interval", "d": "A range made by a method that catches the truth in, say, 95 of 100 uses.", "u": "/chapters/part-g-probability-statistics/25-mathematical-statistics", "a": ["confidence intervals"]}
+- {"t": "p-value", "d": "How often you would see something at least this odd if there were nothing to find.", "u": "/chapters/part-g-probability-statistics/25-mathematical-statistics", "a": ["p-values"]}
+- {"t": "Maximum likelihood", "d": "Choose the setting under which what you saw was most likely.", "u": "/chapters/part-g-probability-statistics/25-mathematical-statistics", "a": ["MLE"]}
+- {"t": "Jacobian", "d": "The table of all first derivatives. It is the matrix that acts like the function close to a point.", "u": "/chapters/part-h-math-for-ai/26-matrix-calculus-autodiff", "a": ["Jacobians"]}
+- {"t": "Hessian", "d": "The table of all second derivatives. It tells you how a valley is curved.", "u": "/chapters/part-h-math-for-ai/27-optimization-for-ml"}
+- {"t": "Chain rule", "d": "For steps in a row, multiply the slopes.", "u": "/chapters/part-h-math-for-ai/26-matrix-calculus-autodiff"}
+- {"t": "Backpropagation", "d": "The chain rule, worked from the loss back to every weight in one walk.", "u": "/chapters/part-h-math-for-ai/26-matrix-calculus-autodiff", "a": ["backprop"]}
+- {"t": "Learning rate", "d": "How long a step to take downhill.", "u": "/chapters/part-h-math-for-ai/27-optimization-for-ml", "a": ["learning rates"]}
+- {"t": "Momentum", "d": "Keep part of the last step, like a heavy ball that rolls on.", "u": "/chapters/part-h-math-for-ai/27-optimization-for-ml"}
+- {"t": "Adam", "d": "An optimiser that gives every weight its own step size.", "u": "/chapters/part-h-math-for-ai/27-optimization-for-ml"}
+- {"t": "Lagrange multiplier", "d": "The price of a limit: how much the best value would gain if the limit were loosened a little.", "u": "/chapters/part-h-math-for-ai/27-optimization-for-ml", "a": ["Lagrange multipliers"]}
+- {"t": "Entropy", "d": "The average surprise, or the fewest bits per message that any code can reach.", "u": "/chapters/part-h-math-for-ai/28-information-theory"}
+- {"t": "Cross-entropy", "d": "The bits you spend when your code was made for the wrong chances. It is the usual loss of a language model.", "u": "/chapters/part-h-math-for-ai/28-information-theory"}
+- {"t": "KL divergence", "d": "The bits you waste by believing q while p is true.", "u": "/chapters/part-h-math-for-ai/28-information-theory", "a": ["KL"]}
+- {"t": "Perplexity", "d": "How many equally likely choices a model behaves as if it had for the next word.", "u": "/chapters/part-h-math-for-ai/28-information-theory"}
+- {"t": "Prior", "d": "What you believed before you saw the data.", "u": "/chapters/part-h-math-for-ai/29-bayesian-inference-sampling", "a": ["priors"]}
+- {"t": "Posterior", "d": "What you believe after you have seen the data.", "u": "/chapters/part-h-math-for-ai/29-bayesian-inference-sampling", "a": ["posteriors"]}
+- {"t": "Monte Carlo", "d": "Work out an average by drawing at random. Four times the draws halve the error.", "u": "/chapters/part-h-math-for-ai/29-bayesian-inference-sampling"}
+- {"t": "MCMC", "d": "A random walk built so that it spends time in each place in proportion to how likely that place is.", "u": "/chapters/part-h-math-for-ai/29-bayesian-inference-sampling"}
+- {"t": "SVD", "d": "Singular value decomposition: every matrix is a turn, a stretch and another turn.", "u": "/chapters/part-h-math-for-ai/30-low-rank-svd-pca", "a": ["singular value decomposition"]}
+- {"t": "PCA", "d": "Turn the axes so that the first one follows the longest direction of the cloud of data.", "u": "/chapters/part-h-math-for-ai/30-low-rank-svd-pca"}
+- {"t": "Low-rank", "d": "Made of only a few row-times-column patterns.", "u": "/chapters/part-h-math-for-ai/30-low-rank-svd-pca", "a": ["low rank"]}
+- {"t": "LoRA", "d": "Fine-tuning that learns only a low-rank change to each large weight matrix.", "u": "/chapters/part-h-math-for-ai/30-low-rank-svd-pca"}
+- {"t": "Embedding", "d": "A list of numbers that stands for a word, picture or user. Similar things lie close together.", "u": "/chapters/part-h-math-for-ai/30-low-rank-svd-pca", "a": ["embeddings"]}
+- {"t": "Softmax", "d": "Turns any list of scores into chances that add up to 1.", "u": "/chapters/part-h-math-for-ai/31-neural-networks-transformers"}
+- {"t": "Attention", "d": "Each word collects a weighted average of the others. The weights come from dot products.", "u": "/chapters/part-h-math-for-ai/31-neural-networks-transformers", "a": ["self-attention"]}
+- {"t": "Logits", "d": "The raw scores of a model before the softmax.", "u": "/chapters/part-h-math-for-ai/31-neural-networks-transformers", "a": ["logit"]}
+- {"t": "Softmax temperature", "d": "The number that scores are divided by before the softmax. Higher means more daring.", "u": "/chapters/part-h-math-for-ai/31-neural-networks-transformers"}
+- {"t": "Quantization", "d": "Storing numbers with fewer bits by snapping them to a coarse ruler.", "u": "/chapters/part-h-math-for-ai/32-number-formats-quantization", "a": ["quantize", "quantized"]}
+- {"t": "Zero-point", "d": "The mark on the ruler that stands for the real number zero.", "u": "/chapters/part-h-math-for-ai/32-number-formats-quantization", "a": ["zero-points"]}
+- {"t": "Quantization-aware training", "d": "Training with the snapping switched on, so that the weights learn to live with it.", "u": "/chapters/part-h-math-for-ai/32-number-formats-quantization", "a": ["QAT"]}
+- {"t": "KV cache", "d": "The keys and values of all earlier words, kept so that they need not be worked out again.", "u": "/chapters/part-h-math-for-ai/33-efficient-inference"}
+- {"t": "Roofline", "d": "A picture of the two limits of a machine: how fast it reads and how fast it calculates.", "u": "/chapters/part-h-math-for-ai/33-efficient-inference"}
+- {"t": "Pruning", "d": "Setting the least useful weights to zero.", "u": "/chapters/part-h-math-for-ai/33-efficient-inference"}
+- {"t": "Distillation", "d": "Training a small model to copy the chances given by a large one.", "u": "/chapters/part-h-math-for-ai/33-efficient-inference"}
+- {"t": "Speculative decoding", "d": "A small model guesses several words, and the large one checks them all in one go.", "u": "/chapters/part-h-math-for-ai/33-efficient-inference"}
+- {"t": "Brownian motion", "d": "A walk made of endlessly many tiny random steps. After four times as long it has strayed twice as far.", "u": "/chapters/part-h-math-for-ai/34-stochastic-processes-diffusion"}
+- {"t": "Stochastic differential equation", "d": "An ODE with noise added at every moment.", "u": "/chapters/part-h-math-for-ai/34-stochastic-processes-diffusion", "a": ["SDE", "SDEs"]}
+- {"t": "Score function", "d": "The direction in which a probability grows fastest. Diffusion models learn it.", "u": "/chapters/part-h-math-for-ai/34-stochastic-processes-diffusion", "a": ["score estimation"]}
+- {"t": "Diffusion model", "d": "A model that learns to undo added noise, step by step, until a picture is left.", "u": "/chapters/part-h-math-for-ai/34-stochastic-processes-diffusion", "a": ["diffusion models"]}
+- {"t": "Policy", "d": "The rule that says what to do in each situation.", "u": "/chapters/part-h-math-for-ai/35-reinforcement-learning", "a": ["policies"]}
+- {"t": "Value function", "d": "How much reward you can expect from here on, if you keep to your policy.", "u": "/chapters/part-h-math-for-ai/35-reinforcement-learning", "a": ["value functions"]}
+- {"t": "Bellman equation", "d": "The value of here is the reward now plus the discounted value of the next place.", "u": "/chapters/part-h-math-for-ai/35-reinforcement-learning", "a": ["Bellman equations"]}
+- {"t": "Discount factor", "d": "How much a reward one step later counts, compared with now.", "u": "/chapters/part-h-math-for-ai/35-reinforcement-learning"}
+- {"t": "Bandit", "d": "A row of slot machines. You must learn which one pays while you play.", "u": "/chapters/part-h-math-for-ai/35-reinforcement-learning", "a": ["bandits"]}
+- {"t": "RLHF", "d": "Reinforcement learning from human feedback: a model is tuned to give answers that people prefer.", "u": "/chapters/part-h-math-for-ai/35-reinforcement-learning"}
+- {"t": "Self-consistency", "d": "Ask the same question several times and take the answer that comes up most.", "u": "/chapters/part-h-math-for-ai/36-agentic-workflows"}
+- {"t": "pass@k", "d": "The chance that at least one of k attempts is right.", "u": "/chapters/part-h-math-for-ai/36-agentic-workflows"}

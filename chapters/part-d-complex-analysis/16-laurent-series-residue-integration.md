@@ -1,13 +1,22 @@
-# 16 · Laurent Series · Residue Integration
-
-> *To evaluate a hard real integral, step into the complex plane, walk around the poles, and add up their residues.*
-
-**Part D · Complex Analysis** · Kreyszig §16.1–16.4 · ⏱ ~10 min · Prereqs: [Ch. 14](14-complex-integration.md), [Ch. 15](15-power-series-taylor-series.md)
-[← Power & Taylor Series](15-power-series-taylor-series.md) · [Index](../../README.md) · [Next: Conformal Mapping →](17-conformal-mapping.md)
-
+---
+title: "Laurent Series · Residue Integration"
+dek: "To evaluate a hard real integral, step into the complex plane, walk around the poles, and add up their residues."
+ten: "You want to know how much paint a wall along an endless street needs. Walking an endless street takes for ever. But there is a trick: walk the street and then come home in a huge circle through the countryside. The way home costs nothing. And for a round trip you only need to count the wells inside the circle. So instead of adding up endless metres, you count wells."
+try: "Draw the curve 1/(1+x²) on squared paper from -5 to 5 and count the squares under it. You will find about 2.75. The endless answer is 3.14, so the two long tails hold the rest."
+mins: 10
+quiz:
+- q: "What is $`\\int_{-\\infty}^{\\infty} dx/(x^2+4)`$?"
+  a: "The pole above the line is $`2i`$ with residue $`1/(4i)`$. Times $`2\\pi i`$ that is $`\\pi/2`$."
+- q: "What kind of point is 0 for $`\\sin z / z`$?"
+  a: "Removable. The function tends to 1 there, and once you fill in that value nothing is wrong any more."
+- q: "A filter has a pole at -3 with residue 2. What does it contribute in time?"
+  a: "$`2e^{-3t}`$. Each pole is one fading note, and its residue says how loud."
+src: [kreyszig, mit1804, needham, s4, mamba]
 ---
 
-## 🧭 The big picture
+Follows Kreyszig sections 16.1–16.4. Read first: [Ch. 14](14-complex-integration.md), [Ch. 15](15-power-series-taylor-series.md).
+
+## The idea
 
 Taylor series break down at singularities. **Laurent series** handle them by allowing **negative powers**:
 
@@ -28,7 +37,9 @@ The series converges in an **annulus** $`r < \vert z - z_0\vert < R`$. When you 
   </picture>
 </p>
 
-## 🗺️ Concept map
+<div class="lab" data-lab="residue"></div>
+
+## How it fits together
 
 ```mermaid
 flowchart TD
@@ -41,7 +52,7 @@ flowchart TD
     RT --> RI["Real integrals (§16.4):<br/>∫₀^2π R(cos θ, sin θ) dθ · ∫₋∞^∞ f dx ·<br/>Fourier integrals · principal values"]
 ```
 
-## 🔑 Core ideas, section by section
+## Section by section
 
 | § | Idea | Key formula |
 |---|---|---|
@@ -77,13 +88,13 @@ flowchart TD
 
 Worked example: $`\int_{-\infty}^{\infty}\frac{dx}{1+x^2} = 2\pi i\,\operatorname{Res}_{z=i}\frac{1}{(z-i)(z+i)} = 2\pi i\cdot\frac{1}{2i} = \pi`$.
 
-## 💡 Aha! moments
+## Worth stopping for
 
 - **Partial fractions are residues.** $`\frac{p(s)}{q(s)} = \sum \frac{\operatorname{Res}_j}{s - s_j}`$ for simple poles. The inverse Laplace transform of a rational function is $`\sum \operatorname{Res}_j\,e^{s_j t}`$, so every pole contributes one exponential mode.
 - **Diagonal state-space models use this structure.** A diagonal SSM has transfer function $`H(s) = \sum_j \frac{c_j}{s - \lambda_j}`$ (poles $`\lambda_j`$, residues $`c_j`$), so its convolution kernel is $`K(t) = \sum_j c_j e^{\lambda_j t}`$. S4D, Mamba and related models parametrise long-range memory this way.
 - **A classic real integral done with complex methods:** $`\int_{-\infty}^{\infty}\frac{\sin x}{x}\,dx = \pi`$. It is hard with real techniques and short with an indented contour.
 
-## 🤖 Where it shows up
+## Where you meet it
 
 | Engineering | AI / computing |
 |---|---|
@@ -91,13 +102,13 @@ Worked example: $`\int_{-\infty}^{\infty}\frac{dx}{1+x^2} = 2\pi i\,\operatornam
 | Stability: poles in the left half-plane | Generating functions and asymptotic counting |
 | Evaluating Fourier integrals in optics and signal processing | Characteristic-function inversion in probability |
 
-## ⚠️ Pitfalls
+## Where people slip
 
 - The Laurent series depends on the **annulus**: $`\frac{1}{1-z}`$ is $`\sum z^n`$ inside $`\vert z\vert < 1`$ but $`-\sum z^{-n-1}`$ outside.
 - Include only the poles **inside** the contour. For the upper semicircle, that means the poles with $`\operatorname{Im}z > 0`$.
 - Poles **on** the real axis call for a principal value and a small indentation, which contributes $`\pi i\operatorname{Res}`$ (half of a full turn).
 
-## 🧪 Try it
+## Run it
 
 ```python
 import sympy as sp
@@ -107,12 +118,14 @@ print(2*sp.pi*sp.I*sp.residue(f, z, sp.I))          # → pi
 print(sp.integrate(1/(1+sp.Symbol('x')**2), (sp.Symbol('x'), -sp.oo, sp.oo)))  # pi
 ```
 
-## ✅ Book coverage
+```text
+pi
+pi
+```
 
-- [x] 16.1 Laurent Series
-- [x] 16.2 Singularities and Zeros. Infinity
-- [x] 16.3 Residue Integration Method
-- [x] 16.4 Residue Integration of Real Integrals
+## In the book
 
----
-[← Power & Taylor Series](15-power-series-taylor-series.md) · [Index](../../README.md) · [Next: Conformal Mapping →](17-conformal-mapping.md)
+- 16.1 Laurent Series
+- 16.2 Singularities and Zeros. Infinity
+- 16.3 Residue Integration Method
+- 16.4 Residue Integration of Real Integrals

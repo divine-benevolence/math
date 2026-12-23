@@ -1,13 +1,22 @@
-# 1 · First-Order ODEs
-
-> *An ODE is a rule that gives the slope at every point. Solving it means finding the curves that follow that rule everywhere.*
-
-**Part A · Ordinary Differential Equations** · Kreyszig §1.1–1.7 · ⏱ ~10 min · Prereqs: derivatives and integrals
-[← Index](../../README.md) · [Next: Second-Order Linear ODEs →](02-second-order-linear-odes.md)
-
+---
+title: "First-Order ODEs"
+dek: "An ODE is a rule that gives the slope at every point. Solving it means finding the curves that follow that rule everywhere."
+ten: "Imagine a field with an arrow painted on every spot of grass. The arrow tells you which way to walk from there. You start somewhere, look down, take a step along the arrow, look down again, and take the next step. The path you leave behind is the answer. If your steps are small, you follow the arrows well. If you take giant leaps, you miss the bends and end up in the wrong place."
+try: "Pour a hot drink (ask first) and read a kitchen thermometer every two minutes. The first drop is big and the later ones get smaller, because the arrow for a drink that is nearly cool is nearly flat."
+mins: 10
+quiz:
+- q: "You halve the step in Euler's method. What happens to the error, roughly?"
+  a: "It halves too, because Euler is a first-order method. You did twice the work for one half of the error. Runge–Kutta (chapter 21) gets sixteen times better for the same doubling."
+- q: "Why can two solution curves of $`y' = y - x`$ never cross?"
+  a: "At the crossing point the rule would have to send one starting point down two different paths. Here $`f`$ and $`\\partial f/\\partial y`$ are continuous, so exactly one solution passes through each point."
+- q: "What do the spread of a rumour and the sigmoid in a neural network have in common?"
+  a: "The same equation, $`y' = y(1-y)`$. It grows fast in the middle, and slows down when nearly everybody has heard."
+src: [kreyszig, mit1803, verhulst, resnet, neuralode]
 ---
 
-## 🧭 The big picture
+Follows Kreyszig sections 1.1–1.7. Read first: derivatives and integrals.
+
+## The idea
 
 Most laws of nature say **how things change**, not what they are. Some examples: cooling coffee, a draining tank, a growing population, the charge on a capacitor. A first-order ODE
 
@@ -24,7 +33,9 @@ turns each of these into one line of mathematics. The whole chapter rests on one
   </picture>
 </p>
 
-## 🗺️ Concept map
+<div class="lab" data-lab="slopes"></div>
+
+## How it fits together
 
 ```mermaid
 flowchart LR
@@ -38,7 +49,7 @@ flowchart LR
     D & E & F & G & H --> I["Check: existence &<br/>uniqueness (§1.7)"]
 ```
 
-## 🔑 Core ideas, section by section
+## Section by section
 
 | § | Idea | The one formula to remember |
 |---|---|---|
@@ -84,7 +95,7 @@ flowchart TD
     Q4 -->|no| A6["Numerics: Euler → RK4 (Ch. 21)"]
 ```
 
-## 🧩 Classic models
+## Classic models
 
 | Model | ODE | Behaviour |
 |---|---|---|
@@ -95,27 +106,27 @@ flowchart TD
 | RL circuit | $`L I' + R I = E(t)`$ | time constant $`L/R`$ |
 | Logistic population | $`y' = Ay - By^2`$ | S-curve that settles at $`A/B`$ |
 
-## 💡 Aha! moments
+## Worth stopping for
 
 - **The logistic curve is the sigmoid.** $`\sigma(t) = 1/(1+e^{-t})`$ solves $`\sigma' = \sigma(1-\sigma)`$. Logistic regression and the old neural-network activation function are a population model from 1838.
 - **Euler's method *is* gradient descent.** Gradient descent $`\theta_{k+1} = \theta_k - \eta\nabla L(\theta_k)`$ is one Euler step of the *gradient flow* ODE $`\theta' = -\nabla L(\theta)`$, with the learning rate $`\eta`$ as the step size $`h`$.
 - **A ResNet layer is an Euler step too.** $`x_{l+1} = x_l + f(x_l)`$ discretises $`x' = f(x)`$. That observation led to *Neural ODEs* (2018).
 - **Uniqueness explains why the solution curves never cross.** If two of them met, the IVP starting at the meeting point would have two solutions, and §1.7 rules that out.
 
-## 🤖 Where it shows up
+## Where you meet it
 
 | Engineering | AI / computing |
 |---|---|
 | RC/RL circuits, heat loss, chemical kinetics, pharmacokinetics | Gradient flow, Neural ODEs, learning-rate warm-up as a damped system |
 | Population and epidemic models (SIR starts here) | Exponential moving averages: $`m_t = \beta m_{t-1} + (1-\beta) g_t`$ is a discrete $`m' = -k(m-g)`$ |
 
-## ⚠️ Pitfalls
+## Where people slip
 
 - When you divide by $`y`$ to separate variables, you can silently lose the solution $`y \equiv 0`$.
 - Uniqueness can fail. $`y' = \sqrt{y}`$ with $`y(0) = 0`$ has the solution $`y = 0`$ and also $`y = x^2/4`$, because $`\partial f/\partial y`$ blows up at $`y=0`$.
 - Euler's method is only **first-order** accurate: halving $`h`$ only halves the error. Use RK4 when accuracy matters (Ch. 21).
 
-## 🧪 Try it
+## Run it
 
 ```python
 import numpy as np
@@ -127,15 +138,16 @@ exact = 2 + 1 + 0.5 * np.exp(2)       # y = x + 1 + 0.5 e^x
 print(f"Euler: {y:.4f}  exact: {exact:.4f}")
 ```
 
-## ✅ Book coverage
+```text
+Euler: 6.3637  exact: 6.6945
+```
 
-- [x] 1.1 Basic Concepts. Modeling
-- [x] 1.2 Geometric Meaning of y′ = f(x, y). Direction Fields, Euler's Method
-- [x] 1.3 Separable ODEs. Modeling
-- [x] 1.4 Exact ODEs. Integrating Factors
-- [x] 1.5 Linear ODEs. Bernoulli Equation. Population Dynamics
-- [x] 1.6 Orthogonal Trajectories
-- [x] 1.7 Existence and Uniqueness of Solutions for Initial Value Problems
+## In the book
 
----
-[← Index](../../README.md) · [Next: Second-Order Linear ODEs →](02-second-order-linear-odes.md)
+- 1.1 Basic Concepts. Modeling
+- 1.2 Geometric Meaning of y′ = f(x, y). Direction Fields, Euler's Method
+- 1.3 Separable ODEs. Modeling
+- 1.4 Exact ODEs. Integrating Factors
+- 1.5 Linear ODEs. Bernoulli Equation. Population Dynamics
+- 1.6 Orthogonal Trajectories
+- 1.7 Existence and Uniqueness of Solutions for Initial Value Problems

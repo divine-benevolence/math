@@ -1,13 +1,22 @@
-# 24 · Data Analysis · Probability Theory
-
-> *A single coin flip is unpredictable. Ten thousand flips give an almost exact 50%. Probability is the mathematics of that predictability in aggregate.*
-
-**Part G · Probability, Statistics** · Kreyszig §24.1–24.9 · ⏱ ~12 min · Prereqs: sums and integrals
-[← Graphs](../part-f-optimization-graphs/23-graphs-combinatorial-optimization.md) · [Index](../../README.md) · [Next: Mathematical Statistics →](25-mathematical-statistics.md)
-
+---
+title: "Data Analysis · Probability Theory"
+dek: "A single coin flip is unpredictable. Ten thousand flips give an almost exact 50%. Probability is the mathematics of that predictability in aggregate."
+ten: "A thousand people take a test for a rare illness. One person has it. The test is right 99 times out of 100. It finds the ill person. But it is also wrong about ten of the healthy ones. So eleven people hear 'you have it', and only one of them does. If you are one of the eleven, do not panic yet. Count the people, and the riddle goes away."
+try: "Throw two dice thirty times and make a pile of beans for each total. Seven gets the biggest pile, because six different throws make a seven and only one makes a twelve."
+mins: 12
+quiz:
+- q: "The illness is ten times more common, 1 in 100. How sure is a positive test now?"
+  a: "50%. For 1000 people that is about 10 real cases and 10 false alarms."
+- q: "Two events cannot both happen. Are they independent?"
+  a: "No, they are as dependent as can be: if one happens you know that the other did not."
+- q: "Why does $`1/n`$ appear when the weights of a network are set up?"
+  a: "A neuron adds n terms and variances add. With a variance of $`1/n`$ for each weight the sum keeps the size of its inputs."
+src: [kreyszig, blitz, glorot, heinit]
 ---
 
-## 🧭 The big picture
+Follows Kreyszig sections 24.1–24.9. Read first: sums and integrals.
+
+## The idea
 
 Probability turns uncertainty into numbers you can calculate with. The chapter has three layers:
 
@@ -22,7 +31,9 @@ Probability turns uncertainty into numbers you can calculate with. The chapter h
   </picture>
 </p>
 
-## 🗺️ Concept map
+<div class="lab" data-lab="thousand"></div>
+
+## How it fits together
 
 ```mermaid
 flowchart LR
@@ -36,7 +47,7 @@ flowchart LR
     MV --> JD["Several variables (§24.9):<br/>joint · covariance · independence"]
 ```
 
-## 🔑 Core ideas, section by section
+## Section by section
 
 | § | Idea | Key formula |
 |---|---|---|
@@ -71,14 +82,14 @@ P(A\mid B) = \frac{P(B\mid A)\,P(A)}{P(B)}, \qquad P(B) = \sum_i P(B\mid A_i)\,P
 
 **Why the normal distribution is everywhere:** by the **Central Limit Theorem**, the sum of many independent small effects is approximately normal, whatever their individual distributions. The binomial and Poisson curves in the figure already look Gaussian.
 
-## 💡 Aha! moments
+## Worth stopping for
 
 - **Weight initialisation is §24.9.** A neuron computes $`\sum_{i=1}^{n} w_i x_i`$. With independent, zero-mean terms, $`\operatorname{Var} = n\operatorname{Var}(w)\operatorname{Var}(x)`$. To keep signals from exploding or vanishing through depth, choose $`\operatorname{Var}(w) = 1/n`$ (Xavier/LeCun) or $`2/n`$ for ReLU (He initialisation).
 - **An LLM samples a categorical distribution.** Every generated token is a draw from $`\text{softmax}(\text{logits}/T)`$ ([Ch. 31](../part-h-math-for-ai/31-neural-networks-transformers.md)).
 - **Serving capacity uses Poisson arrivals.** Request arrivals at an inference endpoint are often modelled as a Poisson process, with exponential gaps between requests. Queueing theory built on that model sizes GPU fleets.
 - **The birthday paradox:** with only 23 people, the chance that two share a birthday exceeds 50%. The same arithmetic governs hash collisions and near-duplicate detection in training data.
 
-## 🤖 Where it shows up
+## Where you meet it
 
 | Engineering | AI / computing |
 |---|---|
@@ -86,13 +97,13 @@ P(A\mid B) = \frac{P(B\mid A)\,P(A)}{P(B)}, \qquad P(B) = \sum_i P(B\mid A_i)\,P
 | Signal noise modelling (Gaussian) | Token sampling, Bayesian updating ([Ch. 29](../part-h-math-for-ai/29-bayesian-inference-sampling.md)) |
 | Traffic and queueing (Poisson arrivals) | Load modelling for inference serving, A/B test design |
 
-## ⚠️ Pitfalls
+## Where people slip
 
 - $`P(A\mid B) \ne P(B\mid A)`$. Confusing the two is the *prosecutor's fallacy*.
 - Independence is **not** the same as being mutually exclusive. Exclusive events with positive probability are always dependent.
 - Zero correlation does not imply independence. $`X`$ and $`X^2`$ for symmetric $`X`$ have zero correlation but are clearly dependent.
 
-## 🧪 Try it
+## Run it
 
 ```python
 p_d, sens, spec = 0.001, 0.99, 0.99
@@ -100,17 +111,18 @@ p_pos = sens*p_d + (1-spec)*(1-p_d)
 print(f"P(sick | positive) = {sens*p_d/p_pos:.1%}")      # ≈ 9.0%
 ```
 
-## ✅ Book coverage
+```text
+P(sick | positive) = 9.0%
+```
 
-- [x] 24.1 Data Representation. Average. Spread
-- [x] 24.2 Experiments, Outcomes, Events
-- [x] 24.3 Probability
-- [x] 24.4 Permutations and Combinations
-- [x] 24.5 Random Variables. Probability Distributions
-- [x] 24.6 Mean and Variance of a Distribution
-- [x] 24.7 Binomial, Poisson, and Hypergeometric Distributions
-- [x] 24.8 Normal Distribution
-- [x] 24.9 Distributions of Several Random Variables
+## In the book
 
----
-[← Graphs](../part-f-optimization-graphs/23-graphs-combinatorial-optimization.md) · [Index](../../README.md) · [Next: Mathematical Statistics →](25-mathematical-statistics.md)
+- 24.1 Data Representation. Average. Spread
+- 24.2 Experiments, Outcomes, Events
+- 24.3 Probability
+- 24.4 Permutations and Combinations
+- 24.5 Random Variables. Probability Distributions
+- 24.6 Mean and Variance of a Distribution
+- 24.7 Binomial, Poisson, and Hypergeometric Distributions
+- 24.8 Normal Distribution
+- 24.9 Distributions of Several Random Variables

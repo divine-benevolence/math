@@ -1,13 +1,22 @@
-# 36 · The Mathematics of Agentic Workflows
-
-> *An agent that is 90% reliable per step completes a 20-step task only about 12% of the time. Building reliable agents is largely applied probability.*
-
-**Part H · Mathematics for AI** (beyond Kreyszig) · ⏱ ~15 min · Builds on: [Ch. 23](../part-f-optimization-graphs/23-graphs-combinatorial-optimization.md) graphs & search, [Ch. 24](../part-g-probability-statistics/24-data-analysis-probability.md)–[25](../part-g-probability-statistics/25-mathematical-statistics.md) probability & statistics, [Ch. 28](28-information-theory.md) information, [Ch. 35](35-reinforcement-learning.md) RL
-[← Reinforcement Learning](35-reinforcement-learning.md) · [Index](../../README.md) · [Appendix: Formula Sheet →](../appendix/A3-auxiliary-formulas.md)
-
+---
+title: "The Mathematics of Agentic Workflows"
+dek: "An agent that is 90% reliable per step completes a 20-step task only about 12% of the time. Building reliable agents is largely applied probability."
+ten: "You build a tower of 20 blocks, and each block stays put 9 times out of 10. That sounds safe. But all 20 have to stay, and that works only about one time in eight. There are three ways to do better. Use fewer blocks. Use steadier blocks. Or check after each block, and put it on again if it wobbles. The last one helps most, as long as you really notice the wobble."
+try: "Throw a die ten times. You 'survive' as long as no 6 comes up. How often do you get to ten? Then try again, but you may throw each 6 once more."
+mins: 15
+quiz:
+- q: "Each step works 95% of the time. How often do 50 steps work?"
+  a: "About 8%. At 99% per step it is 61%."
+- q: "The checker lets one in ten wrong answers through. Can more retries fix that?"
+  a: "No. Retries only help until something is accepted. How good that is depends on the checker."
+- q: "Five samples vote, and each is right 40% of the time. Is the vote better?"
+  a: "Worse, 32%. A majority makes the more likely answer stronger, also when that is the wrong one."
+src: [react, selfcons, codex, tail, wasserman, suttonbarto]
 ---
 
-## 🧭 The big picture
+Read first: [Ch. 23](../part-f-optimization-graphs/23-graphs-combinatorial-optimization.md) graphs & search, [Ch. 24](../part-g-probability-statistics/24-data-analysis-probability.md)–[25](../part-g-probability-statistics/25-mathematical-statistics.md) probability & statistics, [Ch. 28](28-information-theory.md) information, [Ch. 35](35-reinforcement-learning.md) RL.
+
+## The idea
 
 An **agent** is a policy that maps what it has seen (task, memory, tool outputs) to its next action (think, call a tool, delegate, answer). Formally it acts in a **partially observable MDP** ([Ch. 35](35-reinforcement-learning.md)). In engineering terms it is a *stochastic program* running over a *graph of steps*. Five branches of mathematics describe how it behaves:
 
@@ -26,7 +35,9 @@ An **agent** is a policy that maps what it has seen (task, memory, tool outputs)
   </picture>
 </p>
 
-## 🗺️ Two shapes every agent system takes
+<div class="lab" data-lab="chain"></div>
+
+## Two shapes every agent system takes
 
 ```mermaid
 flowchart LR
@@ -52,7 +63,7 @@ flowchart LR
     V -->|yes| R["Result"]
 ```
 
-## 🔑 Core ideas
+## The pieces
 
 ### 1 · Reliability algebra
 
@@ -108,19 +119,19 @@ By the **Condorcet jury theorem**, this tends to 1 when $`p > \tfrac12`$ and to 
 | LLM-as-judge vs humans | Cohen's $`\kappa = \frac{p_o - p_e}{1 - p_e}`$ (agreement beyond chance) |
 | Many prompt or agent variants | correct for multiple comparisons, confirm on held-out tasks |
 
-## 💡 Aha! moments
+## Worth stopping for
 
 - **Shorter chains beat smarter steps.** Raising per-step reliability from 0.95 to 0.99 makes a 50-step task go from 8% to 61%. Halving the number of steps is often easier: better tools, larger atomic actions, or cached sub-results.
 - **Verification is the multiplier.** Whenever outputs can be checked (tests, compilers, schemas, proofs, recomputation), sampling, retries and voting become very effective. Agents for code and math advance fastest for this reason, and RL with verifiable rewards ([Ch. 35](35-reinforcement-learning.md)) builds on the same property.
 - **Budgets are optimal stopping problems.** Each additional attempt costs $`c`$ and raises success along $`1 - (1-p)^k`$. Stop when the marginal gain $`p(1-p)^{k}`$ times the value of success drops below $`c`$.
 
-## ⚠️ Pitfalls
+## Where people slip
 
 - **Independence assumptions overstate the gains** from voting, redundancy and pass@k. Measure the correlation between attempts.
 - Small evaluation sets give wide confidence intervals. Report them.
 - A verifier that is *gamed* (tests too weak, judge too lenient) turns retries into **reward hacking**: precision collapses to $`\frac{pa}{pa + (1-p)b}`$ with a large $`b`$.
 
-## 🧪 Try it
+## Run it
 
 ```python
 from math import comb
@@ -135,9 +146,12 @@ c0, delta, turns = 2_000, 800, 40          # context growth in an agent loop
 print("input tokens resent:", turns*c0 + delta*turns*(turns+1)//2)
 ```
 
-## 🔗 Connections
+```text
+0.15000000000000002 0.6008771929824561
+30-step chain: 21.5%;  with verify+2 retries: 99.6%
+input tokens resent: 736000
+```
+
+## Goes well with
 
 [Ch. 23](../part-f-optimization-graphs/23-graphs-combinatorial-optimization.md) DAGs & search · [Ch. 25](../part-g-probability-statistics/25-mathematical-statistics.md) evaluation statistics · [Ch. 28](28-information-theory.md) information gain · [Ch. 33](33-efficient-inference.md) cost & latency · [Ch. 35](35-reinforcement-learning.md) policies & rewards
-
----
-[← Reinforcement Learning](35-reinforcement-learning.md) · [Index](../../README.md) · [Appendix: Formula Sheet →](../appendix/A3-auxiliary-formulas.md)

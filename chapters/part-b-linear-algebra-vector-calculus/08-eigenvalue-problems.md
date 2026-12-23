@@ -1,13 +1,22 @@
-# 8 · Linear Algebra: Matrix Eigenvalue Problems
-
-> *Most directions get turned by a matrix. A few only get stretched, and those directions describe the matrix completely.*
-
-**Part B · Linear Algebra, Vector Calculus** · Kreyszig §8.1–8.5 · ⏱ ~10 min · Prereqs: [Ch. 7](07-linear-algebra-matrices-systems.md)
-[← Matrices & Linear Systems](07-linear-algebra-matrices-systems.md) · [Index](../../README.md) · [Next: Grad, Div, Curl →](09-vector-differential-calculus.md)
-
+---
+title: "Linear Algebra: Matrix Eigenvalue Problems"
+dek: "Most directions get turned by a matrix. A few only get stretched, and those directions describe the matrix completely."
+ten: "Pull a piece of stretchy cloth. Most lines you drew on it turn a little. But there are a few special lines that only get longer or shorter and keep pointing the same way. Find those lines and you understand the whole pull. The number that says how much longer they got belongs to the line. A guitar string has special shapes too, and each of them is one of its notes."
+try: "Draw a circle and many spokes on an old balloon or a T-shirt. Pull it sideways. Which two spokes did not turn?"
+mins: 10
+quiz:
+- q: "The eigenvalues of A are 3 and 1. What are those of $`A^{10}`$?"
+  a: "$`3^{10} = 59049`$ and 1. The special directions stay the same, and each stretch is applied ten times."
+- q: "Why do all the arrows end up pointing the same way when you apply A again and again?"
+  a: "Every arrow contains a bit of each special direction, and the one with the largest stretch grows fastest. That is the power method, and PageRank."
+- q: "Turning by 90° has no special direction you can draw. Where did the eigenvalues go?"
+  a: "They are $`i`$ and $`-i`$. A turn needs complex numbers, which is where chapter 13 begins."
+src: [kreyszig, mit1806, pagerank, specnorm]
 ---
 
-## 🧭 The big picture
+Follows Kreyszig sections 8.1–8.5. Read first: [Ch. 7](07-linear-algebra-matrices-systems.md).
+
+## The idea
 
 ```math
 A\mathbf{x} = \lambda\mathbf{x}, \qquad \mathbf{x} \neq \mathbf{0} \qquad\Longleftrightarrow\qquad \det(A - \lambda I) = 0
@@ -22,7 +31,9 @@ An **eigenvector** keeps its direction under $`A`$, and the **eigenvalue** $`\la
   </picture>
 </p>
 
-## 🗺️ Concept map
+<div class="lab" data-lab="eigen"></div>
+
+## How it fits together
 
 ```mermaid
 flowchart LR
@@ -37,7 +48,7 @@ flowchart LR
     SP --> QF["Quadratic forms:<br/>principal axes"]
 ```
 
-## 🔑 Core ideas, section by section
+## Section by section
 
 | § | Idea | Key formula |
 |---|---|---|
@@ -76,7 +87,7 @@ Q = \lambda_1 y_1^2 + \lambda_2 y_2^2 + \dots + \lambda_n y_n^2
 
 The signs of the $`\lambda_i`$ tell you whether the level set is an ellipse (all positive), a hyperbola (mixed signs), or something degenerate.
 
-## 💡 Aha! moments
+## Worth stopping for
 
 - **PageRank is an eigenvector.** The importance of web pages is the eigenvector of the (damped) link matrix for $`\lambda = 1`$. It is found with the **power method** ([Ch. 20](../part-e-numerics/20-numeric-linear-algebra.md)).
 - **PCA is an eigenvalue problem.** The principal components of data are the eigenvectors of its covariance matrix, and the eigenvalues give the variance captured along each one ([Ch. 30](../part-h-math-for-ai/30-low-rank-svd-pca.md)).
@@ -84,7 +95,7 @@ The signs of the $`\lambda_i`$ tell you whether the level set is an ellipse (all
 - **Spectral normalisation** divides a layer's weights by its largest singular value to control the Lipschitz constant. This stabilises GAN discriminators.
 - **Quantum mechanics** is the eigenvalue theory of Hermitian operators. Measured energies are eigenvalues, so they are always real.
 
-## 🤖 Where it shows up
+## Where you meet it
 
 | Engineering | AI / computing |
 |---|---|
@@ -92,13 +103,13 @@ The signs of the $`\lambda_i`$ tell you whether the level set is an ellipse (all
 | Principal stresses and strains, moments of inertia | Hessian analysis, sharpness, curvature-aware optimisers |
 | Stability of linear systems (eigenvalues of $`A`$) | Markov chains, stationary distributions, mixing time |
 
-## ⚠️ Pitfalls
+## Where people slip
 
 - Real matrices can have **complex** eigenvalues; a rotation is the classic example.
 - Not every matrix is diagonalizable. $`\begin{bmatrix}1&1\\0&1\end{bmatrix}`$ has only one eigenvector direction.
 - The eigenvalues of $`A + B`$ are **not** the sums of the eigenvalues of $`A`$ and $`B`$, unless the two matrices share eigenvectors.
 
-## 🧪 Try it
+## Run it
 
 ```python
 import numpy as np
@@ -108,13 +119,16 @@ print(lam, X)                        # [1, 3], columns ∝ (1,-1), (1,1)
 print(np.allclose(X @ np.diag(lam) @ X.T, A))
 ```
 
-## ✅ Book coverage
+```text
+[1. 3.] [[-0.70710678  0.70710678]
+ [ 0.70710678  0.70710678]]
+True
+```
 
-- [x] 8.1 The Matrix Eigenvalue Problem. Determining Eigenvalues and Eigenvectors
-- [x] 8.2 Some Applications of Eigenvalue Problems
-- [x] 8.3 Symmetric, Skew-Symmetric, and Orthogonal Matrices
-- [x] 8.4 Eigenbases. Diagonalization. Quadratic Forms
-- [x] 8.5 Complex Matrices and Forms
+## In the book
 
----
-[← Matrices & Linear Systems](07-linear-algebra-matrices-systems.md) · [Index](../../README.md) · [Next: Grad, Div, Curl →](09-vector-differential-calculus.md)
+- 8.1 The Matrix Eigenvalue Problem. Determining Eigenvalues and Eigenvectors
+- 8.2 Some Applications of Eigenvalue Problems
+- 8.3 Symmetric, Skew-Symmetric, and Orthogonal Matrices
+- 8.4 Eigenbases. Diagonalization. Quadratic Forms
+- 8.5 Complex Matrices and Forms

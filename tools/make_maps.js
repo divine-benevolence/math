@@ -1,0 +1,42 @@
+/* Draws every ```mermaid diagram of the chapters as an SVG in the colours of the site: _includes/maps/<page>-<n>.svg.
+   GitHub renders the mermaid source itself. usage: npm install --no-save @dagrejs/dagre && node tools/make_maps.js */
+const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..');
+let dagre; try { dagre = require('@dagrejs/dagre'); } catch (e) { dagre = require(process.env.DAGRE); }
+const esc = s => s.replace(/&(?!\w+;)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const FS = 14, LH = 19, wide = /[MWmw—≤≥→⇒∫∬∭∮∯%@]/, thin = /[iljtfrI.,:;'’|()\[\] ·′]/, cw = c => c > '\u0300' && c < '\u0370' ? 0 : wide.test(c) ? .86 : thin.test(c) ? .33 : /[A-Z0-9Σ∇∂]/.test(c) ? .64 : .55, tw = s => [...s].reduce((a, c) => a + cw(c), 0) * FS;
+function wrap(label, max) { const out = []; for (const part of label.split(/<br\s*\/?>/)) { let l = ''; for (const w of part.trim().split(' ')) { if (l && (l + ' ' + w).length > max) { out.push(l); l = w; } else l += (l ? ' ' : '') + w; } if (l) out.push(l); } return out; }
+/* y_p and e^(λx) become real sub- and superscripts */
+function rich(s) { const t = (d, x) => `<tspan dy="${d}" font-size="10">${x}</tspan><tspan dy="${-d}">\u200b</tspan>`; return esc(s).replace(/([A-Za-zα-ωΑ-Ω∇\d])_([A-Za-z0-9]+)/g, (m, a, b) => a + t(4, b)).replace(/\^\(([^()]*)\)/g, (m, b) => t(-5, b)).replace(/\^([A-Za-z0-9α-ω])/g, (m, b) => t(-5, b)); }
+function heads(label, max) { return /<br/.test(label) ? wrap(label.split(/<br\s*\/?>/)[0], max).length : 0; }
+function parse(src) {
+  const N = {}, E = [], order = []; let dir = 'LR';
+  const node = s => { const m = s.trim().match(/^([\w]+)\s*(\(\[|\(\(|\[|\{|\()?([\s\S]*?)(\]\)|\)\)|\]|\}|\))?$/); if (!m) throw Error('node ' + s); const id = m[1]; if (!N[id]) { N[id] = { id, label: id, shape: 'box' }; order.push(id); } if (m[2]) { N[id].label = m[3].trim().replace(/^"|"$/g, '').replace(/<\/?b>/g, ''); N[id].shape = { '([': 'pill', '((': 'ring', '[': 'box', '{': 'ask', '(': 'pill' }[m[2]]; } return id; };
+  const split = (s, re) => { /* split outside quotes and brackets */ const r = []; let d = 0, q = false, b = ''; for (let i = 0; i < s.length; i++) { const c = s[i]; if (c === '"') q = !q; if (!q) { if ('[({'.includes(c)) d++; if ('])}'.includes(c)) d--; } if (!q && !d) { const m = s.slice(i).match(re); if (m && m.index === 0) { r.push(b, m); b = ''; i += m[0].length - 1; continue; } } b += c; } r.push(b); return r; };
+  if (/^mindmap/.test(src.trim())) { dir = 'LR'; const st = []; let k = 0; for (const l of src.split('\n').slice(1)) { if (!l.trim()) continue; const ind = l.search(/\S/), m = l.trim().match(/^root\(\((.+)\)\)$/), id = 'm' + k++; N[id] = { id, label: m ? m[1] : l.trim(), shape: m ? 'pill' : 'box' }; order.push(id); while (st.length && st[st.length - 1][0] >= ind) st.pop(); if (st.length) E.push({ a: st[st.length - 1][1], b: id }); st.push([ind, id]); } return { N, E, order, dir }; }
+  for (let l of src.split('\n')) { l = l.trim(); let m; if (!l || /^(style|classDef|end$|subgraph)/.test(l)) continue; if (m = l.match(/^flowchart (\w+)/)) { dir = m[1] === 'LR' ? 'LR' : 'TB'; continue; }
+    const p = split(l, /^\s*(-->|---|-\.->|==>)\s*(\|"?([^|]*?(?:\|[^|]*?)*?)"?\|(?=\s))?\s*/); let left = split(p[0], /^\s*&\s*/).filter(x => typeof x === 'string').map(node);
+    for (let i = 1; i < p.length; i += 2) { const right = split(p[i + 1], /^\s*&\s*/).filter(x => typeof x === 'string').map(node); for (const a of left) for (const b of right) E.push({ a, b, label: p[i][3] ? p[i][3].replace(/^"|"$/g, '') : '', dash: p[i][1] === '-.->', plain: p[i][1] === '---' }); left = right; } }
+  return { N, E, order, dir };
+}
+function layout(G, dir, max) {
+  const g = new dagre.graphlib.Graph({ multigraph: true }); g.setGraph({ rankdir: dir, nodesep: dir === 'LR' ? 16 : 24, ranksep: dir === 'LR' ? 44 : 38, marginx: 6, marginy: 6 }); g.setDefaultEdgeLabel(() => ({}));
+  for (const id of G.order) { const n = G.N[id]; n.lines = wrap(n.label, max); const w = Math.max(...n.lines.map(tw)), pad = n.shape === 'ask' ? 40 : n.shape === 'ring' ? 22 : 26; g.setNode(id, { width: Math.max(w + pad, 40), height: n.lines.length * LH + (n.shape === 'ask' ? 20 : 16) }); }
+  G.E.forEach((e, i) => { const ls = e.label ? wrap(e.label, 22) : []; e.lines = ls; g.setEdge(e.a, e.b, ls.length ? { width: Math.max(...ls.map(tw)) * .9 + 10, height: ls.length * 16 + 4, labelpos: 'c' } : {}, 'e' + i); });
+  dagre.layout(g); return g;
+}
+function curve(p) { let d = `M${p[0].x.toFixed(1)} ${p[0].y.toFixed(1)}`; if (p.length < 3) return d + p.slice(1).map(q => `L${q.x.toFixed(1)} ${q.y.toFixed(1)}`).join(''); for (let i = 1; i < p.length - 1; i++) { const e = i === p.length - 2 ? p[i + 1] : { x: (p[i].x + p[i + 1].x) / 2, y: (p[i].y + p[i + 1].y) / 2 }; d += `Q${p[i].x.toFixed(1)} ${p[i].y.toFixed(1)} ${e.x.toFixed(1)} ${e.y.toFixed(1)}`; } return d; }
+function draw(src, name) {
+  const G = parse(src); let best = null;
+  for (const dir of [G.dir, G.dir === 'LR' ? 'TB' : 'LR']) for (const max of [30, 22]) { const g = layout(G, dir, max), a = g.graph(), sc = Math.min(1, 860 / a.width), cost = 1 / sc + a.height * sc / 1500 + (dir === G.dir ? 0 : .12); if (!best || cost < best.cost) { best = { g, a, cost, sc, max }; best.lines = Object.fromEntries(G.order.map(i => [i, wrap(G.N[i].label, max)])); } }
+  const { g, a } = best, W = Math.ceil(a.width), H = Math.ceil(a.height); let o = '';
+  for (const e of g.edges()) { const q = g.edge(e), i = +e.name.slice(1), E = G.E[i], p = q.points, z = p[p.length - 1], y = p[p.length - 2], t = Math.atan2(z.y - y.y, z.x - y.x), s = 7; const end = E.plain ? z : { x: z.x - 5 * Math.cos(t), y: z.y - 5 * Math.sin(t) };
+    o += `<path class="me${E.dash ? ' md' : ''}" d="${curve([...p.slice(0, -1), end])}"/>`; if (!E.plain) o += `<path class="mh" d="M${z.x.toFixed(1)} ${z.y.toFixed(1)}L${(z.x - s * Math.cos(t - .42)).toFixed(1)} ${(z.y - s * Math.sin(t - .42)).toFixed(1)}L${(z.x - s * Math.cos(t + .42)).toFixed(1)} ${(z.y - s * Math.sin(t + .42)).toFixed(1)}Z"/>`; }
+  for (const e of g.edges()) { const q = g.edge(e), E = G.E[+e.name.slice(1)]; if (E.lines.length) { const h = E.lines.length * 16, w = q.width; o += `<rect class="ml" x="${(q.x - w / 2).toFixed(1)}" y="${(q.y - h / 2 - 1).toFixed(1)}" width="${w.toFixed(1)}" height="${h + 2}"/>` + E.lines.map((l, k) => `<text class="mt mq" x="${q.x.toFixed(1)}" y="${(q.y - h / 2 + 12 + k * 16).toFixed(1)}">${rich(l)}</text>`).join(''); } }
+  for (const id of G.order) { const n = G.N[id], b = g.node(id), x = b.x - b.width / 2, y = b.y - b.height / 2, L = best.lines[id], ask = n.shape === 'ask', c = ask ? 12 : 0;
+    o += ask ? `<path class="mn mk" d="M${(x + c).toFixed(1)} ${y.toFixed(1)}h${(b.width - 2 * c).toFixed(1)}l${c} ${(b.height / 2).toFixed(1)}l-${c} ${(b.height / 2).toFixed(1)}h-${(b.width - 2 * c).toFixed(1)}l-${c} -${(b.height / 2).toFixed(1)}Z"/>` : `<rect class="mn${n.shape === 'box' ? '' : ' mp'}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${b.width.toFixed(1)}" height="${b.height}" rx="${n.shape === 'box' ? 2 : b.height / 2}"/>`;
+    o += L.map((l, k) => `<text class="mt${k < heads(n.label, best.max) && !ask ? ' mb' : ''}" x="${b.x.toFixed(1)}" y="${(b.y - L.length * LH / 2 + 14 + k * LH).toFixed(1)}">${rich(l)}</text>`).join(''); }
+  const alt = G.order.map(i => G.N[i].label.replace(/<br\s*\/?>/g, ' ')).join('; ');
+  return `<div class="map"><svg viewBox="0 0 ${W} ${H}" style="width:${W}px;min-width:${Math.min(W, Math.round(W * .72))}px" role="img" aria-label="${esc('Diagram: ' + alt).replace(/"/g, '&quot;')}">${o}</svg></div>\n`;
+}
+module.exports = { parse };
+if (require.main === module) { const out = root + '/_includes/maps'; fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true }); let k = 0; const walk = d => fs.readdirSync(d, { withFileTypes: true }).forEach(f => { const p = d + '/' + f.name; if (f.isDirectory()) return walk(p); if (!f.name.endsWith('.md')) return; const t = fs.readFileSync(p, 'utf8'); let i = 0; for (const m of t.matchAll(/^```mermaid\n([\s\S]*?)^```/gm)) { fs.writeFileSync(`${out}/${f.name.replace('.md', '')}-${++i}.svg`, draw(m[1], f.name)); k++; } }); walk(root + '/chapters'); if (fs.existsSync(root + '/paths.md')) { let i = 0; for (const m of fs.readFileSync(root + '/paths.md', 'utf8').matchAll(/^```mermaid\n([\s\S]*?)^```/gm)) { fs.writeFileSync(`${out}/paths-${++i}.svg`, draw(m[1], 'paths')); k++; } } console.log(k + ' maps drawn'); }

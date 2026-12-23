@@ -1,13 +1,22 @@
-# 7 · Linear Algebra: Matrices, Vectors, Determinants, Linear Systems
-
-> *Machine learning is mostly linear algebra. Every neural network layer, every embedding and every GPU kernel lives in this chapter.*
-
-**Part B · Linear Algebra, Vector Calculus** · Kreyszig §7.1–7.9 · ⏱ ~12 min · Prereqs: none
-[← Laplace Transforms](../part-a-odes/06-laplace-transforms.md) · [Index](../../README.md) · [Next: Eigenvalue Problems →](08-eigenvalue-problems.md)
-
+---
+title: "Linear Algebra: Matrices, Vectors, Determinants, Linear Systems"
+dek: "Machine learning is mostly linear algebra. Every neural network layer, every embedding and every GPU kernel lives in this chapter."
+ten: "A matrix is a machine for moving pictures. Draw a cat on a sheet of rubber and the machine can stretch it, turn it, lean it over or flip it, always in the same way everywhere. One number, the determinant, tells you how much bigger the cat got. If that number is zero, the cat has been squashed flat into a line, and no machine in the world can unsquash it."
+try: "Draw a face on squared paper. Copy it onto paper where every square is twice as wide, then onto slanted squares. You have just multiplied a face by two matrices."
+mins: 12
+quiz:
+- q: "Five equations, three unknowns, and the rank of A is 3. How many solutions can there be?"
+  a: "One or none. Rank 3 leaves no free unknown. If the right-hand side raises the rank to 4, the equations contradict each other and there is none."
+- q: "The determinant of a 2 × 2 matrix is -3. What happens to a picture with area 1?"
+  a: "It gets area 3, and it is flipped over, like a glove turned from left to right."
+- q: "Is $`AB = BA`$?"
+  a: "Usually not. Turn and then stretch sideways, or stretch sideways and then turn: the pictures differ."
+src: [kreyszig, mit1806, axler, lora]
 ---
 
-## 🧭 The big picture
+Follows Kreyszig sections 7.1–7.9.
+
+## The idea
 
 A matrix is a **linear map**: it takes vectors to vectors, preserving sums and scalings. One equation sums up the chapter:
 
@@ -24,7 +33,9 @@ It raises three questions. **Does a solution exist? Is it unique? How do I compu
   </picture>
 </p>
 
-## 🗺️ Concept map: the fate of $`A\mathbf{x} = \mathbf{b}`$
+<div class="lab" data-lab="grid"></div>
+
+## Map: the fate of $`A\mathbf{x} = \mathbf{b}`$
 
 ```mermaid
 flowchart TD
@@ -38,7 +49,7 @@ flowchart TD
     SQ -->|yes| INV["det A ≠ 0, A⁻¹ exists,<br/>x = A⁻¹b (Cramer, Gauss–Jordan)"]
 ```
 
-## 🔑 Core ideas, section by section
+## Section by section
 
 | § | Idea | Key formula |
 |---|---|---|
@@ -85,14 +96,14 @@ flowchart LR
 - For a triangular matrix, $`\det`$ is the product of the diagonal.
 - $`\vert\det A\vert`$ is the **volume scaling factor** of the map, and the sign tells you whether orientation is flipped.
 
-## 💡 Aha! moments
+## Worth stopping for
 
 - **A neural network layer is $`\sigma(W\mathbf{x} + \mathbf{b})`$.** A transformer forward pass is mostly matrix multiplications such as $`QK^T`$, $`\text{softmax}(\cdot)V`$ and the MLP layers. GPUs and TPUs are machines built for $`C = AB`$.
 - **The cost of a matrix multiplication drives AI budgets.** $`C_{m\times n} = A_{m\times k}B_{k\times n}`$ costs $`2mnk`$ FLOPs. That is where the rule *"training ≈ 6 × parameters × tokens FLOPs"* comes from ([Ch. 33](../part-h-math-for-ai/33-efficient-inference.md)).
 - **Rank is compressibility.** A $`4096\times 4096`$ weight update of rank 8 needs only $`2\cdot 4096\cdot 8`$ numbers instead of 16.7 M. That is the idea behind **LoRA** fine-tuning ([Ch. 30](../part-h-math-for-ai/30-low-rank-svd-pca.md)).
 - **Never compute $`A^{-1}`$ just to solve $`A\mathbf{x} = \mathbf{b}`$.** Elimination or LU factorisation is faster and more accurate ([Ch. 20](../part-e-numerics/20-numeric-linear-algebra.md)).
 
-## 🤖 Where it shows up
+## Where you meet it
 
 | Engineering | AI / computing |
 |---|---|
@@ -100,13 +111,13 @@ flowchart LR
 | Markov processes: $`\mathbf{x}_{k+1} = P\mathbf{x}_k`$ | Transformations in graphics (homogeneous coordinates) |
 | Finite-element stiffness systems $`K\mathbf{u} = \mathbf{f}`$ | Least squares / linear regression ([Ch. 20](../part-e-numerics/20-numeric-linear-algebra.md)) |
 
-## ⚠️ Pitfalls
+## Where people slip
 
 - $`AB \ne BA`$ in general, and $`AB = 0`$ does **not** imply $`A = 0`$ or $`B = 0`$.
 - Cramer's rule is elegant but costs $`O(n \cdot n!)`$ if determinants are expanded naively. Use it for theory and 2×2 or 3×3 hand work only.
 - $`\det(A + B) \ne \det A + \det B`$.
 
-## 🧪 Try it
+## Run it
 
 ```python
 import numpy as np
@@ -114,17 +125,18 @@ A = np.array([[1., 1.], [1., -1.]]); b = np.array([3., 1.])
 print(np.linalg.solve(A, b), np.linalg.matrix_rank(A), np.linalg.det(A))  # [2,1] 2 -2
 ```
 
-## ✅ Book coverage
+```text
+[2. 1.] 2 -2.0
+```
 
-- [x] 7.1 Matrices, Vectors: Addition and Scalar Multiplication
-- [x] 7.2 Matrix Multiplication
-- [x] 7.3 Linear Systems of Equations. Gauss Elimination
-- [x] 7.4 Linear Independence. Rank of a Matrix. Vector Space
-- [x] 7.5 Solutions of Linear Systems: Existence, Uniqueness
-- [x] 7.6 For Reference: Second- and Third-Order Determinants
-- [x] 7.7 Determinants. Cramer's Rule
-- [x] 7.8 Inverse of a Matrix. Gauss–Jordan Elimination
-- [x] 7.9 Vector Spaces, Inner Product Spaces. Linear Transformations
+## In the book
 
----
-[← Laplace Transforms](../part-a-odes/06-laplace-transforms.md) · [Index](../../README.md) · [Next: Eigenvalue Problems →](08-eigenvalue-problems.md)
+- 7.1 Matrices, Vectors: Addition and Scalar Multiplication
+- 7.2 Matrix Multiplication
+- 7.3 Linear Systems of Equations. Gauss Elimination
+- 7.4 Linear Independence. Rank of a Matrix. Vector Space
+- 7.5 Solutions of Linear Systems: Existence, Uniqueness
+- 7.6 For Reference: Second- and Third-Order Determinants
+- 7.7 Determinants. Cramer's Rule
+- 7.8 Inverse of a Matrix. Gauss–Jordan Elimination
+- 7.9 Vector Spaces, Inner Product Spaces. Linear Transformations

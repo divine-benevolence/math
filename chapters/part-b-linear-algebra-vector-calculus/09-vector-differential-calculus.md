@@ -1,13 +1,22 @@
-# 9 · Vector Differential Calculus · Grad, Div, Curl
-
-> *One symbol, ∇, gives three different questions about a field: which way is uphill, how much is flowing out, and how much it swirls.*
-
-**Part B · Linear Algebra, Vector Calculus** · Kreyszig §9.1–9.9 · ⏱ ~12 min · Prereqs: multivariable derivatives
-[← Eigenvalue Problems](08-eigenvalue-problems.md) · [Index](../../README.md) · [Next: Integral Theorems →](10-vector-integral-calculus.md)
-
+---
+title: "Vector Differential Calculus · Grad, Div, Curl"
+dek: "One symbol, ∇, gives three different questions about a field: which way is uphill, how much is flowing out, and how much it swirls."
+ten: "Stand on a hill in fog. The gradient is the arrow at your feet that points straight up the steepest way. Now stand in a river. Put a ring of floating corks around you. If they all drift apart, water must be welling up at your feet: that is divergence. Drop a tiny paddle wheel in. If it turns, the water swirls there: that is curl. Three questions, asked at one small spot."
+try: "Make a paddle wheel from a cork and four toothpicks. Hold it in the bath in different places while the water runs out. Where does it spin fastest?"
+mins: 12
+quiz:
+- q: "Water flows straight down a channel, faster in the middle than at the sides. Is there curl?"
+  a: "Yes, although nothing goes in circles. A paddle wheel near the bank has fast water on one side and slow water on the other, so it turns."
+- q: "What is the curl of a gradient?"
+  a: "Always zero. If a loop could swirl uphill all the way round, you would come back higher than you started."
+- q: "Which way does the gradient point on a map with height lines?"
+  a: "Straight across the lines, towards the higher ones. Where the lines are crowded it is long."
+src: [kreyszig, schey, ddpm, scoresde, ffjord]
 ---
 
-## 🧭 The big picture
+Follows Kreyszig sections 9.1–9.9. Read first: multivariable derivatives.
+
+## The idea
 
 Physics and engineering happen in **fields**: temperature $`T(x,y,z)`$ (a scalar field), wind velocity $`\mathbf{v}(x,y,z)`$ (a vector field), electric and magnetic fields. The **nabla** operator
 
@@ -30,7 +39,9 @@ combines with a field in three ways, and each one measures something different:
   </picture>
 </p>
 
-## 🗺️ Concept map: the ∇ chain
+<div class="lab" data-lab="field"></div>
+
+## Map: the ∇ chain
 
 ```mermaid
 flowchart LR
@@ -44,7 +55,7 @@ flowchart LR
 
 Applying two steps of the chain in a row always gives zero. **Gradient fields never swirl, and curl fields have no sources.** This pattern (an *exact sequence*) is the seed of differential forms and de Rham cohomology.
 
-## 🔑 Core ideas, section by section
+## Section by section
 
 | § | Idea | Key formula |
 |---|---|---|
@@ -76,14 +87,14 @@ A curve $`\mathbf{r}(s)`$ parametrised by arc length carries a unit tangent $`\m
 2. $`\nabla f`$ is **perpendicular to level surfaces** $`f = c`$, so it gives the surface normals used in graphics.
 3. If $`\mathbf{v} = \nabla f`$, then $`\mathbf{v}`$ is **conservative** and $`f`$ is its potential, with $`\operatorname{curl}\mathbf{v} = \mathbf{0}`$.
 
-## 💡 Aha! moments
+## Worth stopping for
 
 - **Backpropagation computes $`\nabla L`$.** Training a network means following $`-\nabla L`$ downhill in a space with billions of dimensions. A directional derivative $`\mathbf{b}\cdot\nabla f`$ is what autodiff calls a **JVP** (Jacobian–vector product) ([Ch. 26](../part-h-math-for-ai/26-matrix-calculus-autodiff.md)).
 - **Cosine similarity is the dot product.** Embedding search, RAG retrieval and attention scores all measure angles: $`\cos\gamma = \frac{\mathbf{a}\cdot\mathbf{b}}{\Vert\mathbf{a}\Vert\Vert\mathbf{b}\Vert}`$.
 - **Diffusion models learn a gradient field.** The *score* $`\nabla_{\mathbf{x}}\log p(\mathbf{x})`$ points toward more probable data, and sampling follows it uphill ([Ch. 34](../part-h-math-for-ai/34-stochastic-processes-diffusion.md)).
 - **Continuous normalizing flows use divergence.** Density changes along a flow as $`\frac{d}{dt}\log p = -\nabla\cdot\mathbf{f}`$, which is the continuity equation from §9.8 applied to probability.
 
-## 🤖 Where it shows up
+## Where you meet it
 
 | Engineering | AI / computing |
 |---|---|
@@ -91,13 +102,13 @@ A curve $`\mathbf{r}(s)`$ parametrised by arc length carries a unit tangent $`\m
 | Maxwell's equations (div and curl of $`\mathbf{E}`$, $`\mathbf{B}`$) | Score-based diffusion, continuous normalizing flows |
 | Fluid vorticity, aerodynamics; torque $`\mathbf{M} = \mathbf{r}\times\mathbf{F}`$ | 3-D graphics normals, robot kinematics, path curvature limits |
 
-## ⚠️ Pitfalls
+## Where people slip
 
 - The cross product is **anti-commutative**, $`\mathbf{a}\times\mathbf{b} = -\mathbf{b}\times\mathbf{a}`$, and **not associative**.
 - A directional derivative needs a **unit** direction vector $`\mathbf{b}`$.
 - Curl is defined in 3-D. In 2-D, use the scalar $`\partial_x v_2 - \partial_y v_1`$ (the $`z`$-component).
 
-## 🧪 Try it
+## Run it
 
 ```python
 import sympy as sp
@@ -110,17 +121,18 @@ curl_grad = [sp.diff(grad[2], y) - sp.diff(grad[1], z),
 print(grad, curl_grad)                        # curl(grad f) = [0, 0, 0]
 ```
 
-## ✅ Book coverage
+```text
+[2*x*y, x**2, cos(z)] [0, 0, 0]
+```
 
-- [x] 9.1 Vectors in 2-Space and 3-Space
-- [x] 9.2 Inner Product (Dot Product)
-- [x] 9.3 Vector Product (Cross Product)
-- [x] 9.4 Vector and Scalar Functions and Their Fields. Vector Calculus: Derivatives
-- [x] 9.5 Curves. Arc Length. Curvature. Torsion
-- [x] 9.6 Calculus Review: Functions of Several Variables
-- [x] 9.7 Gradient of a Scalar Field. Directional Derivative
-- [x] 9.8 Divergence of a Vector Field
-- [x] 9.9 Curl of a Vector Field
+## In the book
 
----
-[← Eigenvalue Problems](08-eigenvalue-problems.md) · [Index](../../README.md) · [Next: Integral Theorems →](10-vector-integral-calculus.md)
+- 9.1 Vectors in 2-Space and 3-Space
+- 9.2 Inner Product (Dot Product)
+- 9.3 Vector Product (Cross Product)
+- 9.4 Vector and Scalar Functions and Their Fields. Vector Calculus: Derivatives
+- 9.5 Curves. Arc Length. Curvature. Torsion
+- 9.6 Calculus Review: Functions of Several Variables
+- 9.7 Gradient of a Scalar Field. Directional Derivative
+- 9.8 Divergence of a Vector Field
+- 9.9 Curl of a Vector Field

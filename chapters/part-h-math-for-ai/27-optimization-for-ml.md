@@ -1,13 +1,22 @@
-# 27 · Optimization for Machine Learning
-
-> *Every model you have used was found by a sequence of small downhill steps on a loss surface with billions of dimensions.*
-
-**Part H · Mathematics for AI** (beyond Kreyszig) · ⏱ ~13 min · Builds on: [Ch. 22](../part-f-optimization-graphs/22-optimization-linear-programming.md) steepest descent, [Ch. 8](../part-b-linear-algebra-vector-calculus/08-eigenvalue-problems.md) eigenvalues, [Ch. 2](../part-a-odes/02-second-order-linear-odes.md) damped oscillators
-[← Matrix Calculus & Autodiff](26-matrix-calculus-autodiff.md) · [Index](../../README.md) · [Next: Information Theory →](28-information-theory.md)
-
+---
+title: "Optimization for Machine Learning"
+dek: "Every model you have used was found by a sequence of small downhill steps on a loss surface with billions of dimensions."
+ten: "You are on a hill in thick fog and want to get down to the lake. You feel with your foot which way is down and take a step. Tiny steps take all day. Giant steps make you jump over the lake and up the other side. It helps to keep some speed, like a ball that rolls through small dips. Teaching a computer is this walk, only the hill has a billion directions."
+try: "Put a marble in a round bowl and let go. Then try with honey in the bowl. Then with a flat tray. Which marble gets to rest at the lowest point first?"
+mins: 13
+quiz:
+- q: "The steepest curvature is 50. What is the largest learning rate that does not blow up?"
+  a: "Just under $`2/50 = 0.04`$. Above that each step lands farther up the opposite wall."
+- q: "Why does Adam not mind a badly scaled valley as much?"
+  a: "It divides each direction by the typical size of its own gradient, so steep and flat directions get steps of similar length."
+- q: "A constraint has the multiplier 0. What does that tell you?"
+  a: "It does not matter at the best point. You could remove it and nothing would change."
+src: [boyd, adam, adamw, edge, saddle, muon, polyak]
 ---
 
-## 🧭 The big picture
+Read first: [Ch. 22](../part-f-optimization-graphs/22-optimization-linear-programming.md) steepest descent, [Ch. 8](../part-b-linear-algebra-vector-calculus/08-eigenvalue-problems.md) eigenvalues, [Ch. 2](../part-a-odes/02-second-order-linear-odes.md) damped oscillators.
+
+## The idea
 
 Kreyszig's Chapter 22 introduces steepest descent and linear programming. Modern ML adds four things on top:
 
@@ -23,7 +32,9 @@ Kreyszig's Chapter 22 introduces steepest descent and linear programming. Modern
   </picture>
 </p>
 
-## 🗺️ The training loop
+<div class="lab" data-lab="descent"></div>
+
+## The training loop
 
 ```mermaid
 flowchart LR
@@ -36,7 +47,7 @@ flowchart LR
     W --> D
 ```
 
-## 🔑 Core ideas
+## The pieces
 
 ### Convexity: when "downhill" is guaranteed to work
 
@@ -93,20 +104,20 @@ To optimise over **functions** rather than vectors, minimise the functional $`J[
 | **Gradient clipping** | caps $`\Vert g\Vert`$ against rare loss spikes |
 | **Batch size $`B`$** | gradient noise $`\propto \eta/B`$; doubling $`B`$ often allows about $`2\eta`$ (linear scaling rule, within limits) |
 
-## 💡 Aha! moments
+## Worth stopping for
 
 - **In high dimensions, saddles outnumber minima.** A critical point needs every Hessian eigenvalue to be positive to be a minimum. With millions of dimensions, most critical points have some negative curvature, so the real challenge is escaping saddles, and SGD's noise helps.
 - **The "edge of stability":** in full-batch training, sharpness $`\lambda_{\max}`$ often rises until it hovers near $`2/\eta`$, the stability limit, and training continues there without diverging.
 - **Momentum is a damped oscillator,** $`\theta'' + \gamma\theta' + \nabla L = 0`$. Critical damping gives the fastest settling ([Ch. 2](../part-a-odes/02-second-order-linear-odes.md)).
 - **Adam approximates a diagonal preconditioner**, rescaling each coordinate to undo some ill-conditioning. That is why it follows a direct path in the left panel.
 
-## ⚠️ Pitfalls
+## Where people slip
 
 - Plain L2 regularisation inside Adam is **not** the same as weight decay, because the adaptive scaling changes its effect. Use AdamW.
 - A loss that suddenly becomes NaN usually means the step size is too large, or a numerical overflow ([Ch. 32](32-number-formats-quantization.md)). Lower $`\eta`$ or add warm-up before changing the architecture.
 - Comparing optimisers at a **single** learning rate is meaningless. Tune each one.
 
-## 🧪 Try it: Adam in 8 lines
+## Run it: Adam in 8 lines
 
 ```python
 import numpy as np
@@ -119,9 +130,10 @@ for t in range(1, 5001):
 print(p, f(p))                                                    # → near (1, 1)
 ```
 
-## 🔗 Connections
+```text
+[1. 1.] 5.0413142224280286e-30
+```
+
+## Goes well with
 
 [Ch. 22](../part-f-optimization-graphs/22-optimization-linear-programming.md) steepest descent, LP · [Ch. 21](../part-e-numerics/21-numerics-odes-pdes.md) stability regions · [Ch. 8](../part-b-linear-algebra-vector-calculus/08-eigenvalue-problems.md) Hessian eigenvalues · [Ch. 35](35-reinforcement-learning.md) policy optimisation
-
----
-[← Matrix Calculus & Autodiff](26-matrix-calculus-autodiff.md) · [Index](../../README.md) · [Next: Information Theory →](28-information-theory.md)
