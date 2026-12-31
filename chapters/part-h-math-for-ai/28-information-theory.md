@@ -61,6 +61,8 @@ flowchart LR
 
 Units: $`\log_2`$ gives **bits** and $`\ln`$ gives **nats** ($`1\text{ nat} \approx 1.443\text{ bits}`$). Frameworks report losses in nats.
 
+<details class="walk" id="walk-entropy" data-walk="ml/entropy"><summary>Entropy, cross-entropy and KL divergence</summary></details>
+
 ### Why cross-entropy is *the* loss
 
 Training data come from an unknown $`p`$, and the model predicts $`q_\theta`$. Then

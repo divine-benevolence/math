@@ -45,6 +45,10 @@ Training a model means computing $`\nabla_\theta L`$, the gradient of one scalar
 
 ## The pieces
 
+<details class="walk" id="walk-autodiff" data-walk="sys/autodiff"><summary>Forward and reverse mode: two ways through the same graph</summary></details>
+
+<details class="walk" id="walk-backprop" data-walk="train/backprop"><summary>Backpropagation through two layers, number by number</summary></details>
+
 ### Identities worth memorising
 
 | $`f`$ | $`\nabla f`$ or derivative |

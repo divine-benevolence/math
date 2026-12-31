@@ -67,6 +67,10 @@ flowchart TD
 | 25.8 | **Nonparametric tests**: sign test, test for trend | distribution-free, uses only order or sign |
 | 25.9 | **Regression, fitting straight lines, correlation** | $`k_1 = \frac{s_{xy}}{s_x^2}`$, $`\ r = \frac{s_{xy}}{s_x s_y}`$ |
 
+<details class="walk" id="walk-ols" data-walk="ml/ols"><summary>Least squares and ridge: solve for the best line at once</summary></details>
+
+<details class="walk" id="walk-bootstrap" data-walk="ml/bootstrap"><summary>The bootstrap: how sure is this number?</summary></details>
+
 ### The two errors of a test
 
 | | $`H_0`$ true | $`H_0`$ false |

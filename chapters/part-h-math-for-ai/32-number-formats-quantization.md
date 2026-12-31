@@ -37,6 +37,12 @@ The cost is **rounding error**. The mathematics of quantization is about where t
 
 ## The pieces
 
+<details class="walk" id="walk-minmax" data-walk="calib/minmax"><summary>Min–max, per tensor: a conv weight from float32 to int8</summary></details>
+
+<details class="walk" id="walk-granularity" data-walk="calib/granularity"><summary>Per tensor, per channel, per group: how many scales one weight gets</summary></details>
+
+<details class="walk" id="walk-fp8" data-walk="qat/fp8"><summary>Casting to FP8 (E4M3): sign, exponent, mantissa</summary></details>
+
 ### Floating point in one line
 
 ```math

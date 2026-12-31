@@ -70,6 +70,8 @@ flowchart LR
 | 11.9 | **Fourier transform, DFT, FFT** | $`\hat f(w) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} f(x)\,e^{-iwx}\,dx`$ |
 | 11.10 | **Tables of transforms** | see below |
 
+<details class="walk" id="walk-fourier" data-walk="ml/fourier"><summary>Fourier series: a square wave out of sine waves</summary></details>
+
 ### Sturm–Liouville: why so many "Fourier-like" series exist
 
 Every regular Sturm–Liouville problem gives **real eigenvalues** and **eigenfunctions orthogonal with weight $`r(x)`$**. Sines and cosines are only the simplest case:

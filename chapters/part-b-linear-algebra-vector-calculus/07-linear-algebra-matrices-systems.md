@@ -63,6 +63,8 @@ flowchart TD
 | 7.8 | **Inverse, Gauss–Jordan** | $`[A \mid I] \to [I \mid A^{-1}]`$, $`\ (AB)^{-1} = B^{-1}A^{-1}`$ |
 | 7.9 | **Vector spaces, inner products, linear transformations** | $`\vert\mathbf{a}\cdot\mathbf{b}\vert \le \Vert\mathbf{a}\Vert\,\Vert\mathbf{b}\Vert`$ (Cauchy–Schwarz) |
 
+<details class="walk" id="walk-gauss" data-walk="ml/gauss"><summary>Gaussian elimination: three equations, one unknown at a time</summary></details>
+
 ### Four ways to look at $`A\mathbf{x}`$
 
 | View | Picture | Where you meet it |

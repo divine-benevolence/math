@@ -50,6 +50,12 @@ flowchart TD
 
 ## The pieces
 
+<details class="walk" id="walk-valueiter" data-walk="rl/valueiter"><summary>Value iteration: good news travels backwards</summary></details>
+
+<details class="walk" id="walk-td" data-walk="rl/td"><summary>Monte Carlo and TD: learn from what happened</summary></details>
+
+<details class="walk" id="walk-reinforce" data-walk="rl/reinforce"><summary>REINFORCE: do more of what went well</summary></details>
+
 ### Markov decision processes & value functions
 
 A Markov decision process consists of states $`S`$, actions $`A`$, transitions $`P(s'\mid s, a)`$, rewards $`R(s, a)`$ and a discount $`\gamma`$. A **policy** $`\pi(a\mid s)`$ picks actions.

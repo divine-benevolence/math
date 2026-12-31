@@ -52,6 +52,8 @@ flowchart TD
 
 ## The pieces
 
+<details class="walk" id="walk-bayes" data-walk="ml/bayes"><summary>Bayes: how one piece of evidence changes a belief</summary></details>
+
 ### MLE, MAP and regularisation
 
 | Estimator | Maximises | ML equivalent |

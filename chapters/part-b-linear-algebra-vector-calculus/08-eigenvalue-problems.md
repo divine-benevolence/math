@@ -58,6 +58,8 @@ flowchart LR
 | 8.4 | **Eigenbases, diagonalization, quadratic forms** | $`D = X^{-1}AX`$, $`\ A^k = XD^kX^{-1}`$ |
 | 8.5 | **Complex matrices: Hermitian, skew-Hermitian, unitary** | $`\bar A^T = A`$, $`\ \bar A^T = -A`$, $`\ \bar A^T = A^{-1}`$ |
 
+<details class="walk" id="walk-eigen" data-walk="ml/eigen"><summary>Eigenvalues: directions that a matrix does not turn</summary></details>
+
 ### Where do the eigenvalues live?
 
 | Matrix type | Definition | Eigenvalues | Eigenvectors |

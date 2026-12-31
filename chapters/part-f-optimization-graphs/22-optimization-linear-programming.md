@@ -64,6 +64,8 @@ flowchart LR
 | 22.3 | **Simplex method**: tableau, pivot column (most negative cost), pivot row (minimum ratio test) | each pivot moves to an adjacent vertex with better $`z`$ |
 | 22.4 | **Simplex difficulties**: degeneracy (cycling), finding a first feasible vertex | two-phase method or Big-M with artificial variables |
 
+<details class="walk" id="walk-newton" data-walk="ml/newton"><summary>Gradient descent and Newton: two ways down the same hill</summary></details>
+
 ### Why steepest descent zig-zags
 
 With exact line search, each new gradient is **perpendicular** to the previous step. In a narrow valley, with condition number $`\kappa = \lambda_{\max}/\lambda_{\min} \gg 1`$, the path bounces between the walls. The error shrinks by about

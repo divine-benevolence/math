@@ -31,6 +31,10 @@ Efficient inference rests on two numbers for every operation, **FLOPs** and **by
 
 ## The pieces
 
+<details class="walk" id="walk-kvcache" data-walk="lm/kvcache"><summary>KV cache: do not compute the past again</summary></details>
+
+<details class="walk" id="walk-specdec" data-walk="net/specdec"><summary>Speculative decoding: guess with a small model, check with the large one</summary></details>
+
 ### 1 · The roofline model
 
 ```math

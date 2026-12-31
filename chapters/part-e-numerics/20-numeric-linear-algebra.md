@@ -62,6 +62,10 @@ flowchart TD
 | 20.8 | **Power method** with Rayleigh quotient, scaling, spectral shift | $`\mathbf{x}_{k+1} = A\mathbf{x}_k/\Vert A\mathbf{x}_k\Vert`$, error $`\sim\vert\lambda_2/\lambda_1\vert^k`$ |
 | 20.9 | **Householder tridiagonalisation, QR factorisation & QR algorithm** | $`A_k = Q_kR_k,\ A_{k+1} = R_kQ_k`$ |
 
+<details class="walk" id="walk-gauss" data-walk="ml/gauss"><summary>Gaussian elimination: three equations, one unknown at a time</summary></details>
+
+<details class="walk" id="walk-ols" data-walk="ml/ols"><summary>Least squares and ridge: solve for the best line at once</summary></details>
+
 ### Conditioning in one inequality
 
 ```math

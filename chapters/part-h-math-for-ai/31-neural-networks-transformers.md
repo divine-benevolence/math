@@ -53,6 +53,12 @@ flowchart TD
 
 ## The pieces
 
+<details class="walk" id="walk-attention" data-walk="lm/attention"><summary>Scaled dot-product attention with a causal mask</summary></details>
+
+<details class="walk" id="walk-norm" data-walk="lm/norm"><summary>LayerNorm, RMSNorm and BatchNorm: over which numbers is the mean taken?</summary></details>
+
+<details class="walk" id="walk-rope" data-walk="lm/rope"><summary>Rotary position embedding: turn queries and keys by their position</summary></details>
+
 ### Attention
 
 ```math

@@ -57,6 +57,12 @@ flowchart TD
 
 ## The pieces
 
+<details class="walk" id="walk-svd" data-walk="prune/svd"><summary>Truncated SVD: one large matrix becomes two thin ones</summary></details>
+
+<details class="walk" id="walk-pca" data-walk="ml/pca"><summary>Principal components: the direction with the most variation</summary></details>
+
+<details class="walk" id="walk-lora" data-walk="kd/lora"><summary>LoRA: train a thin correction beside a frozen weight</summary></details>
+
 ### SVD facts
 
 | Fact | Formula |

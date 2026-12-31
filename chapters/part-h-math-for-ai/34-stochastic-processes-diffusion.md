@@ -52,6 +52,8 @@ flowchart LR
 
 ## The pieces
 
+<details class="walk" id="walk-diffusion" data-walk="media/diffusion"><summary>One step of diffusion with guidance</summary></details>
+
 ### Brownian motion
 
 - $`W_0 = 0`$, with **independent Gaussian increments** $`W_{t+h} - W_t \sim N(0, h)`$.

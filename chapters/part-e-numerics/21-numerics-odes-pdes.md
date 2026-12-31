@@ -62,6 +62,8 @@ flowchart TD
 | 21.6 | **Parabolic PDEs**: explicit and Crank–Nicolson | stable explicit iff $`r = \frac{k}{h^2} \le \frac12`$ (with $`c = 1`$) |
 | 21.7 | **Hyperbolic PDEs**: wave equation | stable iff $`r^* = \frac{ck}{h} \le 1`$ (CFL) |
 
+<details class="walk" id="walk-euler" data-walk="ml/euler"><summary>Euler and Runge–Kutta: following a differential equation</summary></details>
+
 ### The classical RK4 step
 
 ```math

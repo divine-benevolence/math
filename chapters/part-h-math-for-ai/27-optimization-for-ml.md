@@ -49,6 +49,12 @@ flowchart LR
 
 ## The pieces
 
+<details class="walk" id="walk-newton" data-walk="ml/newton"><summary>Gradient descent and Newton: two ways down the same hill</summary></details>
+
+<details class="walk" id="walk-adamw" data-walk="train/adamw"><summary>AdamW: two running averages for every weight</summary></details>
+
+<details class="walk" id="walk-muon" data-walk="train/muon"><summary>Muon: an update that treats all directions alike</summary></details>
+
 ### Convexity: when "downhill" is guaranteed to work
 
 $`f`$ is **convex** if $`f(t\mathbf{x} + (1-t)\mathbf{y}) \le t f(\mathbf{x}) + (1-t)f(\mathbf{y})`$, i.e. the Hessian is $`\succeq 0`$. For convex $`f`$, **every local minimum is global**.

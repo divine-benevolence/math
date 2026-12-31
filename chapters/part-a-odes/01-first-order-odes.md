@@ -61,6 +61,8 @@ flowchart LR
 | 1.6 | **Orthogonal trajectories**: curves that cross a family at right angles | replace $`y' = f`$ by $`y' = -1/f`$ |
 | 1.7 | **Existence & uniqueness (Picard–Lindelöf)** | $`f`$ and $`\partial f/\partial y`$ continuous $`\Rightarrow`$ exactly one solution |
 
+<details class="walk" id="walk-euler" data-walk="ml/euler"><summary>Euler and Runge–Kutta: following a differential equation</summary></details>
+
 ### The three equations you will meet everywhere
 
 **Linear first-order ODE.** Multiply by the integrating factor $`e^{\int p\,dx}`$ and the left side becomes one derivative:
